@@ -56,7 +56,7 @@ python api_run.py status --model haiku             # check progress from another
 
 Same commands with `--model gpt6luna`. `run` submits batches, checks every 2 minutes, saves finished answers
 and submits more until all 31,000 are done; stop and restart it any time. Failed requests are retried up to
-3 times. OpenAI tier 1 accounts can queue about 5M input tokens, so GPT batches go 5,000 prompts at a time.
+3 times. GPT batches go 3,000 prompts at a time, 3 at once (about 3M queued input tokens, under OpenAI's tier 1 limit); raise `--max-active` on a higher tier.
 
 ## Settings
 
@@ -65,7 +65,7 @@ and submits more until all 31,000 are done; stop and restart it any time. Failed
   `make_prompts.py`; raising them adds prompts without changing existing ones.
 - Open models: `google/gemma-4-12B-it` (FP8) and `Qwen/Qwen3.5-9B` (bf16), vLLM, no system prompt.
 - Commercial models: `gpt-6-luna` with `reasoning_effort=none` and `claude-haiku-5-5` with thinking off.
-  Default sampling, max 2048 output tokens, no system prompt. (`gpt-5-mini` was dropped because OpenAI removes
+  Default sampling, max 2048 output tokens (4096 for Haiku, whose answers are longer), no system prompt. (`gpt-5-mini` was dropped because OpenAI removes
   it on 2026-12-11; `--model gpt5mini` and `--model luna` for `gpt-5.6-luna` are still in the script.)
 - Open models: thinking off for both. Gemma uses its default sampling (temperature 1.0, top_p 0.95, top_k 64). Qwen runs in
   instruct (non-thinking) mode with the model card's settings (temperature 0.7, top_p 0.8, top_k 20,
