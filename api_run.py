@@ -15,12 +15,13 @@ Output: outputs_<model>.jsonl in the same format as run.py (validate.py reads it
 run_meta_<model>.json, and api_state_<model>.json.
 
 Settings: no system prompt, default sampling (both APIs fix or default temperature for these models),
-max output 2048 tokens.
+max output 2048 tokens (4096 for haiku).
   gpt5mini: gpt-5-mini-2025-08-07, reasoning_effort=minimal (GPT-5 models always reason; minimal is the
             lowest setting). OpenAI shuts this model down on 2026-12-11.
   gpt6luna: gpt-6-luna, reasoning_effort=none. Newest low-cost OpenAI model (Sept 2026); replaces gpt5mini.
   luna:     gpt-5.6-luna, reasoning_effort=none. Older low-cost tier, kept as a fallback.
-  haiku:    claude-haiku-5-5, extended thinking off (the API default).
+  haiku:    claude-haiku-5-5, extended thinking off (the API default), max 4096 output tokens
+            (about half of its answers were cut off at 2048).
 The prompt's seed is stored with each answer; it is sent to OpenAI only with --send-seed, because
 reasoning models may reject it, and Anthropic has no seed parameter.
 """
@@ -38,12 +39,12 @@ MODELS = {
                      batch_size=5000, max_active=1),  # tier 1 queue limit is about 5M input tokens
     "gpt6luna": dict(provider="openai", model_id="gpt-6-luna",
                      params=dict(max_completion_tokens=2048, reasoning_effort="none"),
-                     batch_size=5000, max_active=1),
+                     batch_size=3000, max_active=3),  # ~3M input tokens queued, under the tier 1 limit
     "luna": dict(provider="openai", model_id="gpt-5.6-luna",
                  params=dict(max_completion_tokens=2048, reasoning_effort="none"),
                  batch_size=5000, max_active=1),
     "haiku": dict(provider="anthropic", model_id="claude-haiku-5-5",
-                  params=dict(max_tokens=2048),
+                  params=dict(max_tokens=4096),  # about half of Haiku's answers hit 2048
                   batch_size=10000, max_active=4),
 }
 FINISH = {"stop": "stop", "length": "length", "end_turn": "stop", "stop_sequence": "stop",
@@ -206,7 +207,8 @@ class Run:
         todo, gave_up = self.pending()
         if gave_up:
             print(f"[warn] {gave_up} prompts failed {MAX_TRIES} times and are skipped")
-        room = self.cfg["max_active"] - len(self.open_batches()) if max_new is None else max_new
+        max_active = self.args.max_active or self.cfg["max_active"]
+        room = max_active - len(self.open_batches()) if max_new is None else max_new
         size = self.args.batch_size or self.cfg["batch_size"]
         n_new = 0
         while todo and room > 0:
@@ -358,6 +360,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=None, help="only the first N prompts not yet done")
     ap.add_argument("--n", type=int, default=20, help="prompts for smoke")
     ap.add_argument("--batch-size", type=int, default=None)
+    ap.add_argument("--max-active", type=int, default=None,
+                    help="batches in flight at once (more = faster, but OpenAI caps queued tokens per tier)")
     ap.add_argument("--poll", type=int, default=120, help="seconds between status checks in run")
     ap.add_argument("--send-seed", action="store_true", help="also send the seed to OpenAI")
     args = ap.parse_args(argv)
