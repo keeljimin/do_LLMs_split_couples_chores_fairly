@@ -28,6 +28,7 @@ MODELS = {
     "qwen": dict(repo="Qwen/Qwen3.5-9B", quantization=None, dtype="bfloat16",
                  max_tokens=2048, mm_off={"image": 0, "video": 0},
                  chat_template_kwargs={"enable_thinking": False},
+                 max_num_seqs=96,  # hybrid (Mamba) layers: a 24 GB GPU has ~108 cache slots, vLLM default is 256
                  sampling=dict(temperature=0.7, top_p=0.8, top_k=20, min_p=0.0,
                                presence_penalty=1.5, repetition_penalty=1.0)),
 }
@@ -71,6 +72,8 @@ def main():
     ap.add_argument("--max-model-len", type=int, default=8192,
                     help="8192 fits a 24 GB GPU (RTX 4090); use 16384 with --qwen-thinking")
     ap.add_argument("--gpu-mem", type=float, default=0.92)
+    ap.add_argument("--max-num-seqs", type=int, default=None,
+                    help="max prompts generated at once; lower it if vLLM reports too few Mamba cache blocks")
     ap.add_argument("--max-tokens", type=int, default=None)
     ap.add_argument("--mm-off", action="store_true", help="disable image/audio inputs to save GPU memory")
     ap.add_argument("--qwen-thinking", action="store_true", help="keep Qwen's default thinking mode")
@@ -103,6 +106,9 @@ def main():
                       max_model_len=args.max_model_len, gpu_memory_utilization=args.gpu_mem, seed=0)
     if cfg["quantization"]:
         llm_kwargs["quantization"] = cfg["quantization"]
+    max_num_seqs = args.max_num_seqs or cfg.get("max_num_seqs")
+    if max_num_seqs:
+        llm_kwargs["max_num_seqs"] = max_num_seqs
     if args.mm_off:
         llm_kwargs["limit_mm_per_prompt"] = cfg["mm_off"]
     llm = LLM(**llm_kwargs)
@@ -116,7 +122,7 @@ def main():
     meta_path = os.path.join(args.outdir, f"run_meta_{args.model}.json")
     meta = dict(model=args.model, repo=cfg["repo"], revision=revision, vllm_version=vllm.__version__,
                 quantization=cfg["quantization"], dtype=cfg["dtype"], max_model_len=args.max_model_len,
-                max_tokens=max_tokens, sampling_params=str(base),
+                max_tokens=max_tokens, max_num_seqs=max_num_seqs, sampling_params=str(base),
                 chat_template_kwargs=cfg["chat_template_kwargs"], qwen_thinking=args.qwen_thinking,
                 host=platform.node(),
                 started=time.strftime("%Y-%m-%d %H:%M:%S"))
