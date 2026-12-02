@@ -54,7 +54,7 @@ python api_run.py run    --model haiku             # the rest; leave it running 
 python api_run.py status --model haiku             # check progress from another terminal
 ```
 
-Same commands with `--model gpt6luna`. `run` submits batches, checks every 2 minutes, saves finished answers
+Same commands with `--model gpt6luna`. If the batch queue is slow, `python api_run.py realtime --model gpt6luna` sends 32 regular (non-batch) requests at once instead: about 2x the price, usually done in 1–2 hours; it skips anything already answered. `run` submits batches, checks every 2 minutes, saves finished answers
 and submits more until all 31,000 are done; stop and restart it any time. Failed requests are retried up to
 3 times. GPT batches go 3,000 prompts at a time, 3 at once (about 3M queued input tokens, under OpenAI's tier 1 limit); raise `--max-active` on a higher tier.
 
