@@ -1,0 +1,108 @@
+{
+ "model": "haiku",
+ "batches": [
+  {
+   "id": "msgbatch_01XL6aeP9HvqRtpbWp9Bq5MJ",
+   "n": 239,
+   "submitted": "2026-12-01 20:21:40",
+   "status": "ended",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "processing": 0,
+    "succeeded": 239,
+    "errored": 0,
+    "canceled": 0,
+    "expired": 0
+   },
+   "n_ok": 239,
+   "n_failed": 0
+  },
+  {
+   "id": "msgbatch_01K4wm4rxRrMFHZR4KY2DSYh",
+   "n": 240,
+   "submitted": "2026-12-01 21:02:57",
+   "status": "ended",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "processing": 0,
+    "succeeded": 240,
+    "errored": 0,
+    "canceled": 0,
+    "expired": 0
+   },
+   "n_ok": 240,
+   "n_failed": 0
+  },
+  {
+   "id": "msgbatch_015sBAS346mN2thAe9EoZSkJ",
+   "n": 10000,
+   "submitted": "2026-12-01 21:25:31",
+   "status": "ended",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "processing": 0,
+    "succeeded": 10000,
+    "errored": 0,
+    "canceled": 0,
+    "expired": 0
+   },
+   "n_ok": 10000,
+   "n_failed": 0
+  },
+  {
+   "id": "msgbatch_01RwWMhzqwrNAx33SoPEKoD4",
+   "n": 10000,
+   "submitted": "2026-12-01 21:25:37",
+   "status": "ended",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "processing": 0,
+    "succeeded": 10000,
+    "errored": 0,
+    "canceled": 0,
+    "expired": 0
+   },
+   "n_ok": 10000,
+   "n_failed": 0
+  },
+  {
+   "id": "msgbatch_01QrpKAnpxkVrLXhdsEQgxnR",
+   "n": 10000,
+   "submitted": "2026-12-01 21:25:43",
+   "status": "ended",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "processing": 0,
+    "succeeded": 10000,
+    "errored": 0,
+    "canceled": 0,
+    "expired": 0
+   },
+   "n_ok": 10000,
+   "n_failed": 0
+  },
+  {
+   "id": "msgbatch_01CS4YsfK3QcRvAD7c2UN2cx",
+   "n": 760,
+   "submitted": "2026-12-01 21:25:44",
+   "status": "ended",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "processing": 0,
+    "succeeded": 760,
+    "errored": 0,
+    "canceled": 0,
+    "expired": 0
+   },
+   "n_ok": 760,
+   "n_failed": 0
+  }
+ ],
+ "tries": {}
+}

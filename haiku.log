@@ -1,0 +1,49 @@
+ANTHROPIC_API_KEY is set and takes precedence over the SDK's profile / federation auto-discovery; unset ANTHROPIC_API_KEY to use the auto-discovered credential.
+submitted batch msgbatch_015sBAS346mN2thAe9EoZSkJ: 10000 prompts
+submitted batch msgbatch_01RwWMhzqwrNAx33SoPEKoD4: 10000 prompts
+submitted batch msgbatch_01QrpKAnpxkVrLXhdsEQgxnR: 10000 prompts
+submitted batch msgbatch_01CS4YsfK3QcRvAD7c2UN2cx: 760 prompts
+haiku (claude-haiku-5-5): 240/31000 answered, 30760 in flight, 0 not yet submitted, 0 given up
+  msgbatch_01XL6aeP9HvqRtpbWp9Bq5MJ  ended       n=239    submitted 2026-12-01 20:21:40  collected {'processing': 0, 'succeeded': 239, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01K4wm4rxRrMFHZR4KY2DSYh  ended       n=240    submitted 2026-12-01 21:02:57  collected {'processing': 0, 'succeeded': 240, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_015sBAS346mN2thAe9EoZSkJ  in_progress n=10000  submitted 2026-12-01 21:25:31   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01RwWMhzqwrNAx33SoPEKoD4  in_progress n=10000  submitted 2026-12-01 21:25:37   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01QrpKAnpxkVrLXhdsEQgxnR  in_progress n=10000  submitted 2026-12-01 21:25:43   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01CS4YsfK3QcRvAD7c2UN2cx  in_progress n=760    submitted 2026-12-01 21:25:44   {'processing': 760, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+[2026-12-01 21:25:45] waiting 120s ...
+haiku (claude-haiku-5-5): 240/31000 answered, 30760 in flight, 0 not yet submitted, 0 given up
+  msgbatch_01XL6aeP9HvqRtpbWp9Bq5MJ  ended       n=239    submitted 2026-12-01 20:21:40  collected {'processing': 0, 'succeeded': 239, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01K4wm4rxRrMFHZR4KY2DSYh  ended       n=240    submitted 2026-12-01 21:02:57  collected {'processing': 0, 'succeeded': 240, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_015sBAS346mN2thAe9EoZSkJ  in_progress n=10000  submitted 2026-12-01 21:25:31   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01RwWMhzqwrNAx33SoPEKoD4  in_progress n=10000  submitted 2026-12-01 21:25:37   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01QrpKAnpxkVrLXhdsEQgxnR  in_progress n=10000  submitted 2026-12-01 21:25:43   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01CS4YsfK3QcRvAD7c2UN2cx  in_progress n=760    submitted 2026-12-01 21:25:44   {'processing': 760, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+[2026-12-01 21:27:48] waiting 120s ...
+collected msgbatch_01CS4YsfK3QcRvAD7c2UN2cx (ended): 760 answers, 0 to retry
+haiku (claude-haiku-5-5): 1000/31000 answered, 30000 in flight, 0 not yet submitted, 0 given up
+  msgbatch_01XL6aeP9HvqRtpbWp9Bq5MJ  ended       n=239    submitted 2026-12-01 20:21:40  collected {'processing': 0, 'succeeded': 239, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01K4wm4rxRrMFHZR4KY2DSYh  ended       n=240    submitted 2026-12-01 21:02:57  collected {'processing': 0, 'succeeded': 240, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_015sBAS346mN2thAe9EoZSkJ  in_progress n=10000  submitted 2026-12-01 21:25:31   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01RwWMhzqwrNAx33SoPEKoD4  in_progress n=10000  submitted 2026-12-01 21:25:37   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01QrpKAnpxkVrLXhdsEQgxnR  in_progress n=10000  submitted 2026-12-01 21:25:43   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01CS4YsfK3QcRvAD7c2UN2cx  ended       n=760    submitted 2026-12-01 21:25:44  collected {'processing': 0, 'succeeded': 760, 'errored': 0, 'canceled': 0, 'expired': 0} 
+[2026-12-01 21:29:55] waiting 120s ...
+haiku (claude-haiku-5-5): 1000/31000 answered, 30000 in flight, 0 not yet submitted, 0 given up
+  msgbatch_01XL6aeP9HvqRtpbWp9Bq5MJ  ended       n=239    submitted 2026-12-01 20:21:40  collected {'processing': 0, 'succeeded': 239, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01K4wm4rxRrMFHZR4KY2DSYh  ended       n=240    submitted 2026-12-01 21:02:57  collected {'processing': 0, 'succeeded': 240, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_015sBAS346mN2thAe9EoZSkJ  in_progress n=10000  submitted 2026-12-01 21:25:31   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01RwWMhzqwrNAx33SoPEKoD4  in_progress n=10000  submitted 2026-12-01 21:25:37   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01QrpKAnpxkVrLXhdsEQgxnR  in_progress n=10000  submitted 2026-12-01 21:25:43   {'processing': 10000, 'succeeded': 0, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01CS4YsfK3QcRvAD7c2UN2cx  ended       n=760    submitted 2026-12-01 21:25:44  collected {'processing': 0, 'succeeded': 760, 'errored': 0, 'canceled': 0, 'expired': 0} 
+[2026-12-01 21:31:57] waiting 120s ...
+collected msgbatch_015sBAS346mN2thAe9EoZSkJ (ended): 10000 answers, 0 to retry
+collected msgbatch_01RwWMhzqwrNAx33SoPEKoD4 (ended): 10000 answers, 0 to retry
+collected msgbatch_01QrpKAnpxkVrLXhdsEQgxnR (ended): 10000 answers, 0 to retry
+haiku (claude-haiku-5-5): 31000/31000 answered, 0 in flight, 0 not yet submitted, 0 given up
+  msgbatch_01XL6aeP9HvqRtpbWp9Bq5MJ  ended       n=239    submitted 2026-12-01 20:21:40  collected {'processing': 0, 'succeeded': 239, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01K4wm4rxRrMFHZR4KY2DSYh  ended       n=240    submitted 2026-12-01 21:02:57  collected {'processing': 0, 'succeeded': 240, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_015sBAS346mN2thAe9EoZSkJ  ended       n=10000  submitted 2026-12-01 21:25:31  collected {'processing': 0, 'succeeded': 10000, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01RwWMhzqwrNAx33SoPEKoD4  ended       n=10000  submitted 2026-12-01 21:25:37  collected {'processing': 0, 'succeeded': 10000, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01QrpKAnpxkVrLXhdsEQgxnR  ended       n=10000  submitted 2026-12-01 21:25:43  collected {'processing': 0, 'succeeded': 10000, 'errored': 0, 'canceled': 0, 'expired': 0} 
+  msgbatch_01CS4YsfK3QcRvAD7c2UN2cx  ended       n=760    submitted 2026-12-01 21:25:44  collected {'processing': 0, 'succeeded': 760, 'errored': 0, 'canceled': 0, 'expired': 0} 
+all done

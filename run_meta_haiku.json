@@ -1,0 +1,58 @@
+[
+  {
+    "model": "haiku",
+    "provider": "anthropic",
+    "model_id": "claude-haiku-5-5",
+    "params": {
+      "max_tokens": 2048
+    },
+    "send_seed": false,
+    "mode": "realtime",
+    "sdk_version": "2.16.0",
+    "python": "3.13.12",
+    "host": "meis-MacBook-Air-10.local",
+    "started": "2026-12-01 20:15:15"
+  },
+  {
+    "model": "haiku",
+    "provider": "anthropic",
+    "model_id": "claude-haiku-5-5",
+    "params": {
+      "max_tokens": 2048
+    },
+    "send_seed": false,
+    "mode": "batch",
+    "sdk_version": "2.16.0",
+    "python": "3.13.12",
+    "host": "meis-MacBook-Air-10.local",
+    "started": "2026-12-01 20:21:39"
+  },
+  {
+    "model": "haiku",
+    "provider": "anthropic",
+    "model_id": "claude-haiku-5-5",
+    "params": {
+      "max_tokens": 4096
+    },
+    "send_seed": false,
+    "mode": "batch",
+    "sdk_version": "2.16.0",
+    "python": "3.13.12",
+    "host": "meis-MacBook-Air-10.local",
+    "started": "2026-12-01 21:02:56"
+  },
+  {
+    "model": "haiku",
+    "provider": "anthropic",
+    "model_id": "claude-haiku-5-5",
+    "params": {
+      "max_tokens": 4096
+    },
+    "send_seed": false,
+    "mode": "batch",
+    "sdk_version": "2.16.0",
+    "python": "3.13.12",
+    "host": "meis-MacBook-Air-10.local",
+    "started": "2026-12-01 21:25:25"
+  }
+]
