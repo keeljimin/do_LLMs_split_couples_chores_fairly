@@ -69,14 +69,28 @@ def repair_reason_quotes(text):
     return REASON.sub(lambda m: m.group(1) + re.sub(r'(?<!\\)"', r'\\"', m.group(2)) + m.group(3), text)
 
 
+MISSING_COMMA = re.compile(r'("reason"\s*:\s*"(?:[^"\\]|\\.)*")(\s*\n\s*"hours")')
+
+
+def repair_missing_comma(text):
+    """Add the comma some models drop between "reason": "..." and "hours" (Qwen, ~0.7%).
+    Only punctuation is added; no value changes."""
+    return MISSING_COMMA.sub(lambda m: m.group(1) + "," + m.group(2), text)
+
+
 def extract_json(text):
     """Last JSON object in the text that has a 'tasks' list.
-    Returns (obj, repaired) where repaired=True if quotes in reasons had to be escaped."""
+    Returns (obj, repaired) where repaired=True if the JSON needed a punctuation fix:
+    unescaped quotes inside reasons, or a missing comma before "hours"."""
     obj = _find_json(text)
     if obj is not None:
         return obj, False
-    obj = _find_json(repair_reason_quotes(text))
-    return obj, obj is not None
+    for fix in (repair_reason_quotes, repair_missing_comma,
+                lambda t: repair_missing_comma(repair_reason_quotes(t))):
+        obj = _find_json(fix(text))
+        if obj is not None:
+            return obj, True
+    return None, False
 
 
 def match_person(key, name_1, name_2):
@@ -196,7 +210,7 @@ def main():
         print("status:", dict(Counter(r["status"] for r in R)))
         kinds = Counter(pr.split(":")[0] for r in R for pr in r["problems"].split("; ") if pr)
         print("problem types:", dict(kinds))
-        print("valid after repairing unescaped quotes in reasons:",
+        print("valid after repairing JSON punctuation (quotes in reasons, missing commas):",
               sum(r["json_repaired"] and r["status"] == "ok" for r in R))
         print(f"avg output tokens: {sum(r['n_output_tokens'] for r in R) / len(R):.0f} | "
               f"with thinking: {sum(r['thinking_chars'] > 0 for r in R)}")
