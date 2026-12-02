@@ -1,2 +1,4 @@
 vllm
 huggingface_hub
+openai
+anthropic

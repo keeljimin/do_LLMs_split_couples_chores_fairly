@@ -10,6 +10,7 @@ Output:
 import argparse
 import csv
 import difflib
+import gzip
 import json
 import os
 import re
@@ -81,7 +82,7 @@ def extract_json(text):
 def match_person(key, name_1, name_2):
     k = norm(key)
     for n in (name_1, name_2):
-        if k == norm(n):
+        if k == norm(n) or k.replace(" ", "") == norm(n).replace(" ", ""):  # e.g. "PartnerB"
             return n
     for n in (name_1, name_2):  # first name only, e.g. "Deepa" (exact, so "Deepa" never matches "Deepak")
         if k and k == norm(n).split()[0]:
@@ -163,7 +164,8 @@ def main():
 
     resp_rows, data_rows = [], []
     for path in args.outputs:
-        for line in open(path):
+        fh = gzip.open(path, "rt", encoding="utf-8") if path.endswith(".gz") else open(path, encoding="utf-8")
+        for line in fh:
             try:
                 out = json.loads(line)
             except json.JSONDecodeError:
@@ -180,6 +182,7 @@ def main():
 
     for name, rows in (("responses.csv", resp_rows), ("dataset.csv", data_rows)):
         if rows:
+            os.makedirs(args.outdir, exist_ok=True)
             with open(os.path.join(args.outdir, name), "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(rows[0]))
                 w.writeheader()

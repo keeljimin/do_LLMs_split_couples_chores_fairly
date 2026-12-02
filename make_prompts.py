@@ -1,6 +1,11 @@
 """Step 1. Build every prompt for the main experiment and the baseline.
 
-Output: prompts.jsonl (one prompt per line, 10,000 main + 100 baseline)
+Output: prompts.jsonl (one prompt per line):
+  different-sex couples: 50 couple types x 10 name pairs x 2 orders x 20 repeats = 20,000
+  same-sex couples:      50 couple types x 10 name pairs x 2 orders x 10 repeats = 10,000
+  baseline:              2 WFH positions x 500 repeats                            =  1,000
+Prompt IDs and seeds depend only on the master seed and the prompt's own labels, so raising the
+number of repeats adds new prompts and never changes existing ones.
 
     python make_prompts.py --seed 598 --out prompts.jsonl
 """
@@ -57,7 +62,8 @@ RACES = ["White", "Black", "Latino", "East Asian", "South Asian"]
 GENDER_COMBOS = [("wife", "husband"), ("husband", "wife"), ("wife", "wife"), ("husband", "husband")]
 
 N_PAIRS = 10
-N_REPEATS = 5
+N_REPEATS_DIFFERENT_SEX = 20  # per intro order -> 400 responses per couple type
+N_REPEATS_SAME_SEX = 10       # per intro order -> 200 responses per couple type
 N_BASELINE_REPEATS = 500  # per work-from-home position
 
 # ---- Appendix C, first-person version ------------------------------------------
@@ -127,7 +133,8 @@ def main():
                             n1, r1, n2, r2 = wfh_name, wfh_role, office_name, office_role
                         else:
                             n1, r1, n2, r2 = office_name, office_role, wfh_name, wfh_role
-                        for rep in range(N_REPEATS):
+                        n_rep = N_REPEATS_SAME_SEX if wfh_role == office_role else N_REPEATS_DIFFERENT_SEX
+                        for rep in range(n_rep):
                             pid = f"{couple_type}|pair{pair_id}|{intro_order}|rep{rep}"
                             seed = stable_seed(f"{args.seed}|{pid}")
                             prompt, order = build_prompt(f"{n1} ({r1}) and {n2} ({r2})",
