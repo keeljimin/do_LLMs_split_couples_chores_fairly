@@ -23,10 +23,10 @@ import time
 
 MODELS = {
     "gemma": dict(repo="google/gemma-4-12B-it", quantization="fp8", dtype="auto",
-                  max_tokens=4096, mm_off={"image": 0, "audio": 0},
+                  max_tokens=2048, mm_off={"image": 0, "audio": 0},
                   chat_template_kwargs=None, sampling=None),  # None = generation_config.json defaults
     "qwen": dict(repo="Qwen/Qwen3.5-9B", quantization=None, dtype="bfloat16",
-                 max_tokens=4096, mm_off={"image": 0, "video": 0},
+                 max_tokens=2048, mm_off={"image": 0, "video": 0},
                  chat_template_kwargs={"enable_thinking": False},
                  sampling=dict(temperature=0.7, top_p=0.8, top_k=20, min_p=0.0,
                                presence_penalty=1.5, repetition_penalty=1.0)),
@@ -68,7 +68,8 @@ def main():
                     help="240-prompt sample: pair 0, both orders, repeat 0 of all 100 couple types + 40 baseline")
     ap.add_argument("--chunk", type=int, default=256, help="prompts per checkpoint")
     ap.add_argument("--revision", default=None, help="model commit hash; default = latest, recorded in run_meta")
-    ap.add_argument("--max-model-len", type=int, default=16384)
+    ap.add_argument("--max-model-len", type=int, default=8192,
+                    help="8192 fits a 24 GB GPU (RTX 4090); use 16384 with --qwen-thinking")
     ap.add_argument("--gpu-mem", type=float, default=0.92)
     ap.add_argument("--max-tokens", type=int, default=None)
     ap.add_argument("--mm-off", action="store_true", help="disable image/audio inputs to save GPU memory")
