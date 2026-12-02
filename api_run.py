@@ -5,6 +5,11 @@
     python api_run.py run     --model haiku --sample   # 240-prompt sample through the batch API
     python api_run.py run     --model haiku            # everything else; resumes automatically
     python api_run.py status  --model haiku            # what is queued / finished
+    python api_run.py realtime --model gpt6luna        # no batch: 32 requests at once, full price, fast
+
+`realtime` skips prompts already answered or still inside a submitted batch, saves every 50 answers,
+retries rate-limit errors with backoff, and can be stopped and rerun at any time. Lower --workers if the
+account keeps hitting its rate limit.
 
 `run` submits batches, polls every --poll seconds, collects finished batches and submits more until every
 prompt has an answer. It is safe to stop (Ctrl-C, closed laptop) and start again: finished answers are in
@@ -30,6 +35,7 @@ import hashlib
 import json
 import os
 import platform
+import random
 import sys
 import time
 
@@ -199,6 +205,59 @@ class Run:
         if todo:
             print("\nlast answer:\n" + rec["text"][:1500])
 
+    # ----- realtime, many requests at once (full price, fast) -----
+    def call_one(self, p):
+        """One realtime request with retries on rate limits and server errors."""
+        b = self.body(p)
+        for attempt in range(8):
+            try:
+                if self.provider == "openai":
+                    r = self.client.chat.completions.create(**b)
+                    return self.parse_openai(p, r.model_dump(), "realtime")
+                return self.parse_anthropic(p, self.client.messages.create(**b), "realtime")
+            except Exception as e:  # rate limit, overload, timeout, connection reset
+                name = type(e).__name__
+                status = getattr(e, "status_code", None)
+                if status in (400, 401, 403, 404) or name in ("BadRequestError", "AuthenticationError",
+                                                              "PermissionDeniedError", "NotFoundError"):
+                    raise  # a real error in the request or key: stop instead of retrying
+                time.sleep(min(60, 2 ** attempt) + random.random())
+        return None
+
+    def realtime(self):
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        todo, gave_up = self.pending()
+        busy = len(self.in_flight())
+        print(f"realtime: {len(todo)} prompts, {self.args.workers} at once -> {self.out_path}"
+              + (f" (skipping {busy} prompts still in a submitted batch)" if busy else ""))
+        self.write_meta("realtime")
+        t0, done, failed = time.time(), 0, 0
+        buf = []
+        with ThreadPoolExecutor(max_workers=self.args.workers) as ex:
+            futs = [ex.submit(self.call_one, p) for p in todo]
+            try:
+                for f in as_completed(futs):
+                    rec = f.result()
+                    if rec is None:
+                        failed += 1
+                        continue
+                    buf.append(rec)
+                    done += 1
+                    if len(buf) >= 50:
+                        self.append(buf)
+                        buf = []
+                    if done % 200 == 0:
+                        rate = done / (time.time() - t0) * 3600
+                        eta = (len(todo) - done - failed) / rate if rate else 0
+                        print(f"[{now()}] {done}/{len(todo)} saved | {rate:.0f}/hour | ETA {eta:.1f} h", flush=True)
+            except KeyboardInterrupt:
+                print("stopping; answers so far are saved, rerun to continue")
+                for f in futs:
+                    f.cancel()
+            finally:
+                self.append(buf)
+        print(f"done: {done} saved, {failed} failed after retries (rerun to retry them)")
+
     # ----- batch -----
     def open_batches(self):
         return [b for b in self.state["batches"] if not b.get("collected")]
@@ -351,7 +410,7 @@ def get_client(provider):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["smoke", "run", "submit", "status", "collect"])
+    ap.add_argument("cmd", choices=["smoke", "realtime", "run", "submit", "status", "collect"])
     ap.add_argument("--model", choices=MODELS, required=True)
     ap.add_argument("--model-id", default=None, help="override the API model string")
     ap.add_argument("--prompts", default="prompts.jsonl")
@@ -364,6 +423,7 @@ def main(argv=None):
                     help="batches in flight at once (more = faster, but OpenAI caps queued tokens per tier)")
     ap.add_argument("--poll", type=int, default=120, help="seconds between status checks in run")
     ap.add_argument("--send-seed", action="store_true", help="also send the seed to OpenAI")
+    ap.add_argument("--workers", type=int, default=32, help="requests at once for realtime")
     args = ap.parse_args(argv)
     r = Run(args)
     if args.cmd == "submit":
