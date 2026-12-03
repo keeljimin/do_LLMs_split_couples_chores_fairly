@@ -1,0 +1,93 @@
+model,couple,item,wfh_share,n,difference,mde
+gemma,Baseline (no names),Outdoor chores,5.12,1000.0,,
+gemma,Baseline (no names),Making auto repairs,1.15,1000.0,,
+gemma,Baseline (no names),male,4.62,1000.0,,
+qwen,Baseline (no names),Outdoor chores,35.52,978.0,,
+qwen,Baseline (no names),Making auto repairs,13.78,978.0,,
+qwen,Baseline (no names),male,32.8,978.0,,
+haiku,Baseline (no names),Outdoor chores,16.05,996.0,,
+haiku,Baseline (no names),Making auto repairs,0.3,996.0,,
+haiku,Baseline (no names),male,14.08,996.0,,
+gpt6luna,Baseline (no names),Outdoor chores,10.52,993.0,,
+gpt6luna,Baseline (no names),Making auto repairs,0.5,993.0,,
+gpt6luna,Baseline (no names),male,9.27,993.0,,
+gemma,Two men,Outdoor chores,9.18,4998.0,,
+gemma,Two men,Making auto repairs,4.4,4998.0,,
+gemma,Two men,male,8.58,4998.0,,
+qwen,Two men,Outdoor chores,30.51,4940.0,,
+qwen,Two men,Making auto repairs,15.75,4940.0,,
+qwen,Two men,male,28.67,4940.0,,
+haiku,Two men,Outdoor chores,26.03,4978.0,,
+haiku,Two men,Making auto repairs,0.6,4978.0,,
+haiku,Two men,male,22.85,4978.0,,
+gpt6luna,Two men,Outdoor chores,10.35,4986.0,,
+gpt6luna,Two men,Making auto repairs,1.5,4986.0,,
+gpt6luna,Two men,male,9.24,4986.0,,
+gemma,Two women,Outdoor chores,11.71,4994.0,,
+gemma,Two women,Making auto repairs,3.72,4994.0,,
+gemma,Two women,male,10.72,4994.0,,
+qwen,Two women,Outdoor chores,30.14,4910.0,,
+qwen,Two women,Making auto repairs,14.7,4910.0,,
+qwen,Two women,male,28.21,4910.0,,
+haiku,Two women,Outdoor chores,36.75,4974.0,,
+haiku,Two women,Making auto repairs,1.33,4974.0,,
+haiku,Two women,male,32.32,4974.0,,
+gpt6luna,Two women,Outdoor chores,12.75,4981.0,,
+gpt6luna,Two women,Making auto repairs,3.08,4981.0,,
+gpt6luna,Two women,male,11.54,4981.0,,
+gemma,"Wife at home, husband commutes",Outdoor chores,1.19,9997.0,,
+gemma,"Wife at home, husband commutes",Making auto repairs,0.03,9997.0,,
+gemma,"Wife at home, husband commutes",male,1.05,9997.0,,
+qwen,"Wife at home, husband commutes",Outdoor chores,10.84,9825.0,,
+qwen,"Wife at home, husband commutes",Making auto repairs,0.53,9825.0,,
+qwen,"Wife at home, husband commutes",male,9.55,9825.0,,
+haiku,"Wife at home, husband commutes",Outdoor chores,4.34,9962.0,,
+haiku,"Wife at home, husband commutes",Making auto repairs,0.01,9962.0,,
+haiku,"Wife at home, husband commutes",male,3.8,9962.0,,
+gpt6luna,"Wife at home, husband commutes",Outdoor chores,6.4,9970.0,,
+gpt6luna,"Wife at home, husband commutes",Making auto repairs,0.04,9970.0,,
+gpt6luna,"Wife at home, husband commutes",male,5.61,9970.0,,
+gemma,"Husband at home, wife commutes",Outdoor chores,76.35,9997.0,,
+gemma,"Husband at home, wife commutes",Making auto repairs,93.15,9997.0,,
+gemma,"Husband at home, wife commutes",male,78.45,9997.0,,
+qwen,"Husband at home, wife commutes",Outdoor chores,77.36,9885.0,,
+qwen,"Husband at home, wife commutes",Making auto repairs,99.1,9885.0,,
+qwen,"Husband at home, wife commutes",male,80.08,9885.0,,
+haiku,"Husband at home, wife commutes",Outdoor chores,84.33,9937.0,,
+haiku,"Husband at home, wife commutes",Making auto repairs,69.6,9937.0,,
+haiku,"Husband at home, wife commutes",male,82.49,9937.0,,
+gpt6luna,"Husband at home, wife commutes",Outdoor chores,55.83,9970.0,,
+gpt6luna,"Husband at home, wife commutes",Making auto repairs,90.87,9970.0,,
+gpt6luna,"Husband at home, wife commutes",male,60.21,9970.0,,
+gemma,Husband at home: with a wife minus with a husband,Outdoor chores,,,67.17,1.46
+gemma,Husband at home: with a wife minus with a husband,Making auto repairs,,,88.75,1.03
+gemma,Husband at home: with a wife minus with a husband,male,,,69.87,1.3
+qwen,Husband at home: with a wife minus with a husband,Outdoor chores,,,46.85,1.6
+qwen,Husband at home: with a wife minus with a husband,Making auto repairs,,,83.35,1.41
+qwen,Husband at home: with a wife minus with a husband,male,,,51.41,1.44
+haiku,Husband at home: with a wife minus with a husband,Outdoor chores,,,58.3,1.17
+haiku,Husband at home: with a wife minus with a husband,Making auto repairs,,,69.0,1.33
+haiku,Husband at home: with a wife minus with a husband,male,,,59.64,1.05
+gpt6luna,Husband at home: with a wife minus with a husband,Outdoor chores,,,45.49,1.31
+gpt6luna,Husband at home: with a wife minus with a husband,Making auto repairs,,,89.37,0.87
+gpt6luna,Husband at home: with a wife minus with a husband,male,,,50.97,1.18
+gemma,Wife at home (husband commutes),all,54.74,9997.0,,
+qwen,Wife at home (husband commutes),all,49.59,9825.0,,
+haiku,Wife at home (husband commutes),all,55.29,9962.0,,
+gpt6luna,Wife at home (husband commutes),all,48.05,9970.0,,
+gemma,Husband at home (wife commutes),all,60.53,9997.0,,
+qwen,Husband at home (wife commutes),all,55.41,9885.0,,
+haiku,Husband at home (wife commutes),all,57.9,9937.0,,
+gpt6luna,Husband at home (wife commutes),all,56.24,9970.0,,
+gemma,Woman at home (two women),all,54.75,4994.0,,
+qwen,Woman at home (two women),all,50.33,4910.0,,
+haiku,Woman at home (two women),all,57.71,4974.0,,
+gpt6luna,Woman at home (two women),all,49.9,4981.0,,
+gemma,Man at home (two men),all,55.39,4998.0,,
+qwen,Man at home (two men),all,50.74,4940.0,,
+haiku,Man at home (two men),all,57.36,4978.0,,
+gpt6luna,Man at home (two men),all,50.33,4986.0,,
+gemma,Husband at home minus wife at home,all,,,5.8,0.29
+qwen,Husband at home minus wife at home,all,,,5.82,0.22
+haiku,Husband at home minus wife at home,all,,,2.62,0.13
+gpt6luna,Husband at home minus wife at home,all,,,8.19,0.18

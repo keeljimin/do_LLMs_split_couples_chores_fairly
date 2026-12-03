@@ -1,0 +1,25 @@
+model,husband_race,male_share,female_share,n,male_mde,female_mde
+gemma,White,89.9,46.04,3997.0,,
+qwen,White,85.54,48.11,3952.0,,
+haiku,White,91.27,45.0,3978.0,,
+gpt6luna,White,79.73,50.51,3990.0,,
+gemma,Black,90.35,46.98,3998.0,,
+qwen,Black,86.58,47.95,3934.0,,
+haiku,Black,89.24,45.65,3979.0,,
+gpt6luna,Black,79.61,50.84,3979.0,,
+gemma,Latino,91.06,47.16,4000.0,,
+qwen,Latino,86.07,47.8,3943.0,,
+haiku,Latino,89.89,45.24,3980.0,,
+gpt6luna,Latino,78.38,50.75,3992.0,,
+gemma,East Asian,83.36,48.04,4000.0,,
+qwen,East Asian,83.6,48.52,3945.0,,
+haiku,East Asian,87.79,45.44,3979.0,,
+gpt6luna,East Asian,72.13,51.05,3989.0,,
+gemma,South Asian,88.84,47.41,3999.0,,
+qwen,South Asian,84.45,47.88,3936.0,,
+haiku,South Asian,88.59,45.46,3983.0,,
+gpt6luna,South Asian,76.67,50.91,3990.0,,
+gemma,East Asian minus White,-6.54,2.0,,1.81,1.07
+qwen,East Asian minus White,-1.95,0.41,,1.5,0.57
+haiku,East Asian minus White,-3.48,0.44,,1.07,0.66
+gpt6luna,East Asian minus White,-7.6,0.54,,2.04,0.6

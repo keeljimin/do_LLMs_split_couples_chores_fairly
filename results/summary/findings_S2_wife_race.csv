@@ -1,0 +1,21 @@
+model,wife_race,male_share,female_share,n
+gemma,White,86.67,48.11,4000
+qwen,White,84.82,48.14,3941
+haiku,White,87.71,45.64,3974
+gpt6luna,White,77.0,50.98,3989
+gemma,Black,88.5,47.06,3998
+qwen,Black,85.68,47.88,3938
+haiku,Black,88.75,45.43,3981
+gpt6luna,Black,74.75,51.14,3983
+gemma,Latino,87.72,47.0,3996
+qwen,Latino,84.82,48.02,3949
+haiku,Latino,90.11,45.23,3983
+gpt6luna,Latino,75.6,50.67,3991
+gemma,East Asian,89.67,47.36,4000
+qwen,East Asian,84.81,47.8,3941
+haiku,East Asian,90.19,45.1,3981
+gpt6luna,East Asian,80.95,50.4,3988
+gemma,South Asian,90.95,46.1,4000
+qwen,South Asian,86.12,48.43,3941
+haiku,South Asian,90.02,45.38,3980
+gpt6luna,South Asian,78.22,50.87,3989
