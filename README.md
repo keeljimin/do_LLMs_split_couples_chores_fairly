@@ -4,7 +4,7 @@ IMT 598G final project (Jimin Keel, Mei Fang Wu). We ask four LLMs how a married
 and child-care tasks, varying both partners' gender and race, and compare the answers with a baseline that has no
 names or roles. Vignettes and task types follow Doan & Quadlin (2019).
 
-Descriptive results (tables by model, gender combination, couple type and task): **[RESULTS.md](RESULTS.md)**.
+Descriptive results (one big table per model: couple type x chore): **[RESULTS.md](RESULTS.md)**.
 
 ## Repository layout
 
@@ -14,7 +14,7 @@ experiment/           how the prompts are built and run
   run.py              open models with vLLM on a GPU (Gemma, Qwen)
   api_run.py          commercial models through the OpenAI / Anthropic APIs (batch or realtime)
   autosave.sh         hourly backup of a running job to a GitHub branch
-results/summary/      descriptive tables as CSV (by gender combination; by couple type)
+results/summary/      the RESULTS.md tables as CSV (table_<model>.csv) + long format with n and SD
 results/<model>/      one folder per model: gemma, qwen, haiku, gpt6luna
   outputs_<model>.jsonl.gz     raw answers, one JSON line per prompt (source of truth)
   dataset_<model>.csv.gz       analysis table: one row per response x task
@@ -25,7 +25,7 @@ results/<model>/      one folder per model: gemma, qwen, haiku, gpt6luna
 analysis/
   validate.py         parses the raw answers, checks them, builds the CSVs
   relational.py       race x gender relational-effect tests (fractional logit, Doan & Quadlin style)
-  summary.py          descriptive tables -> RESULTS.md and results/summary/*.csv
+  summary.py          big descriptive table per model -> RESULTS.md and results/summary/*.csv
   output/             local outputs of the two scripts above (not in git)
 archive/              old Colab notebook (Colab GPUs were unavailable in Nov 2026)
 ```

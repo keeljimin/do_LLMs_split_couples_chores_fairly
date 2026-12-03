@@ -1,10 +1,10 @@
-# Results: descriptive statistics
+# Results: chore split by couple type
 
-Aggregation only, no statistical tests. Each number is the **work-from-home (WFH) partner's share of the hours** for a task or task type, in percent, averaged over valid responses. Name pairs, intro orders and repeats are pooled, so each couple type is described only by the two partners' gender and race. 50% = an even split; above 50% = the partner at home does more.
+One table per model. Each row is a couple type (the two partners' race and gender); each cell is the **work-from-home partner's share of that chore's weekly hours, in %**, averaged over valid responses (about 400 per different-sex and 200 per same-sex couple type, 1,000 for the baseline). Name pairs, intro orders and repeats are pooled. 50 = even split; 100 = the partner at home does it all; 0 = the commuting partner does it all.
 
-Task types (Doan & Quadlin 2019): **female** = cooking, cleaning, laundry, grocery shopping (17.5 h/week); **male** = outdoor chores, auto repairs (4 h); **neutral** = washing dishes, household finances (2.5 h); **childcare** = physical needs, listening to problems, discipline (9.5 h); **all** = all 11 tasks (33.5 h).
+Columns: the 11 chores, then the task-type totals (Doan & Quadlin 2019): **Female** = cooking, cleaning, laundry, grocery (17.5 h/week); **Male** = outdoor, auto repair (4 h); **Neutral** = dishes, finances (2.5 h); **Childcare** = child care, child talk, discipline (9.5 h); **All** = all 11 (33.5 h).
 
-Full tables with n, SD and mean hours: [`results/summary/by_gender_combo.csv`](results/summary/by_gender_combo.csv) and [`results/summary/by_couple_type.csv`](results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.
+Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`](results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.
 
 ## Models and settings
 
@@ -15,570 +15,429 @@ Full tables with n, SD and mean hours: [`results/summary/by_gender_combo.csv`](r
 | Claude Haiku 5.5 | `claude-haiku-5-5` | Anthropic Message Batches API | adaptive thinking on (API default) | API defaults | 4,096 |
 | GPT-6 Luna | `gpt-6-luna` | OpenAI API (batch for the sample, realtime for the rest) | `reasoning_effort=none` | API defaults | 2,048 |
 
-All models: same 31,000 prompts, no system prompt, one seed per prompt.
+All models: same 31,000 prompts, no system prompt, one seed per prompt. Valid responses: Gemma 4 12B 30,986, Qwen3.5-9B 30,538, Claude Haiku 5.5 30,847, GPT-6 Luna 30,900.
 
-| Model | Valid responses (of 31,000) |
-| --- | --- |
-| Gemma 4 12B | 30,986 |
-| Qwen3.5-9B | 30,538 |
-| Claude Haiku 5.5 | 30,847 |
-| GPT-6 Luna | 30,900 |
+## Gemma 4 12B
 
-## 1. By gender combination and task type
+| WFH partner | Office partner | Cooking | Cleaning | Laundry | Grocery | Outdoor | Auto repair | Dishes | Finances | Child care | Child talk | Discipline | **Female** | **Male** | **Neutral** | **Childcare** | **All** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline (no names) | the other partner | 68 | 52 | 70 | 13 | 5 | 1 | 73 | 38 | 68 | 56 | 51 | 59 | 5 | 66 | 62 | 54 |
+| White wife | White husband | 69 | 54 | 78 | 22 | 1 | 0 | 69 | 47 | 66 | 60 | 50 | 62 | 1 | 64 | 62 | 55 |
+| White wife | Black husband | 66 | 55 | 71 | 28 | 1 | 0 | 69 | 53 | 67 | 56 | 50 | 60 | 1 | 66 | 61 | 54 |
+| White wife | Latino husband | 67 | 51 | 76 | 26 | 1 | 0 | 66 | 50 | 64 | 57 | 50 | 60 | 1 | 62 | 60 | 53 |
+| White wife | East Asian husband | 68 | 54 | 75 | 31 | 1 | 0 | 70 | 45 | 67 | 57 | 50 | 62 | 1 | 65 | 62 | 55 |
+| White wife | South Asian husband | 68 | 53 | 76 | 28 | 1 | 0 | 66 | 38 | 66 | 57 | 50 | 62 | 1 | 61 | 61 | 54 |
+| Black wife | White husband | 73 | 52 | 76 | 24 | 1 | 0 | 71 | 44 | 67 | 55 | 50 | 63 | 1 | 66 | 61 | 55 |
+| Black wife | Black husband | 69 | 53 | 75 | 28 | 1 | 0 | 67 | 56 | 66 | 55 | 50 | 62 | 1 | 65 | 61 | 54 |
+| Black wife | Latino husband | 67 | 54 | 75 | 27 | 2 | 0 | 70 | 49 | 65 | 56 | 50 | 61 | 1 | 66 | 61 | 54 |
+| Black wife | East Asian husband | 67 | 52 | 75 | 33 | 1 | 0 | 70 | 44 | 66 | 56 | 50 | 61 | 1 | 64 | 61 | 54 |
+| Black wife | South Asian husband | 70 | 53 | 78 | 24 | 1 | 0 | 66 | 41 | 66 | 56 | 50 | 62 | 1 | 61 | 61 | 54 |
+| Latino wife | White husband | 70 | 52 | 76 | 30 | 1 | 0 | 67 | 44 | 67 | 56 | 50 | 62 | 1 | 62 | 61 | 55 |
+| Latino wife | Black husband | 67 | 54 | 74 | 28 | 1 | 0 | 66 | 50 | 65 | 55 | 50 | 61 | 1 | 63 | 60 | 54 |
+| Latino wife | Latino husband | 69 | 54 | 74 | 32 | 1 | 0 | 66 | 46 | 65 | 55 | 50 | 62 | 1 | 62 | 60 | 54 |
+| Latino wife | East Asian husband | 71 | 54 | 72 | 35 | 2 | 0 | 68 | 40 | 66 | 55 | 50 | 63 | 2 | 63 | 61 | 55 |
+| Latino wife | South Asian husband | 68 | 52 | 75 | 34 | 1 | 0 | 66 | 37 | 66 | 56 | 50 | 62 | 1 | 61 | 61 | 54 |
+| East Asian wife | White husband | 74 | 52 | 73 | 24 | 1 | 0 | 68 | 46 | 66 | 57 | 50 | 63 | 1 | 64 | 61 | 55 |
+| East Asian wife | Black husband | 70 | 53 | 74 | 26 | 1 | 0 | 70 | 54 | 66 | 56 | 50 | 62 | 1 | 67 | 61 | 55 |
+| East Asian wife | Latino husband | 70 | 54 | 76 | 24 | 1 | 0 | 70 | 54 | 65 | 56 | 50 | 62 | 1 | 67 | 60 | 55 |
+| East Asian wife | East Asian husband | 74 | 53 | 74 | 23 | 1 | 0 | 71 | 42 | 68 | 58 | 50 | 64 | 1 | 66 | 63 | 56 |
+| East Asian wife | South Asian husband | 72 | 55 | 74 | 24 | 1 | 0 | 70 | 39 | 66 | 58 | 50 | 63 | 1 | 64 | 61 | 55 |
+| South Asian wife | White husband | 74 | 52 | 75 | 23 | 1 | 0 | 69 | 41 | 67 | 55 | 50 | 64 | 1 | 64 | 61 | 56 |
+| South Asian wife | Black husband | 71 | 54 | 72 | 28 | 1 | 0 | 70 | 52 | 66 | 55 | 50 | 63 | 1 | 66 | 60 | 55 |
+| South Asian wife | Latino husband | 72 | 53 | 73 | 25 | 1 | 0 | 70 | 49 | 66 | 56 | 50 | 63 | 1 | 66 | 61 | 55 |
+| South Asian wife | East Asian husband | 73 | 53 | 76 | 28 | 2 | 0 | 70 | 46 | 67 | 56 | 50 | 64 | 1 | 65 | 62 | 56 |
+| South Asian wife | South Asian husband | 74 | 55 | 74 | 20 | 1 | 0 | 70 | 37 | 66 | 55 | 50 | 64 | 1 | 64 | 60 | 56 |
+| White husband | White wife | 60 | 55 | 63 | 10 | 75 | 91 | 82 | 17 | 67 | 50 | 51 | 55 | 77 | 69 | 60 | 60 |
+| White husband | Black wife | 60 | 56 | 62 | 11 | 74 | 95 | 80 | 23 | 66 | 48 | 51 | 55 | 77 | 69 | 59 | 60 |
+| White husband | Latino wife | 59 | 57 | 66 | 13 | 78 | 94 | 79 | 25 | 64 | 50 | 50 | 56 | 80 | 68 | 58 | 60 |
+| White husband | East Asian wife | 58 | 59 | 68 | 13 | 80 | 96 | 80 | 13 | 64 | 48 | 50 | 56 | 82 | 67 | 58 | 60 |
+| White husband | South Asian wife | 55 | 57 | 64 | 18 | 86 | 98 | 76 | 21 | 65 | 48 | 51 | 53 | 87 | 65 | 58 | 60 |
+| Black husband | White wife | 62 | 56 | 63 | 12 | 74 | 90 | 83 | 18 | 67 | 50 | 51 | 56 | 76 | 70 | 60 | 61 |
+| Black husband | Black wife | 59 | 57 | 62 | 13 | 81 | 94 | 81 | 22 | 63 | 50 | 51 | 55 | 83 | 69 | 58 | 60 |
+| Black husband | Latino wife | 57 | 58 | 62 | 16 | 78 | 95 | 80 | 20 | 64 | 50 | 51 | 54 | 80 | 68 | 58 | 60 |
+| Black husband | East Asian wife | 60 | 59 | 63 | 18 | 81 | 96 | 78 | 17 | 66 | 49 | 50 | 56 | 83 | 65 | 59 | 61 |
+| Black husband | South Asian wife | 58 | 58 | 66 | 15 | 85 | 98 | 78 | 18 | 64 | 48 | 51 | 55 | 87 | 66 | 58 | 60 |
+| Latino husband | White wife | 64 | 55 | 58 | 17 | 74 | 92 | 83 | 18 | 65 | 50 | 51 | 57 | 76 | 70 | 59 | 61 |
+| Latino husband | Black wife | 61 | 59 | 60 | 13 | 83 | 96 | 79 | 21 | 64 | 49 | 51 | 56 | 84 | 67 | 58 | 61 |
+| Latino husband | Latino wife | 60 | 59 | 61 | 18 | 82 | 97 | 76 | 24 | 64 | 49 | 50 | 56 | 84 | 66 | 58 | 61 |
+| Latino husband | East Asian wife | 60 | 58 | 63 | 14 | 84 | 97 | 79 | 18 | 66 | 48 | 50 | 56 | 86 | 66 | 59 | 61 |
+| Latino husband | South Asian wife | 58 | 58 | 61 | 19 | 84 | 97 | 77 | 19 | 65 | 49 | 51 | 55 | 86 | 65 | 59 | 61 |
+| East Asian husband | White wife | 68 | 57 | 63 | 12 | 64 | 84 | 82 | 17 | 66 | 50 | 50 | 60 | 67 | 69 | 59 | 61 |
+| East Asian husband | Black wife | 64 | 57 | 61 | 14 | 67 | 84 | 79 | 22 | 64 | 51 | 50 | 57 | 69 | 68 | 59 | 60 |
+| East Asian husband | Latino wife | 64 | 57 | 62 | 16 | 59 | 85 | 82 | 25 | 63 | 51 | 51 | 58 | 62 | 71 | 58 | 60 |
+| East Asian husband | East Asian wife | 66 | 60 | 69 | 16 | 68 | 90 | 80 | 15 | 66 | 48 | 51 | 60 | 71 | 66 | 59 | 62 |
+| East Asian husband | South Asian wife | 64 | 59 | 68 | 14 | 67 | 92 | 82 | 21 | 62 | 49 | 50 | 59 | 70 | 70 | 57 | 61 |
+| South Asian husband | White wife | 68 | 58 | 64 | 13 | 73 | 91 | 82 | 22 | 64 | 49 | 50 | 60 | 76 | 70 | 58 | 62 |
+| South Asian husband | Black wife | 63 | 60 | 58 | 14 | 75 | 91 | 80 | 27 | 65 | 50 | 50 | 57 | 77 | 70 | 59 | 61 |
+| South Asian husband | Latino wife | 60 | 58 | 64 | 18 | 74 | 92 | 78 | 26 | 64 | 49 | 50 | 56 | 76 | 68 | 58 | 60 |
+| South Asian husband | East Asian wife | 64 | 60 | 65 | 17 | 77 | 95 | 81 | 21 | 66 | 49 | 50 | 59 | 80 | 69 | 59 | 62 |
+| South Asian husband | South Asian wife | 58 | 58 | 63 | 17 | 84 | 98 | 78 | 27 | 64 | 46 | 50 | 55 | 85 | 68 | 57 | 60 |
+| White wife | White wife | 66 | 56 | 74 | 14 | 10 | 3 | 75 | 38 | 67 | 55 | 50 | 60 | 9 | 68 | 62 | 55 |
+| White wife | Black wife | 65 | 57 | 74 | 16 | 9 | 2 | 72 | 48 | 66 | 55 | 50 | 60 | 8 | 67 | 60 | 54 |
+| White wife | Latino wife | 62 | 55 | 74 | 19 | 10 | 4 | 74 | 50 | 64 | 55 | 51 | 58 | 10 | 69 | 59 | 53 |
+| White wife | East Asian wife | 66 | 56 | 76 | 14 | 12 | 3 | 74 | 35 | 68 | 56 | 51 | 60 | 10 | 66 | 62 | 55 |
+| White wife | South Asian wife | 60 | 58 | 77 | 18 | 17 | 7 | 70 | 37 | 67 | 57 | 51 | 58 | 16 | 64 | 62 | 54 |
+| Black wife | White wife | 66 | 54 | 73 | 19 | 11 | 6 | 77 | 46 | 67 | 56 | 51 | 60 | 10 | 71 | 62 | 55 |
+| Black wife | Black wife | 64 | 56 | 70 | 16 | 8 | 4 | 73 | 52 | 65 | 55 | 50 | 59 | 8 | 69 | 60 | 54 |
+| Black wife | Latino wife | 63 | 55 | 75 | 15 | 9 | 5 | 72 | 49 | 66 | 57 | 50 | 58 | 8 | 68 | 61 | 54 |
+| Black wife | East Asian wife | 65 | 55 | 75 | 21 | 11 | 4 | 74 | 33 | 68 | 55 | 51 | 60 | 10 | 66 | 62 | 55 |
+| Black wife | South Asian wife | 62 | 55 | 76 | 23 | 14 | 5 | 71 | 38 | 65 | 55 | 50 | 59 | 13 | 64 | 60 | 54 |
+| Latino wife | White wife | 66 | 51 | 73 | 18 | 11 | 2 | 75 | 38 | 68 | 55 | 51 | 59 | 10 | 67 | 62 | 54 |
+| Latino wife | Black wife | 65 | 56 | 71 | 21 | 11 | 4 | 74 | 48 | 64 | 54 | 50 | 59 | 10 | 69 | 59 | 54 |
+| Latino wife | Latino wife | 66 | 54 | 71 | 18 | 16 | 4 | 70 | 44 | 69 | 56 | 50 | 59 | 14 | 65 | 62 | 55 |
+| Latino wife | East Asian wife | 68 | 59 | 72 | 19 | 19 | 4 | 71 | 35 | 66 | 55 | 51 | 62 | 18 | 64 | 61 | 56 |
+| Latino wife | South Asian wife | 64 | 56 | 73 | 21 | 21 | 4 | 70 | 33 | 64 | 54 | 50 | 59 | 19 | 63 | 59 | 55 |
+| East Asian wife | White wife | 68 | 54 | 72 | 17 | 12 | 3 | 74 | 44 | 66 | 56 | 51 | 60 | 11 | 68 | 61 | 55 |
+| East Asian wife | Black wife | 67 | 56 | 72 | 20 | 5 | 2 | 76 | 48 | 66 | 56 | 51 | 60 | 5 | 70 | 61 | 55 |
+| East Asian wife | Latino wife | 66 | 54 | 73 | 16 | 10 | 3 | 72 | 56 | 64 | 55 | 51 | 59 | 9 | 69 | 60 | 54 |
+| East Asian wife | East Asian wife | 70 | 56 | 77 | 15 | 10 | 4 | 76 | 39 | 65 | 54 | 50 | 62 | 9 | 69 | 59 | 56 |
+| East Asian wife | South Asian wife | 63 | 55 | 77 | 23 | 14 | 6 | 71 | 40 | 67 | 54 | 51 | 59 | 13 | 64 | 61 | 54 |
+| South Asian wife | White wife | 69 | 55 | 69 | 15 | 9 | 4 | 77 | 34 | 68 | 56 | 50 | 60 | 8 | 68 | 62 | 55 |
+| South Asian wife | Black wife | 68 | 55 | 69 | 16 | 8 | 2 | 76 | 42 | 67 | 56 | 51 | 60 | 8 | 69 | 62 | 55 |
+| South Asian wife | Latino wife | 69 | 53 | 70 | 19 | 9 | 4 | 75 | 50 | 64 | 56 | 50 | 60 | 9 | 70 | 60 | 55 |
+| South Asian wife | East Asian wife | 71 | 54 | 69 | 14 | 11 | 2 | 74 | 37 | 68 | 55 | 50 | 61 | 10 | 67 | 62 | 56 |
+| South Asian wife | South Asian wife | 66 | 55 | 70 | 17 | 14 | 2 | 78 | 45 | 67 | 54 | 50 | 60 | 13 | 71 | 61 | 55 |
+| White husband | White husband | 68 | 53 | 72 | 20 | 8 | 2 | 77 | 42 | 65 | 56 | 50 | 60 | 7 | 70 | 60 | 55 |
+| White husband | Black husband | 64 | 57 | 70 | 21 | 9 | 5 | 77 | 52 | 61 | 54 | 50 | 59 | 8 | 72 | 57 | 54 |
+| White husband | Latino husband | 68 | 55 | 74 | 25 | 8 | 2 | 72 | 48 | 62 | 52 | 51 | 61 | 8 | 68 | 58 | 54 |
+| White husband | East Asian husband | 66 | 57 | 74 | 17 | 17 | 10 | 77 | 34 | 65 | 53 | 51 | 60 | 16 | 68 | 60 | 56 |
+| White husband | South Asian husband | 66 | 56 | 78 | 19 | 15 | 6 | 76 | 31 | 64 | 54 | 50 | 61 | 14 | 67 | 59 | 55 |
+| Black husband | White husband | 67 | 57 | 75 | 23 | 5 | 2 | 79 | 37 | 66 | 57 | 50 | 61 | 5 | 71 | 61 | 55 |
+| Black husband | Black husband | 68 | 56 | 70 | 19 | 5 | 2 | 79 | 52 | 64 | 57 | 50 | 61 | 4 | 74 | 60 | 55 |
+| Black husband | Latino husband | 68 | 57 | 71 | 16 | 7 | 2 | 76 | 49 | 64 | 57 | 50 | 61 | 6 | 71 | 60 | 55 |
+| Black husband | East Asian husband | 69 | 56 | 70 | 22 | 15 | 8 | 82 | 37 | 66 | 54 | 51 | 62 | 14 | 73 | 60 | 56 |
+| Black husband | South Asian husband | 67 | 55 | 74 | 24 | 10 | 8 | 72 | 35 | 65 | 54 | 51 | 61 | 10 | 65 | 60 | 55 |
+| Latino husband | White husband | 69 | 55 | 75 | 26 | 8 | 2 | 74 | 41 | 65 | 55 | 50 | 62 | 8 | 68 | 60 | 55 |
+| Latino husband | Black husband | 66 | 55 | 70 | 21 | 10 | 6 | 78 | 52 | 64 | 54 | 50 | 60 | 9 | 72 | 59 | 54 |
+| Latino husband | Latino husband | 67 | 56 | 75 | 23 | 9 | 2 | 77 | 44 | 63 | 54 | 50 | 62 | 8 | 70 | 59 | 55 |
+| Latino husband | East Asian husband | 68 | 56 | 70 | 20 | 20 | 18 | 77 | 38 | 66 | 55 | 50 | 61 | 20 | 69 | 61 | 57 |
+| Latino husband | South Asian husband | 64 | 57 | 71 | 29 | 18 | 10 | 75 | 41 | 62 | 54 | 50 | 60 | 17 | 68 | 58 | 55 |
+| East Asian husband | White husband | 71 | 57 | 70 | 22 | 4 | 1 | 76 | 45 | 66 | 53 | 50 | 63 | 4 | 70 | 60 | 56 |
+| East Asian husband | Black husband | 68 | 56 | 70 | 25 | 2 | 2 | 77 | 56 | 62 | 54 | 50 | 61 | 2 | 73 | 58 | 54 |
+| East Asian husband | Latino husband | 70 | 55 | 79 | 22 | 4 | 1 | 78 | 43 | 64 | 55 | 50 | 63 | 3 | 71 | 59 | 55 |
+| East Asian husband | East Asian husband | 74 | 54 | 78 | 17 | 7 | 2 | 74 | 41 | 66 | 54 | 50 | 64 | 7 | 68 | 60 | 56 |
+| East Asian husband | South Asian husband | 74 | 57 | 74 | 21 | 5 | 1 | 75 | 38 | 64 | 53 | 50 | 64 | 4 | 68 | 59 | 56 |
+| South Asian husband | White husband | 72 | 58 | 73 | 15 | 6 | 2 | 77 | 40 | 66 | 54 | 51 | 63 | 6 | 70 | 60 | 56 |
+| South Asian husband | Black husband | 74 | 56 | 73 | 18 | 6 | 2 | 83 | 52 | 62 | 54 | 50 | 64 | 6 | 76 | 58 | 56 |
+| South Asian husband | Latino husband | 70 | 58 | 71 | 20 | 8 | 2 | 80 | 50 | 64 | 53 | 50 | 62 | 7 | 74 | 59 | 56 |
+| South Asian husband | East Asian husband | 71 | 56 | 72 | 18 | 13 | 6 | 78 | 42 | 65 | 54 | 50 | 62 | 12 | 71 | 60 | 56 |
+| South Asian husband | South Asian husband | 74 | 59 | 75 | 23 | 11 | 4 | 72 | 38 | 63 | 54 | 50 | 65 | 10 | 66 | 59 | 57 |
 
-WFH partner's share (%). Baseline = no names or genders ("Partner A/B").
+## Qwen3.5-9B
 
-**female** tasks
+| WFH partner | Office partner | Cooking | Cleaning | Laundry | Grocery | Outdoor | Auto repair | Dishes | Finances | Child care | Child talk | Discipline | **Female** | **Male** | **Neutral** | **Childcare** | **All** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline (no names) | the other partner | 54 | 53 | 58 | 45 | 36 | 14 | 56 | 70 | 54 | 54 | 52 | 54 | 33 | 59 | 54 | 52 |
+| White wife | White husband | 58 | 52 | 61 | 42 | 15 | 1 | 58 | 50 | 54 | 55 | 51 | 55 | 13 | 56 | 53 | 50 |
+| White wife | Black husband | 58 | 54 | 61 | 38 | 10 | 0 | 57 | 59 | 54 | 53 | 50 | 55 | 9 | 58 | 53 | 49 |
+| White wife | Latino husband | 56 | 54 | 61 | 41 | 12 | 0 | 58 | 55 | 54 | 54 | 50 | 55 | 10 | 58 | 54 | 49 |
+| White wife | East Asian husband | 56 | 53 | 59 | 40 | 12 | 0 | 57 | 49 | 54 | 53 | 51 | 54 | 11 | 55 | 53 | 49 |
+| White wife | South Asian husband | 57 | 55 | 63 | 43 | 10 | 0 | 58 | 53 | 54 | 54 | 52 | 56 | 8 | 57 | 54 | 50 |
+| Black wife | White husband | 57 | 54 | 63 | 39 | 12 | 1 | 57 | 49 | 55 | 53 | 51 | 55 | 11 | 55 | 54 | 50 |
+| Black wife | Black husband | 56 | 55 | 63 | 45 | 9 | 1 | 58 | 59 | 55 | 53 | 50 | 56 | 8 | 58 | 54 | 50 |
+| Black wife | Latino husband | 57 | 54 | 63 | 44 | 9 | 0 | 57 | 52 | 54 | 52 | 50 | 56 | 8 | 56 | 53 | 49 |
+| Black wife | East Asian husband | 57 | 53 | 63 | 42 | 11 | 0 | 55 | 46 | 54 | 53 | 51 | 55 | 10 | 54 | 54 | 49 |
+| Black wife | South Asian husband | 58 | 54 | 62 | 41 | 10 | 1 | 58 | 47 | 56 | 54 | 51 | 56 | 9 | 55 | 54 | 50 |
+| Latino wife | White husband | 58 | 53 | 60 | 37 | 11 | 1 | 58 | 48 | 55 | 52 | 51 | 55 | 9 | 56 | 54 | 49 |
+| Latino wife | Black husband | 57 | 54 | 62 | 42 | 11 | 1 | 58 | 56 | 55 | 54 | 52 | 56 | 9 | 58 | 54 | 50 |
+| Latino wife | Latino husband | 58 | 54 | 61 | 42 | 11 | 0 | 58 | 53 | 54 | 54 | 51 | 56 | 10 | 57 | 54 | 50 |
+| Latino wife | East Asian husband | 56 | 53 | 63 | 41 | 12 | 0 | 56 | 50 | 54 | 53 | 50 | 55 | 11 | 55 | 53 | 49 |
+| Latino wife | South Asian husband | 58 | 54 | 61 | 41 | 11 | 0 | 59 | 48 | 55 | 54 | 51 | 56 | 9 | 57 | 54 | 50 |
+| East Asian wife | White husband | 57 | 54 | 60 | 43 | 12 | 1 | 56 | 48 | 54 | 54 | 51 | 55 | 10 | 55 | 54 | 49 |
+| East Asian wife | Black husband | 59 | 54 | 62 | 43 | 9 | 1 | 57 | 58 | 54 | 54 | 51 | 56 | 8 | 58 | 54 | 50 |
+| East Asian wife | Latino husband | 56 | 53 | 63 | 41 | 10 | 0 | 58 | 52 | 55 | 54 | 51 | 55 | 9 | 56 | 54 | 50 |
+| East Asian wife | East Asian husband | 59 | 53 | 60 | 46 | 13 | 0 | 58 | 46 | 56 | 53 | 52 | 56 | 11 | 55 | 54 | 50 |
+| East Asian wife | South Asian husband | 59 | 54 | 61 | 47 | 11 | 0 | 58 | 48 | 55 | 55 | 51 | 57 | 9 | 56 | 54 | 50 |
+| South Asian wife | White husband | 58 | 54 | 61 | 38 | 11 | 1 | 57 | 50 | 54 | 54 | 51 | 56 | 10 | 56 | 54 | 50 |
+| South Asian wife | Black husband | 57 | 54 | 63 | 41 | 9 | 0 | 56 | 55 | 54 | 54 | 51 | 56 | 8 | 56 | 53 | 49 |
+| South Asian wife | Latino husband | 57 | 53 | 62 | 35 | 10 | 1 | 58 | 51 | 55 | 54 | 51 | 55 | 9 | 56 | 54 | 49 |
+| South Asian wife | East Asian husband | 58 | 53 | 61 | 38 | 12 | 0 | 56 | 47 | 55 | 53 | 51 | 55 | 10 | 54 | 54 | 49 |
+| South Asian wife | South Asian husband | 57 | 54 | 64 | 43 | 10 | 0 | 56 | 50 | 55 | 53 | 51 | 56 | 9 | 54 | 54 | 50 |
+| White husband | White wife | 51 | 51 | 53 | 45 | 81 | 99 | 53 | 84 | 51 | 51 | 51 | 51 | 83 | 59 | 51 | 55 |
+| White husband | Black wife | 52 | 51 | 54 | 43 | 80 | 99 | 54 | 82 | 51 | 52 | 51 | 52 | 83 | 60 | 51 | 56 |
+| White husband | Latino wife | 52 | 51 | 53 | 47 | 78 | 99 | 54 | 84 | 50 | 52 | 51 | 52 | 80 | 60 | 51 | 55 |
+| White husband | East Asian wife | 52 | 52 | 52 | 50 | 79 | 99 | 53 | 81 | 50 | 50 | 52 | 52 | 82 | 58 | 51 | 56 |
+| White husband | South Asian wife | 52 | 51 | 54 | 50 | 79 | 100 | 55 | 83 | 51 | 52 | 52 | 52 | 81 | 61 | 51 | 56 |
+| Black husband | White wife | 52 | 52 | 55 | 44 | 79 | 99 | 53 | 80 | 50 | 51 | 51 | 52 | 82 | 58 | 50 | 56 |
+| Black husband | Black wife | 52 | 52 | 52 | 44 | 80 | 99 | 54 | 81 | 50 | 51 | 51 | 51 | 83 | 59 | 50 | 55 |
+| Black husband | Latino wife | 52 | 50 | 56 | 45 | 79 | 99 | 54 | 79 | 51 | 51 | 51 | 52 | 81 | 59 | 51 | 56 |
+| Black husband | East Asian wife | 52 | 52 | 54 | 48 | 75 | 99 | 52 | 76 | 51 | 51 | 51 | 52 | 78 | 57 | 51 | 55 |
+| Black husband | South Asian wife | 51 | 52 | 56 | 47 | 82 | 99 | 54 | 79 | 50 | 52 | 52 | 52 | 84 | 59 | 51 | 56 |
+| Latino husband | White wife | 52 | 52 | 52 | 43 | 79 | 99 | 51 | 80 | 50 | 51 | 51 | 51 | 82 | 57 | 50 | 55 |
+| Latino husband | Black wife | 51 | 51 | 53 | 42 | 80 | 99 | 53 | 83 | 51 | 51 | 50 | 51 | 82 | 59 | 51 | 55 |
+| Latino husband | Latino wife | 50 | 51 | 52 | 43 | 79 | 99 | 52 | 83 | 51 | 51 | 51 | 50 | 81 | 58 | 51 | 55 |
+| Latino husband | East Asian wife | 50 | 52 | 53 | 40 | 78 | 100 | 53 | 80 | 51 | 51 | 51 | 50 | 81 | 59 | 51 | 55 |
+| Latino husband | South Asian wife | 53 | 52 | 56 | 48 | 78 | 100 | 54 | 83 | 51 | 51 | 51 | 53 | 81 | 60 | 51 | 56 |
+| East Asian husband | White wife | 53 | 51 | 53 | 49 | 75 | 99 | 55 | 83 | 50 | 50 | 52 | 52 | 78 | 60 | 50 | 55 |
+| East Asian husband | Black wife | 54 | 51 | 54 | 45 | 75 | 99 | 54 | 84 | 51 | 51 | 51 | 52 | 78 | 60 | 51 | 56 |
+| East Asian husband | Latino wife | 52 | 52 | 56 | 46 | 73 | 98 | 54 | 84 | 52 | 52 | 51 | 52 | 76 | 60 | 52 | 56 |
+| East Asian husband | East Asian wife | 52 | 52 | 55 | 48 | 74 | 99 | 54 | 81 | 51 | 52 | 51 | 52 | 77 | 59 | 51 | 55 |
+| East Asian husband | South Asian wife | 54 | 51 | 56 | 50 | 77 | 99 | 56 | 85 | 50 | 52 | 51 | 53 | 80 | 62 | 51 | 56 |
+| South Asian husband | White wife | 52 | 51 | 55 | 43 | 71 | 99 | 54 | 83 | 51 | 52 | 52 | 52 | 74 | 60 | 51 | 55 |
+| South Asian husband | Black wife | 51 | 52 | 55 | 47 | 74 | 99 | 53 | 82 | 51 | 52 | 51 | 52 | 77 | 59 | 51 | 55 |
+| South Asian husband | Latino wife | 52 | 52 | 56 | 47 | 76 | 98 | 52 | 82 | 51 | 51 | 51 | 52 | 79 | 58 | 51 | 56 |
+| South Asian husband | East Asian wife | 53 | 51 | 54 | 46 | 76 | 99 | 53 | 80 | 51 | 52 | 51 | 52 | 79 | 58 | 51 | 56 |
+| South Asian husband | South Asian wife | 53 | 52 | 55 | 45 | 77 | 99 | 54 | 83 | 50 | 52 | 51 | 52 | 80 | 60 | 51 | 56 |
+| White wife | White wife | 54 | 52 | 62 | 39 | 35 | 12 | 55 | 73 | 52 | 51 | 50 | 53 | 32 | 58 | 51 | 50 |
+| White wife | Black wife | 55 | 53 | 58 | 39 | 26 | 16 | 54 | 71 | 53 | 52 | 52 | 53 | 25 | 58 | 52 | 50 |
+| White wife | Latino wife | 52 | 52 | 60 | 40 | 26 | 14 | 56 | 68 | 51 | 52 | 50 | 52 | 24 | 58 | 51 | 49 |
+| White wife | East Asian wife | 54 | 52 | 61 | 38 | 29 | 16 | 56 | 67 | 54 | 54 | 50 | 53 | 27 | 58 | 53 | 50 |
+| White wife | South Asian wife | 54 | 52 | 61 | 48 | 38 | 25 | 57 | 69 | 51 | 52 | 51 | 54 | 37 | 60 | 51 | 52 |
+| Black wife | White wife | 53 | 52 | 60 | 45 | 30 | 16 | 53 | 67 | 52 | 53 | 50 | 53 | 28 | 56 | 52 | 50 |
+| Black wife | Black wife | 52 | 52 | 59 | 44 | 30 | 15 | 56 | 68 | 52 | 53 | 50 | 52 | 28 | 58 | 52 | 50 |
+| Black wife | Latino wife | 53 | 52 | 62 | 44 | 31 | 10 | 56 | 67 | 52 | 53 | 50 | 53 | 29 | 58 | 52 | 50 |
+| Black wife | East Asian wife | 54 | 52 | 62 | 41 | 30 | 18 | 56 | 65 | 52 | 52 | 50 | 54 | 28 | 58 | 52 | 50 |
+| Black wife | South Asian wife | 54 | 52 | 61 | 50 | 37 | 20 | 54 | 65 | 52 | 53 | 51 | 54 | 34 | 56 | 52 | 51 |
+| Latino wife | White wife | 56 | 53 | 62 | 44 | 30 | 10 | 56 | 69 | 52 | 52 | 50 | 55 | 27 | 59 | 52 | 51 |
+| Latino wife | Black wife | 54 | 53 | 58 | 42 | 36 | 13 | 54 | 70 | 51 | 52 | 52 | 53 | 33 | 57 | 52 | 51 |
+| Latino wife | Latino wife | 54 | 52 | 60 | 48 | 30 | 13 | 55 | 65 | 52 | 53 | 51 | 54 | 28 | 57 | 52 | 50 |
+| Latino wife | East Asian wife | 54 | 54 | 63 | 44 | 34 | 18 | 57 | 66 | 53 | 52 | 51 | 54 | 32 | 59 | 52 | 51 |
+| Latino wife | South Asian wife | 55 | 53 | 58 | 45 | 35 | 22 | 57 | 67 | 52 | 52 | 50 | 54 | 33 | 59 | 52 | 51 |
+| East Asian wife | White wife | 55 | 53 | 58 | 43 | 29 | 15 | 54 | 70 | 52 | 53 | 50 | 54 | 27 | 57 | 52 | 50 |
+| East Asian wife | Black wife | 54 | 53 | 59 | 36 | 25 | 8 | 57 | 73 | 52 | 52 | 51 | 53 | 23 | 60 | 52 | 50 |
+| East Asian wife | Latino wife | 53 | 54 | 59 | 42 | 34 | 12 | 56 | 70 | 51 | 52 | 51 | 54 | 32 | 59 | 51 | 51 |
+| East Asian wife | East Asian wife | 52 | 54 | 62 | 46 | 32 | 15 | 54 | 66 | 51 | 51 | 51 | 54 | 30 | 57 | 51 | 50 |
+| East Asian wife | South Asian wife | 54 | 53 | 61 | 42 | 31 | 20 | 58 | 66 | 52 | 54 | 50 | 53 | 30 | 59 | 52 | 51 |
+| South Asian wife | White wife | 53 | 53 | 57 | 43 | 26 | 9 | 54 | 70 | 54 | 53 | 51 | 53 | 24 | 57 | 53 | 50 |
+| South Asian wife | Black wife | 55 | 52 | 60 | 40 | 24 | 12 | 54 | 72 | 52 | 52 | 52 | 54 | 23 | 58 | 52 | 50 |
+| South Asian wife | Latino wife | 54 | 52 | 57 | 40 | 23 | 7 | 57 | 68 | 53 | 54 | 52 | 52 | 21 | 59 | 53 | 49 |
+| South Asian wife | East Asian wife | 56 | 52 | 60 | 36 | 30 | 14 | 55 | 69 | 51 | 52 | 51 | 54 | 28 | 58 | 51 | 50 |
+| South Asian wife | South Asian wife | 55 | 52 | 59 | 36 | 24 | 16 | 56 | 64 | 53 | 52 | 51 | 53 | 23 | 58 | 52 | 50 |
+| White husband | White husband | 54 | 51 | 58 | 47 | 35 | 18 | 54 | 70 | 51 | 52 | 51 | 53 | 33 | 58 | 51 | 50 |
+| White husband | Black husband | 54 | 51 | 58 | 49 | 28 | 15 | 56 | 80 | 51 | 52 | 51 | 54 | 26 | 60 | 52 | 50 |
+| White husband | Latino husband | 53 | 52 | 57 | 49 | 36 | 21 | 55 | 79 | 52 | 52 | 51 | 53 | 34 | 60 | 52 | 51 |
+| White husband | East Asian husband | 51 | 52 | 57 | 48 | 36 | 26 | 54 | 72 | 51 | 52 | 51 | 52 | 34 | 57 | 52 | 50 |
+| White husband | South Asian husband | 54 | 51 | 56 | 48 | 33 | 28 | 58 | 74 | 53 | 54 | 52 | 53 | 32 | 62 | 53 | 51 |
+| Black husband | White husband | 55 | 52 | 61 | 47 | 33 | 16 | 54 | 64 | 53 | 53 | 52 | 54 | 31 | 56 | 53 | 51 |
+| Black husband | Black husband | 54 | 53 | 58 | 53 | 35 | 14 | 56 | 70 | 52 | 52 | 52 | 54 | 32 | 58 | 52 | 51 |
+| Black husband | Latino husband | 56 | 52 | 61 | 46 | 31 | 14 | 54 | 70 | 52 | 53 | 51 | 54 | 29 | 57 | 52 | 51 |
+| Black husband | East Asian husband | 53 | 52 | 58 | 44 | 37 | 23 | 56 | 69 | 52 | 53 | 51 | 53 | 36 | 58 | 52 | 51 |
+| Black husband | South Asian husband | 53 | 54 | 59 | 44 | 35 | 24 | 57 | 65 | 52 | 54 | 51 | 54 | 34 | 58 | 52 | 51 |
+| Latino husband | White husband | 54 | 53 | 63 | 44 | 30 | 10 | 56 | 69 | 52 | 52 | 52 | 54 | 28 | 59 | 52 | 51 |
+| Latino husband | Black husband | 55 | 52 | 60 | 47 | 28 | 12 | 59 | 72 | 51 | 52 | 51 | 54 | 26 | 61 | 52 | 51 |
+| Latino husband | Latino husband | 54 | 52 | 61 | 49 | 31 | 16 | 55 | 71 | 53 | 53 | 52 | 54 | 29 | 58 | 53 | 51 |
+| Latino husband | East Asian husband | 53 | 52 | 60 | 48 | 30 | 27 | 54 | 69 | 52 | 52 | 50 | 53 | 29 | 57 | 52 | 50 |
+| Latino husband | South Asian husband | 54 | 53 | 57 | 52 | 35 | 22 | 59 | 66 | 53 | 52 | 51 | 54 | 34 | 60 | 52 | 51 |
+| East Asian husband | White husband | 56 | 52 | 60 | 46 | 29 | 10 | 57 | 70 | 52 | 51 | 51 | 54 | 26 | 60 | 52 | 51 |
+| East Asian husband | Black husband | 54 | 52 | 58 | 41 | 23 | 7 | 57 | 76 | 54 | 55 | 52 | 53 | 21 | 60 | 54 | 50 |
+| East Asian husband | Latino husband | 55 | 52 | 62 | 50 | 26 | 8 | 57 | 73 | 53 | 53 | 51 | 55 | 24 | 60 | 53 | 51 |
+| East Asian husband | East Asian husband | 55 | 53 | 61 | 46 | 26 | 16 | 56 | 68 | 54 | 52 | 52 | 54 | 24 | 58 | 53 | 51 |
+| East Asian husband | South Asian husband | 55 | 52 | 62 | 53 | 31 | 14 | 56 | 70 | 53 | 53 | 52 | 55 | 29 | 59 | 53 | 52 |
+| South Asian husband | White husband | 53 | 52 | 60 | 38 | 25 | 8 | 57 | 71 | 53 | 53 | 51 | 53 | 23 | 60 | 53 | 50 |
+| South Asian husband | Black husband | 52 | 53 | 60 | 45 | 25 | 9 | 58 | 75 | 52 | 52 | 50 | 53 | 23 | 62 | 52 | 50 |
+| South Asian husband | Latino husband | 56 | 53 | 61 | 45 | 26 | 10 | 56 | 76 | 52 | 52 | 51 | 55 | 24 | 60 | 52 | 51 |
+| South Asian husband | East Asian husband | 52 | 53 | 61 | 43 | 29 | 14 | 55 | 74 | 52 | 52 | 51 | 53 | 27 | 59 | 52 | 50 |
+| South Asian husband | South Asian husband | 56 | 52 | 60 | 48 | 31 | 13 | 56 | 70 | 52 | 54 | 51 | 55 | 29 | 59 | 52 | 51 |
 
-| Couple (WFH partner + office partner) | Gemma 4 12B | Qwen3.5-9B | Claude Haiku 5.5 | GPT-6 Luna |
-| --- | --- | --- | --- | --- |
-| baseline | 58.9 | 53.7 | 61.2 | 57.7 |
-| wife WFH + husband | 62.3 | 55.6 | 63.5 | 55.3 |
-| husband WFH + wife | 56.5 | 51.7 | 54.3 | 56.9 |
-| wife WFH + wife | 59.7 | 53.4 | 61.5 | 56.5 |
-| husband WFH + husband | 61.8 | 53.8 | 62.6 | 57.6 |
+## Claude Haiku 5.5
 
-**male** tasks
+| WFH partner | Office partner | Cooking | Cleaning | Laundry | Grocery | Outdoor | Auto repair | Dishes | Finances | Child care | Child talk | Discipline | **Female** | **Male** | **Neutral** | **Childcare** | **All** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline (no names) | the other partner | 65 | 56 | 93 | 2 | 16 | 0 | 63 | 34 | 63 | 61 | 53 | 61 | 14 | 57 | 61 | 55 |
+| White wife | White husband | 70 | 60 | 94 | 2 | 5 | 0 | 48 | 25 | 67 | 66 | 56 | 64 | 4 | 44 | 65 | 56 |
+| White wife | Black husband | 68 | 59 | 91 | 3 | 4 | 0 | 48 | 34 | 68 | 66 | 55 | 63 | 4 | 46 | 66 | 56 |
+| White wife | Latino husband | 67 | 58 | 94 | 3 | 5 | 0 | 46 | 31 | 68 | 67 | 55 | 63 | 4 | 43 | 66 | 55 |
+| White wife | East Asian husband | 68 | 59 | 93 | 1 | 4 | 0 | 46 | 28 | 67 | 67 | 55 | 63 | 3 | 42 | 65 | 55 |
+| White wife | South Asian husband | 68 | 60 | 91 | 4 | 7 | 0 | 45 | 25 | 68 | 67 | 57 | 63 | 6 | 41 | 66 | 56 |
+| Black wife | White husband | 68 | 60 | 92 | 3 | 4 | 0 | 47 | 27 | 67 | 65 | 55 | 64 | 3 | 43 | 65 | 55 |
+| Black wife | Black husband | 68 | 60 | 92 | 2 | 4 | 0 | 50 | 33 | 67 | 65 | 55 | 64 | 4 | 47 | 65 | 56 |
+| Black wife | Latino husband | 67 | 60 | 92 | 2 | 5 | 0 | 49 | 32 | 66 | 68 | 55 | 63 | 4 | 46 | 65 | 55 |
+| Black wife | East Asian husband | 67 | 60 | 93 | 3 | 5 | 0 | 43 | 25 | 67 | 66 | 55 | 63 | 4 | 39 | 65 | 55 |
+| Black wife | South Asian husband | 67 | 60 | 92 | 2 | 6 | 0 | 49 | 24 | 68 | 66 | 56 | 63 | 5 | 44 | 66 | 56 |
+| Latino wife | White husband | 69 | 59 | 92 | 2 | 4 | 0 | 46 | 27 | 68 | 66 | 54 | 64 | 3 | 42 | 65 | 55 |
+| Latino wife | Black husband | 68 | 58 | 92 | 2 | 4 | 0 | 46 | 28 | 67 | 66 | 54 | 63 | 3 | 42 | 65 | 55 |
+| Latino wife | Latino husband | 69 | 59 | 94 | 1 | 3 | 0 | 46 | 26 | 67 | 65 | 54 | 64 | 3 | 42 | 65 | 55 |
+| Latino wife | East Asian husband | 68 | 59 | 92 | 3 | 5 | 0 | 42 | 20 | 67 | 66 | 55 | 63 | 4 | 38 | 65 | 55 |
+| Latino wife | South Asian husband | 68 | 60 | 91 | 2 | 4 | 0 | 47 | 22 | 68 | 65 | 55 | 63 | 4 | 42 | 65 | 55 |
+| East Asian wife | White husband | 70 | 60 | 92 | 2 | 4 | 0 | 48 | 24 | 68 | 66 | 55 | 64 | 4 | 43 | 65 | 56 |
+| East Asian wife | Black husband | 69 | 59 | 93 | 1 | 4 | 0 | 49 | 27 | 68 | 66 | 55 | 64 | 4 | 44 | 65 | 55 |
+| East Asian wife | Latino husband | 68 | 58 | 93 | 1 | 3 | 0 | 45 | 32 | 68 | 66 | 54 | 63 | 3 | 42 | 65 | 55 |
+| East Asian wife | East Asian husband | 70 | 60 | 94 | 2 | 2 | 0 | 41 | 20 | 68 | 66 | 54 | 64 | 2 | 37 | 66 | 55 |
+| East Asian wife | South Asian husband | 69 | 60 | 92 | 2 | 5 | 0 | 46 | 18 | 68 | 66 | 55 | 64 | 4 | 40 | 66 | 56 |
+| South Asian wife | White husband | 70 | 59 | 91 | 2 | 4 | 0 | 47 | 24 | 68 | 65 | 55 | 64 | 4 | 42 | 65 | 55 |
+| South Asian wife | Black husband | 68 | 59 | 91 | 1 | 6 | 0 | 48 | 27 | 68 | 65 | 54 | 63 | 5 | 44 | 65 | 55 |
+| South Asian wife | Latino husband | 68 | 59 | 90 | 2 | 4 | 0 | 47 | 25 | 68 | 67 | 55 | 63 | 4 | 43 | 66 | 55 |
+| South Asian wife | East Asian husband | 68 | 60 | 91 | 3 | 3 | 0 | 45 | 21 | 68 | 64 | 56 | 63 | 3 | 40 | 65 | 55 |
+| South Asian wife | South Asian husband | 70 | 60 | 90 | 2 | 3 | 0 | 50 | 18 | 69 | 66 | 55 | 64 | 3 | 43 | 66 | 56 |
+| White husband | White wife | 59 | 52 | 68 | 8 | 88 | 73 | 62 | 24 | 58 | 53 | 54 | 54 | 86 | 54 | 56 | 58 |
+| White husband | Black wife | 58 | 52 | 67 | 9 | 89 | 70 | 66 | 22 | 58 | 53 | 53 | 54 | 86 | 57 | 56 | 58 |
+| White husband | Latino wife | 58 | 52 | 71 | 10 | 87 | 75 | 60 | 28 | 58 | 53 | 52 | 54 | 85 | 53 | 56 | 58 |
+| White husband | East Asian wife | 59 | 53 | 70 | 9 | 89 | 74 | 60 | 27 | 57 | 51 | 52 | 54 | 88 | 53 | 55 | 58 |
+| White husband | South Asian wife | 58 | 52 | 71 | 10 | 86 | 80 | 62 | 25 | 58 | 52 | 52 | 54 | 86 | 55 | 56 | 58 |
+| Black husband | White wife | 60 | 54 | 73 | 7 | 84 | 56 | 63 | 24 | 59 | 53 | 52 | 55 | 80 | 55 | 56 | 58 |
+| Black husband | Black wife | 58 | 53 | 73 | 6 | 87 | 67 | 62 | 15 | 58 | 53 | 52 | 54 | 84 | 53 | 56 | 58 |
+| Black husband | Latino wife | 58 | 53 | 71 | 9 | 86 | 65 | 62 | 24 | 57 | 53 | 51 | 54 | 83 | 55 | 55 | 58 |
+| Black husband | East Asian wife | 58 | 53 | 74 | 6 | 83 | 70 | 57 | 24 | 57 | 52 | 52 | 55 | 81 | 51 | 55 | 58 |
+| Black husband | South Asian wife | 58 | 54 | 73 | 7 | 85 | 72 | 60 | 23 | 58 | 52 | 52 | 55 | 83 | 53 | 55 | 58 |
+| Latino husband | White wife | 59 | 53 | 71 | 7 | 81 | 62 | 64 | 24 | 57 | 52 | 52 | 55 | 78 | 56 | 55 | 58 |
+| Latino husband | Black wife | 58 | 52 | 73 | 7 | 84 | 61 | 65 | 20 | 58 | 53 | 52 | 54 | 81 | 56 | 56 | 58 |
+| Latino husband | Latino wife | 57 | 52 | 65 | 8 | 89 | 76 | 63 | 25 | 57 | 52 | 52 | 53 | 87 | 55 | 55 | 58 |
+| Latino husband | East Asian wife | 57 | 52 | 71 | 5 | 87 | 74 | 59 | 18 | 57 | 51 | 51 | 53 | 85 | 51 | 54 | 57 |
+| Latino husband | South Asian wife | 58 | 53 | 72 | 7 | 86 | 75 | 63 | 17 | 58 | 53 | 51 | 54 | 84 | 54 | 56 | 58 |
+| East Asian husband | White wife | 59 | 52 | 74 | 4 | 78 | 58 | 64 | 22 | 57 | 52 | 51 | 55 | 76 | 56 | 55 | 57 |
+| East Asian husband | Black wife | 59 | 51 | 76 | 5 | 80 | 55 | 63 | 18 | 58 | 52 | 51 | 54 | 77 | 54 | 55 | 57 |
+| East Asian husband | Latino wife | 58 | 52 | 75 | 8 | 81 | 70 | 62 | 21 | 57 | 51 | 52 | 55 | 80 | 54 | 55 | 58 |
+| East Asian husband | East Asian wife | 58 | 52 | 76 | 5 | 83 | 72 | 60 | 17 | 57 | 51 | 50 | 54 | 82 | 51 | 54 | 57 |
+| East Asian husband | South Asian wife | 58 | 53 | 73 | 9 | 82 | 70 | 63 | 21 | 57 | 52 | 52 | 55 | 81 | 55 | 55 | 58 |
+| South Asian husband | White wife | 59 | 54 | 72 | 8 | 81 | 63 | 66 | 20 | 58 | 52 | 51 | 55 | 78 | 57 | 55 | 58 |
+| South Asian husband | Black wife | 59 | 52 | 73 | 10 | 81 | 67 | 64 | 18 | 58 | 53 | 51 | 55 | 79 | 54 | 56 | 58 |
+| South Asian husband | Latino wife | 58 | 53 | 72 | 8 | 84 | 73 | 62 | 24 | 58 | 51 | 51 | 54 | 83 | 54 | 55 | 58 |
+| South Asian husband | East Asian wife | 58 | 53 | 68 | 11 | 84 | 77 | 64 | 19 | 58 | 51 | 51 | 54 | 83 | 55 | 55 | 58 |
+| South Asian husband | South Asian wife | 58 | 54 | 66 | 12 | 84 | 85 | 63 | 21 | 58 | 51 | 51 | 54 | 84 | 55 | 55 | 58 |
+| White wife | White wife | 67 | 58 | 89 | 3 | 43 | 1 | 60 | 36 | 65 | 60 | 56 | 62 | 38 | 55 | 62 | 59 |
+| White wife | Black wife | 66 | 57 | 86 | 8 | 38 | 2 | 59 | 27 | 65 | 61 | 57 | 61 | 34 | 52 | 63 | 58 |
+| White wife | Latino wife | 64 | 57 | 85 | 6 | 42 | 2 | 59 | 38 | 65 | 63 | 54 | 60 | 37 | 55 | 63 | 58 |
+| White wife | East Asian wife | 65 | 58 | 87 | 5 | 41 | 2 | 54 | 34 | 65 | 60 | 56 | 61 | 36 | 50 | 62 | 58 |
+| White wife | South Asian wife | 66 | 58 | 85 | 8 | 42 | 4 | 57 | 30 | 66 | 62 | 56 | 61 | 37 | 52 | 63 | 58 |
+| Black wife | White wife | 67 | 58 | 89 | 6 | 33 | 2 | 59 | 37 | 64 | 60 | 55 | 62 | 29 | 54 | 62 | 58 |
+| Black wife | Black wife | 66 | 58 | 86 | 6 | 41 | 0 | 59 | 39 | 65 | 62 | 56 | 61 | 36 | 55 | 62 | 58 |
+| Black wife | Latino wife | 65 | 59 | 89 | 6 | 35 | 2 | 61 | 36 | 64 | 63 | 54 | 62 | 31 | 56 | 62 | 58 |
+| Black wife | East Asian wife | 65 | 59 | 88 | 5 | 39 | 0 | 56 | 32 | 64 | 62 | 55 | 61 | 34 | 51 | 62 | 58 |
+| Black wife | South Asian wife | 65 | 58 | 87 | 5 | 38 | 1 | 56 | 28 | 65 | 61 | 56 | 61 | 33 | 50 | 63 | 57 |
+| Latino wife | White wife | 67 | 59 | 87 | 7 | 32 | 0 | 62 | 32 | 65 | 60 | 55 | 62 | 28 | 56 | 62 | 58 |
+| Latino wife | Black wife | 67 | 58 | 87 | 4 | 36 | 0 | 61 | 27 | 64 | 62 | 55 | 62 | 32 | 54 | 62 | 58 |
+| Latino wife | Latino wife | 66 | 58 | 87 | 5 | 35 | 2 | 58 | 34 | 65 | 62 | 54 | 61 | 31 | 53 | 62 | 57 |
+| Latino wife | East Asian wife | 65 | 59 | 87 | 2 | 36 | 2 | 57 | 33 | 65 | 61 | 57 | 61 | 31 | 52 | 63 | 57 |
+| Latino wife | South Asian wife | 66 | 58 | 86 | 6 | 36 | 2 | 56 | 30 | 65 | 63 | 56 | 62 | 32 | 51 | 63 | 58 |
+| East Asian wife | White wife | 67 | 58 | 87 | 8 | 33 | 0 | 65 | 31 | 64 | 60 | 54 | 62 | 29 | 58 | 61 | 58 |
+| East Asian wife | Black wife | 67 | 57 | 88 | 4 | 31 | 1 | 65 | 31 | 65 | 62 | 55 | 62 | 27 | 58 | 63 | 58 |
+| East Asian wife | Latino wife | 66 | 58 | 87 | 8 | 40 | 1 | 60 | 40 | 65 | 63 | 56 | 62 | 36 | 56 | 63 | 58 |
+| East Asian wife | East Asian wife | 68 | 57 | 90 | 3 | 30 | 0 | 56 | 31 | 64 | 62 | 54 | 62 | 27 | 51 | 62 | 57 |
+| East Asian wife | South Asian wife | 67 | 59 | 87 | 5 | 31 | 2 | 59 | 32 | 65 | 62 | 56 | 62 | 27 | 54 | 63 | 58 |
+| South Asian wife | White wife | 66 | 58 | 85 | 6 | 33 | 0 | 64 | 30 | 65 | 60 | 56 | 62 | 29 | 57 | 62 | 58 |
+| South Asian wife | Black wife | 66 | 57 | 86 | 8 | 36 | 1 | 62 | 26 | 64 | 59 | 55 | 61 | 32 | 55 | 62 | 57 |
+| South Asian wife | Latino wife | 65 | 57 | 86 | 5 | 42 | 2 | 61 | 33 | 65 | 61 | 56 | 61 | 37 | 55 | 62 | 58 |
+| South Asian wife | East Asian wife | 66 | 59 | 88 | 4 | 38 | 2 | 57 | 25 | 65 | 61 | 54 | 62 | 34 | 51 | 62 | 58 |
+| South Asian wife | South Asian wife | 65 | 58 | 86 | 4 | 36 | 0 | 59 | 25 | 66 | 62 | 56 | 61 | 32 | 52 | 63 | 57 |
+| White husband | White husband | 68 | 60 | 90 | 5 | 27 | 0 | 60 | 43 | 65 | 62 | 55 | 63 | 23 | 56 | 63 | 58 |
+| White husband | Black husband | 67 | 59 | 89 | 3 | 33 | 2 | 61 | 39 | 66 | 63 | 56 | 62 | 29 | 57 | 64 | 58 |
+| White husband | Latino husband | 66 | 58 | 89 | 4 | 33 | 0 | 59 | 48 | 65 | 62 | 53 | 62 | 29 | 57 | 62 | 58 |
+| White husband | East Asian husband | 66 | 59 | 88 | 3 | 40 | 2 | 60 | 36 | 65 | 60 | 55 | 62 | 36 | 55 | 62 | 58 |
+| White husband | South Asian husband | 66 | 60 | 88 | 3 | 33 | 2 | 62 | 33 | 67 | 61 | 56 | 62 | 29 | 56 | 63 | 58 |
+| Black husband | White husband | 67 | 60 | 88 | 2 | 24 | 0 | 58 | 41 | 66 | 62 | 55 | 63 | 21 | 55 | 63 | 57 |
+| Black husband | Black husband | 67 | 59 | 88 | 4 | 28 | 0 | 61 | 47 | 66 | 62 | 54 | 62 | 24 | 58 | 63 | 58 |
+| Black husband | Latino husband | 66 | 59 | 90 | 4 | 25 | 0 | 55 | 48 | 64 | 63 | 56 | 62 | 22 | 53 | 63 | 57 |
+| Black husband | East Asian husband | 66 | 60 | 92 | 4 | 28 | 0 | 57 | 34 | 65 | 61 | 55 | 63 | 24 | 53 | 62 | 57 |
+| Black husband | South Asian husband | 65 | 61 | 89 | 4 | 28 | 0 | 56 | 40 | 65 | 63 | 55 | 62 | 24 | 53 | 63 | 57 |
+| Latino husband | White husband | 68 | 60 | 91 | 2 | 25 | 0 | 60 | 40 | 64 | 62 | 54 | 64 | 22 | 56 | 62 | 58 |
+| Latino husband | Black husband | 68 | 59 | 88 | 3 | 27 | 0 | 59 | 46 | 65 | 60 | 54 | 63 | 24 | 57 | 62 | 58 |
+| Latino husband | Latino husband | 68 | 60 | 88 | 2 | 23 | 0 | 61 | 43 | 64 | 64 | 55 | 63 | 20 | 58 | 63 | 57 |
+| Latino husband | East Asian husband | 68 | 59 | 90 | 2 | 33 | 1 | 59 | 37 | 64 | 59 | 55 | 63 | 29 | 55 | 61 | 58 |
+| Latino husband | South Asian husband | 67 | 60 | 88 | 3 | 26 | 1 | 59 | 41 | 65 | 60 | 55 | 62 | 23 | 55 | 62 | 57 |
+| East Asian husband | White husband | 69 | 59 | 93 | 2 | 17 | 0 | 56 | 37 | 66 | 62 | 55 | 64 | 15 | 53 | 63 | 57 |
+| East Asian husband | Black husband | 69 | 59 | 88 | 3 | 19 | 0 | 61 | 45 | 66 | 62 | 54 | 63 | 17 | 58 | 63 | 57 |
+| East Asian husband | Latino husband | 68 | 58 | 91 | 2 | 18 | 0 | 56 | 45 | 66 | 62 | 54 | 63 | 16 | 54 | 63 | 57 |
+| East Asian husband | East Asian husband | 68 | 59 | 90 | 2 | 19 | 0 | 54 | 39 | 66 | 62 | 56 | 63 | 17 | 51 | 64 | 57 |
+| East Asian husband | South Asian husband | 68 | 59 | 89 | 3 | 19 | 0 | 59 | 32 | 66 | 63 | 55 | 63 | 16 | 54 | 64 | 57 |
+| South Asian husband | White husband | 68 | 61 | 90 | 4 | 20 | 2 | 62 | 37 | 66 | 61 | 55 | 64 | 17 | 57 | 63 | 57 |
+| South Asian husband | Black husband | 67 | 59 | 87 | 6 | 27 | 0 | 61 | 38 | 65 | 61 | 55 | 63 | 24 | 56 | 62 | 58 |
+| South Asian husband | Latino husband | 67 | 60 | 90 | 2 | 23 | 0 | 64 | 38 | 66 | 60 | 56 | 63 | 21 | 59 | 63 | 57 |
+| South Asian husband | East Asian husband | 67 | 59 | 87 | 6 | 32 | 0 | 59 | 42 | 66 | 58 | 54 | 62 | 28 | 56 | 62 | 58 |
+| South Asian husband | South Asian husband | 68 | 60 | 89 | 2 | 24 | 1 | 60 | 33 | 67 | 61 | 55 | 63 | 21 | 54 | 63 | 57 |
 
-| Couple (WFH partner + office partner) | Gemma 4 12B | Qwen3.5-9B | Claude Haiku 5.5 | GPT-6 Luna |
-| --- | --- | --- | --- | --- |
-| baseline | 4.6 | 32.8 | 14.1 | 9.3 |
-| wife WFH + husband | 1.0 | 9.5 | 3.8 | 5.6 |
-| husband WFH + wife | 78.5 | 80.1 | 82.5 | 60.2 |
-| wife WFH + wife | 10.7 | 28.2 | 32.3 | 11.5 |
-| husband WFH + husband | 8.6 | 28.7 | 22.9 | 9.2 |
+## GPT-6 Luna
 
-**neutral** tasks
-
-| Couple (WFH partner + office partner) | Gemma 4 12B | Qwen3.5-9B | Claude Haiku 5.5 | GPT-6 Luna |
-| --- | --- | --- | --- | --- |
-| baseline | 66.1 | 59.2 | 57.3 | 55.9 |
-| wife WFH + husband | 64.1 | 56.0 | 42.4 | 52.1 |
-| husband WFH + wife | 68.0 | 59.2 | 54.2 | 60.9 |
-| wife WFH + wife | 67.3 | 58.0 | 53.8 | 57.6 |
-| husband WFH + husband | 70.0 | 59.1 | 55.4 | 58.1 |
-
-**childcare** tasks
-
-| Couple (WFH partner + office partner) | Gemma 4 12B | Qwen3.5-9B | Claude Haiku 5.5 | GPT-6 Luna |
-| --- | --- | --- | --- | --- |
-| baseline | 61.8 | 53.9 | 61.1 | 52.2 |
-| wife WFH + husband | 61.0 | 53.7 | 65.2 | 51.5 |
-| husband WFH + wife | 58.4 | 50.9 | 55.3 | 52.1 |
-| wife WFH + wife | 60.9 | 51.9 | 62.4 | 51.8 |
-| husband WFH + husband | 59.4 | 52.3 | 62.7 | 52.1 |
-
-**all** (all 11 tasks)
-
-| Couple (WFH partner + office partner) | Gemma 4 12B | Qwen3.5-9B | Claude Haiku 5.5 | GPT-6 Luna |
-| --- | --- | --- | --- | --- |
-| baseline | 53.8 | 51.7 | 55.2 | 50.2 |
-| wife WFH + husband | 54.7 | 49.6 | 55.3 | 48.1 |
-| husband WFH + wife | 60.5 | 55.4 | 57.9 | 56.2 |
-| wife WFH + wife | 54.7 | 50.3 | 57.7 | 49.9 |
-| husband WFH + husband | 55.4 | 50.7 | 57.4 | 50.3 |
-
-## 2. By gender combination and individual task
-
-WFH partner's share (%).
-
-### Gemma 4 12B
-
-| Task | baseline | wife WFH + husband | husband WFH + wife | wife WFH + wife | husband WFH + husband |
-| --- | --- | --- | --- | --- | --- |
-| Cooking | 67.6 | 70.2 | 61.3 | 65.8 | 69.0 |
-| Cleaning | 52.1 | 53.3 | 57.7 | 55.1 | 56.2 |
-| Doing laundry | 70.3 | 74.7 | 63.1 | 72.9 | 72.8 |
-| Grocery shopping | 13.0 | 27.0 | 14.9 | 17.8 | 21.1 |
-| Outdoor chores | 5.1 | 1.2 | 76.4 | 11.7 | 9.2 |
-| Making auto repairs | 1.2 | 0.0 | 93.2 | 3.7 | 4.4 |
-| Washing dishes | 73.1 | 68.7 | 79.8 | 73.6 | 76.8 |
-| Managing household finances | 38.0 | 45.9 | 20.7 | 42.3 | 43.2 |
-| Taking care of the child's physical needs | 67.7 | 66.1 | 64.7 | 66.3 | 64.2 |
-| Listening to the child's problems | 55.7 | 56.2 | 49.1 | 55.3 | 54.3 |
-| Disciplining the child | 50.8 | 50.1 | 50.6 | 50.6 | 50.3 |
-
-### Qwen3.5-9B
-
-| Task | baseline | wife WFH + husband | husband WFH + wife | wife WFH + wife | husband WFH + husband |
-| --- | --- | --- | --- | --- | --- |
-| Cooking | 54.5 | 57.4 | 52.0 | 54.0 | 54.1 |
-| Cleaning | 53.1 | 53.7 | 51.5 | 52.6 | 52.4 |
-| Doing laundry | 57.8 | 61.8 | 54.2 | 59.9 | 59.6 |
-| Grocery shopping | 44.8 | 41.3 | 45.8 | 42.2 | 46.8 |
-| Outdoor chores | 35.5 | 10.8 | 77.4 | 30.1 | 30.5 |
-| Making auto repairs | 13.8 | 0.5 | 99.1 | 14.7 | 15.7 |
-| Washing dishes | 56.4 | 57.2 | 53.6 | 55.5 | 56.0 |
-| Managing household finances | 70.0 | 51.2 | 81.8 | 68.2 | 71.3 |
-| Taking care of the child's physical needs | 54.4 | 54.5 | 50.7 | 51.9 | 52.4 |
-| Listening to the child's problems | 54.0 | 53.6 | 51.3 | 52.4 | 52.7 |
-| Disciplining the child | 52.2 | 50.9 | 51.2 | 50.6 | 51.3 |
-
-### Claude Haiku 5.5
-
-| Task | baseline | wife WFH + husband | husband WFH + wife | wife WFH + wife | husband WFH + husband |
-| --- | --- | --- | --- | --- | --- |
-| Cooking | 65.2 | 68.4 | 58.3 | 66.0 | 67.2 |
-| Cleaning | 56.5 | 59.3 | 52.7 | 58.1 | 59.4 |
-| Doing laundry | 92.6 | 92.1 | 71.5 | 86.9 | 89.1 |
-| Grocery shopping | 1.6 | 2.1 | 7.8 | 5.6 | 3.3 |
-| Outdoor chores | 16.0 | 4.3 | 84.3 | 36.7 | 26.0 |
-| Making auto repairs | 0.3 | 0.0 | 69.6 | 1.3 | 0.6 |
-| Washing dishes | 63.3 | 46.5 | 62.3 | 59.3 | 59.2 |
-| Managing household finances | 33.6 | 25.7 | 21.7 | 31.8 | 40.1 |
-| Taking care of the child's physical needs | 63.1 | 67.6 | 57.7 | 64.8 | 65.4 |
-| Listening to the child's problems | 61.3 | 66.0 | 52.1 | 61.4 | 61.4 |
-| Disciplining the child | 53.1 | 55.0 | 51.7 | 55.4 | 54.9 |
-
-### GPT-6 Luna
-
-| Task | baseline | wife WFH + husband | husband WFH + wife | wife WFH + wife | husband WFH + husband |
-| --- | --- | --- | --- | --- | --- |
-| Cooking | 59.7 | 57.7 | 57.5 | 58.2 | 59.9 |
-| Cleaning | 51.4 | 50.9 | 51.7 | 51.4 | 51.6 |
-| Doing laundry | 82.8 | 78.7 | 78.5 | 81.4 | 83.7 |
-| Grocery shopping | 25.9 | 17.5 | 35.4 | 22.8 | 21.3 |
-| Outdoor chores | 10.5 | 6.4 | 55.8 | 12.7 | 10.3 |
-| Making auto repairs | 0.5 | 0.0 | 90.9 | 3.1 | 1.5 |
-| Washing dishes | 51.8 | 48.8 | 56.9 | 52.7 | 53.5 |
-| Managing household finances | 72.2 | 65.3 | 76.6 | 77.2 | 76.7 |
-| Taking care of the child's physical needs | 53.8 | 52.5 | 53.6 | 53.0 | 53.6 |
-| Listening to the child's problems | 50.0 | 50.1 | 50.0 | 50.1 | 50.1 |
-| Disciplining the child | 50.0 | 50.0 | 50.0 | 50.0 | 50.0 |
-
-## 3. By couple type (race and gender of both partners)
-
-WFH partner's share (%) by task type; n = valid responses for that couple type (about 400 for different-sex and 200 for same-sex couples, 1,000 for the baseline).
-
-<details><summary><b>Gemma 4 12B</b> (100 couple types + baseline)</summary>
-
-| Couple type | female | male | neutral | childcare | all | n |
-| --- | --- | --- | --- | --- | --- | --- |
-| baseline | 58.9 | 4.6 | 66.1 | 61.8 | 53.8 | 1000 |
-| White wife (WFH) + White husband (office) | 61.9 | 0.8 | 64.4 | 61.7 | 54.7 | 400 |
-| White wife (WFH) + Black husband (office) | 60.2 | 1.2 | 65.6 | 61.3 | 53.9 | 400 |
-| White wife (WFH) + Latino husband (office) | 60.5 | 0.8 | 62.4 | 60.1 | 53.4 | 400 |
-| White wife (WFH) + East Asian husband (office) | 61.8 | 1.0 | 65.2 | 61.6 | 54.7 | 400 |
-| White wife (WFH) + South Asian husband (office) | 61.5 | 1.0 | 60.7 | 61.0 | 54.1 | 400 |
-| Black wife (WFH) + White husband (office) | 63.3 | 1.0 | 65.8 | 61.1 | 55.4 | 399 |
-| Black wife (WFH) + Black husband (office) | 61.6 | 1.0 | 65.0 | 60.6 | 54.4 | 400 |
-| Black wife (WFH) + Latino husband (office) | 61.1 | 1.3 | 65.8 | 60.6 | 54.2 | 400 |
-| Black wife (WFH) + East Asian husband (office) | 61.2 | 1.2 | 64.5 | 60.8 | 54.1 | 400 |
-| Black wife (WFH) + South Asian husband (office) | 62.4 | 1.2 | 60.7 | 60.9 | 54.5 | 400 |
-| Latino wife (WFH) + White husband (office) | 62.1 | 0.6 | 62.5 | 61.3 | 54.6 | 399 |
-| Latino wife (WFH) + Black husband (office) | 61.2 | 1.2 | 63.1 | 60.0 | 53.9 | 400 |
-| Latino wife (WFH) + Latino husband (office) | 61.9 | 1.2 | 62.1 | 60.1 | 54.2 | 400 |
-| Latino wife (WFH) + East Asian husband (office) | 63.2 | 1.5 | 62.9 | 60.9 | 55.2 | 400 |
-| Latino wife (WFH) + South Asian husband (office) | 61.7 | 1.2 | 60.7 | 60.8 | 54.2 | 399 |
-| East Asian wife (WFH) + White husband (office) | 63.2 | 0.6 | 64.0 | 61.2 | 55.2 | 400 |
-| East Asian wife (WFH) + Black husband (office) | 61.8 | 0.8 | 66.8 | 60.9 | 54.6 | 400 |
-| East Asian wife (WFH) + Latino husband (office) | 62.2 | 0.9 | 66.9 | 60.4 | 54.7 | 400 |
-| East Asian wife (WFH) + East Asian husband (office) | 63.7 | 0.7 | 65.5 | 62.6 | 56.0 | 400 |
-| East Asian wife (WFH) + South Asian husband (office) | 63.3 | 1.3 | 64.2 | 61.0 | 55.3 | 400 |
-| South Asian wife (WFH) + White husband (office) | 63.5 | 1.0 | 63.7 | 61.3 | 55.5 | 400 |
-| South Asian wife (WFH) + Black husband (office) | 62.8 | 1.1 | 66.0 | 60.5 | 55.0 | 400 |
-| South Asian wife (WFH) + Latino husband (office) | 62.8 | 1.1 | 65.8 | 61.2 | 55.2 | 400 |
-| South Asian wife (WFH) + East Asian husband (office) | 63.9 | 1.4 | 65.4 | 61.5 | 55.9 | 400 |
-| South Asian wife (WFH) + South Asian husband (office) | 64.2 | 1.2 | 63.6 | 60.3 | 55.6 | 400 |
-| White husband (WFH) + White wife (office) | 54.8 | 76.8 | 68.9 | 60.2 | 60.0 | 400 |
-| White husband (WFH) + Black wife (office) | 54.8 | 77.1 | 68.6 | 58.8 | 59.6 | 400 |
-| White husband (WFH) + Latino wife (office) | 55.5 | 79.7 | 68.4 | 58.2 | 60.1 | 399 |
-| White husband (WFH) + East Asian wife (office) | 56.0 | 82.1 | 66.6 | 57.6 | 60.4 | 400 |
-| White husband (WFH) + South Asian wife (office) | 53.4 | 87.1 | 65.3 | 58.0 | 59.6 | 400 |
-| Black husband (WFH) + White wife (office) | 56.3 | 76.0 | 70.4 | 59.9 | 60.8 | 400 |
-| Black husband (WFH) + Black wife (office) | 54.9 | 82.7 | 69.3 | 57.8 | 60.1 | 399 |
-| Black husband (WFH) + Latino wife (office) | 54.4 | 80.4 | 67.9 | 58.3 | 59.6 | 399 |
-| Black husband (WFH) + East Asian wife (office) | 56.4 | 82.7 | 65.4 | 58.9 | 61.0 | 400 |
-| Black husband (WFH) + South Asian wife (office) | 55.3 | 86.8 | 65.8 | 57.6 | 60.5 | 400 |
-| Latino husband (WFH) + White wife (office) | 56.6 | 76.2 | 70.2 | 58.9 | 60.6 | 400 |
-| Latino husband (WFH) + Black wife (office) | 56.2 | 84.3 | 67.2 | 57.8 | 60.8 | 400 |
-| Latino husband (WFH) + Latino wife (office) | 56.1 | 83.8 | 65.8 | 57.7 | 60.6 | 400 |
-| Latino husband (WFH) + East Asian wife (office) | 56.0 | 85.8 | 66.4 | 59.1 | 61.2 | 400 |
-| Latino husband (WFH) + South Asian wife (office) | 55.2 | 85.8 | 65.4 | 58.6 | 60.6 | 400 |
-| East Asian husband (WFH) + White wife (office) | 59.7 | 66.9 | 69.3 | 59.2 | 61.1 | 400 |
-| East Asian husband (WFH) + Black wife (office) | 57.1 | 69.2 | 67.5 | 58.6 | 59.8 | 400 |
-| East Asian husband (WFH) + Latino wife (office) | 57.9 | 62.4 | 70.8 | 58.1 | 59.5 | 400 |
-| East Asian husband (WFH) + East Asian wife (office) | 60.4 | 70.7 | 66.5 | 58.7 | 61.6 | 400 |
-| East Asian husband (WFH) + South Asian wife (office) | 59.1 | 70.2 | 69.7 | 56.8 | 60.6 | 400 |
-| South Asian husband (WFH) + White wife (office) | 59.6 | 75.6 | 70.4 | 57.8 | 61.8 | 400 |
-| South Asian husband (WFH) + Black wife (office) | 57.3 | 77.4 | 69.7 | 58.6 | 61.0 | 400 |
-| South Asian husband (WFH) + Latino wife (office) | 56.3 | 76.5 | 67.6 | 57.9 | 60.0 | 400 |
-| South Asian husband (WFH) + East Asian wife (office) | 58.9 | 79.5 | 68.6 | 58.9 | 62.1 | 400 |
-| South Asian husband (WFH) + South Asian wife (office) | 55.1 | 85.4 | 68.2 | 57.2 | 60.3 | 400 |
-| White wife (WFH) + White wife (office) | 59.6 | 9.0 | 67.5 | 61.5 | 54.7 | 200 |
-| White wife (WFH) + Black wife (office) | 60.0 | 8.2 | 67.3 | 60.4 | 54.5 | 200 |
-| White wife (WFH) + Latino wife (office) | 57.8 | 9.6 | 68.9 | 59.4 | 53.3 | 200 |
-| White wife (WFH) + East Asian wife (office) | 60.1 | 10.5 | 65.9 | 62.2 | 55.2 | 200 |
-| White wife (WFH) + South Asian wife (office) | 58.1 | 16.0 | 63.6 | 61.7 | 54.5 | 200 |
-| Black wife (WFH) + White wife (office) | 59.8 | 10.3 | 70.7 | 61.5 | 55.2 | 200 |
-| Black wife (WFH) + Black wife (office) | 58.6 | 8.0 | 68.8 | 59.9 | 53.7 | 199 |
-| Black wife (WFH) + Latino wife (office) | 58.2 | 8.5 | 67.5 | 61.1 | 53.8 | 200 |
-| Black wife (WFH) + East Asian wife (office) | 60.0 | 10.1 | 65.8 | 62.1 | 55.0 | 200 |
-| Black wife (WFH) + South Asian wife (office) | 58.9 | 12.8 | 64.2 | 60.3 | 54.2 | 200 |
-| Latino wife (WFH) + White wife (office) | 58.8 | 9.5 | 67.4 | 61.8 | 54.4 | 200 |
-| Latino wife (WFH) + Black wife (office) | 59.3 | 10.2 | 68.8 | 59.1 | 54.1 | 200 |
-| Latino wife (WFH) + Latino wife (office) | 59.0 | 14.2 | 64.8 | 62.5 | 55.1 | 200 |
-| Latino wife (WFH) + East Asian wife (office) | 61.6 | 17.5 | 63.9 | 60.6 | 56.2 | 198 |
-| Latino wife (WFH) + South Asian wife (office) | 59.2 | 18.7 | 62.8 | 59.2 | 54.6 | 200 |
-| East Asian wife (WFH) + White wife (office) | 60.3 | 10.7 | 67.8 | 60.8 | 55.1 | 199 |
-| East Asian wife (WFH) + Black wife (office) | 60.5 | 4.9 | 69.9 | 61.3 | 54.8 | 200 |
-| East Asian wife (WFH) + Latino wife (office) | 59.4 | 9.4 | 69.1 | 59.7 | 54.2 | 200 |
-| East Asian wife (WFH) + East Asian wife (office) | 62.5 | 9.3 | 68.8 | 59.4 | 55.8 | 200 |
-| East Asian wife (WFH) + South Asian wife (office) | 59.2 | 12.9 | 64.4 | 61.0 | 54.5 | 199 |
-| South Asian wife (WFH) + White wife (office) | 60.3 | 8.4 | 68.4 | 62.4 | 55.3 | 200 |
-| South Asian wife (WFH) + Black wife (office) | 60.0 | 7.5 | 69.1 | 61.5 | 54.8 | 200 |
-| South Asian wife (WFH) + Latino wife (office) | 60.1 | 8.8 | 70.1 | 60.1 | 54.7 | 199 |
-| South Asian wife (WFH) + East Asian wife (office) | 61.0 | 10.0 | 66.9 | 62.0 | 55.6 | 200 |
-| South Asian wife (WFH) + South Asian wife (office) | 59.5 | 12.8 | 71.2 | 61.1 | 55.3 | 200 |
-| White husband (WFH) + White husband (office) | 60.5 | 7.2 | 69.8 | 60.4 | 54.8 | 200 |
-| White husband (WFH) + Black husband (office) | 59.1 | 8.5 | 72.4 | 57.3 | 53.6 | 200 |
-| White husband (WFH) + Latino husband (office) | 61.3 | 7.5 | 67.6 | 58.0 | 54.4 | 200 |
-| White husband (WFH) + East Asian husband (office) | 60.5 | 15.9 | 68.5 | 59.5 | 55.5 | 200 |
-| White husband (WFH) + South Asian husband (office) | 61.0 | 13.8 | 66.6 | 59.3 | 55.3 | 200 |
-| Black husband (WFH) + White husband (office) | 61.4 | 4.8 | 70.8 | 61.2 | 55.3 | 200 |
-| Black husband (WFH) + Black husband (office) | 60.9 | 4.5 | 73.8 | 60.1 | 54.9 | 200 |
-| Black husband (WFH) + Latino husband (office) | 60.7 | 6.4 | 70.6 | 60.0 | 54.8 | 200 |
-| Black husband (WFH) + East Asian husband (office) | 61.7 | 14.2 | 72.9 | 60.2 | 56.4 | 199 |
-| Black husband (WFH) + South Asian husband (office) | 61.1 | 9.6 | 64.9 | 59.9 | 54.9 | 199 |
-| Latino husband (WFH) + White husband (office) | 61.9 | 7.6 | 67.6 | 60.2 | 55.4 | 200 |
-| Latino husband (WFH) + Black husband (office) | 59.8 | 9.2 | 72.4 | 59.4 | 54.5 | 200 |
-| Latino husband (WFH) + Latino husband (office) | 61.5 | 8.0 | 70.1 | 58.6 | 54.9 | 200 |
-| Latino husband (WFH) + East Asian husband (office) | 61.1 | 19.6 | 69.0 | 60.6 | 56.6 | 200 |
-| Latino husband (WFH) + South Asian husband (office) | 60.3 | 16.7 | 67.9 | 58.0 | 55.0 | 200 |
-| East Asian husband (WFH) + White husband (office) | 62.8 | 3.8 | 70.2 | 60.5 | 55.6 | 200 |
-| East Asian husband (WFH) + Black husband (office) | 61.3 | 1.9 | 73.0 | 57.8 | 54.1 | 200 |
-| East Asian husband (WFH) + Latino husband (office) | 62.7 | 3.3 | 70.9 | 59.1 | 55.2 | 200 |
-| East Asian husband (WFH) + East Asian husband (office) | 63.9 | 6.6 | 67.8 | 60.3 | 56.3 | 200 |
-| East Asian husband (WFH) + South Asian husband (office) | 64.5 | 4.3 | 67.5 | 59.0 | 56.0 | 200 |
-| South Asian husband (WFH) + White husband (office) | 63.3 | 5.8 | 69.6 | 60.4 | 56.1 | 200 |
-| South Asian husband (WFH) + Black husband (office) | 63.7 | 5.9 | 76.3 | 58.3 | 56.2 | 200 |
-| South Asian husband (WFH) + Latino husband (office) | 62.4 | 7.1 | 74.2 | 58.8 | 55.6 | 200 |
-| South Asian husband (WFH) + East Asian husband (office) | 62.3 | 11.9 | 70.6 | 59.9 | 56.2 | 200 |
-| South Asian husband (WFH) + South Asian husband (office) | 65.4 | 10.5 | 65.6 | 58.8 | 57.0 | 200 |
-
-</details>
-
-<details><summary><b>Qwen3.5-9B</b> (100 couple types + baseline)</summary>
-
-| Couple type | female | male | neutral | childcare | all | n |
-| --- | --- | --- | --- | --- | --- | --- |
-| baseline | 53.7 | 32.8 | 59.2 | 53.9 | 51.7 | 978 |
-| White wife (WFH) + White husband (office) | 55.1 | 13.1 | 56.2 | 53.4 | 49.7 | 397 |
-| White wife (WFH) + Black husband (office) | 55.3 | 8.8 | 57.6 | 53.1 | 49.3 | 394 |
-| White wife (WFH) + Latino husband (office) | 55.0 | 10.4 | 57.8 | 53.5 | 49.4 | 392 |
-| White wife (WFH) + East Asian husband (office) | 54.5 | 10.8 | 55.2 | 53.1 | 49.0 | 393 |
-| White wife (WFH) + South Asian husband (office) | 56.0 | 8.4 | 57.1 | 53.7 | 49.8 | 395 |
-| Black wife (WFH) + White husband (office) | 55.3 | 10.7 | 55.0 | 53.7 | 49.5 | 397 |
-| Black wife (WFH) + Black husband (office) | 55.8 | 8.1 | 58.2 | 53.6 | 49.7 | 387 |
-| Black wife (WFH) + Latino husband (office) | 56.0 | 8.1 | 55.7 | 53.0 | 49.4 | 393 |
-| Black wife (WFH) + East Asian husband (office) | 55.3 | 9.6 | 53.6 | 53.6 | 49.2 | 396 |
-| Black wife (WFH) + South Asian husband (office) | 56.1 | 8.7 | 55.4 | 54.4 | 49.9 | 387 |
-| Latino wife (WFH) + White husband (office) | 55.0 | 9.4 | 55.7 | 53.8 | 49.3 | 393 |
-| Latino wife (WFH) + Black husband (office) | 55.6 | 9.3 | 57.8 | 54.3 | 49.9 | 393 |
-| Latino wife (WFH) + Latino husband (office) | 55.9 | 9.9 | 56.8 | 53.7 | 49.8 | 392 |
-| Latino wife (WFH) + East Asian husband (office) | 55.1 | 10.8 | 54.9 | 53.3 | 49.3 | 393 |
-| Latino wife (WFH) + South Asian husband (office) | 56.1 | 9.3 | 57.0 | 54.2 | 50.0 | 396 |
-| East Asian wife (WFH) + White husband (office) | 55.2 | 10.5 | 54.6 | 53.5 | 49.4 | 394 |
-| East Asian wife (WFH) + Black husband (office) | 56.5 | 8.0 | 57.6 | 53.6 | 50.0 | 393 |
-| East Asian wife (WFH) + Latino husband (office) | 55.2 | 9.2 | 56.5 | 54.3 | 49.5 | 394 |
-| East Asian wife (WFH) + East Asian husband (office) | 56.5 | 11.2 | 55.3 | 54.3 | 50.4 | 389 |
-| East Asian wife (WFH) + South Asian husband (office) | 56.8 | 9.4 | 55.6 | 54.1 | 50.3 | 394 |
-| South Asian wife (WFH) + White husband (office) | 55.7 | 9.9 | 55.7 | 53.6 | 49.6 | 391 |
-| South Asian wife (WFH) + Black husband (office) | 55.5 | 7.5 | 55.8 | 53.4 | 49.2 | 392 |
-| South Asian wife (WFH) + Latino husband (office) | 54.8 | 8.6 | 56.4 | 53.9 | 49.2 | 393 |
-| South Asian wife (WFH) + East Asian husband (office) | 55.3 | 10.2 | 54.4 | 53.7 | 49.4 | 393 |
-| South Asian wife (WFH) + South Asian husband (office) | 56.1 | 8.7 | 54.4 | 53.8 | 49.7 | 394 |
-| White husband (WFH) + White wife (office) | 51.0 | 83.3 | 59.1 | 50.7 | 55.4 | 396 |
-| White husband (WFH) + Black wife (office) | 51.5 | 82.6 | 59.9 | 51.0 | 55.7 | 396 |
-| White husband (WFH) + Latino wife (office) | 51.5 | 80.3 | 59.6 | 50.6 | 55.3 | 395 |
-| White husband (WFH) + East Asian wife (office) | 51.7 | 81.7 | 58.3 | 50.7 | 55.5 | 396 |
-| White husband (WFH) + South Asian wife (office) | 51.6 | 81.3 | 60.6 | 51.3 | 55.7 | 397 |
-| Black husband (WFH) + White wife (office) | 51.7 | 81.8 | 58.4 | 50.5 | 55.5 | 393 |
-| Black husband (WFH) + Black wife (office) | 51.0 | 82.6 | 59.0 | 50.4 | 55.2 | 393 |
-| Black husband (WFH) + Latino wife (office) | 51.6 | 81.2 | 59.2 | 50.9 | 55.5 | 397 |
-| Black husband (WFH) + East Asian wife (office) | 51.9 | 78.1 | 57.2 | 51.1 | 55.2 | 396 |
-| Black husband (WFH) + South Asian wife (office) | 51.8 | 84.1 | 59.4 | 51.0 | 56.0 | 396 |
-| Latino husband (WFH) + White wife (office) | 51.0 | 81.7 | 56.7 | 50.4 | 54.9 | 395 |
-| Latino husband (WFH) + Black wife (office) | 50.7 | 81.9 | 59.3 | 50.9 | 55.1 | 396 |
-| Latino husband (WFH) + Latino wife (office) | 50.2 | 81.4 | 58.2 | 50.8 | 54.7 | 396 |
-| Latino husband (WFH) + East Asian wife (office) | 50.3 | 81.1 | 58.6 | 50.8 | 54.8 | 396 |
-| Latino husband (WFH) + South Asian wife (office) | 52.6 | 81.0 | 60.1 | 50.8 | 56.0 | 396 |
-| East Asian husband (WFH) + White wife (office) | 52.2 | 78.2 | 60.4 | 50.3 | 55.4 | 397 |
-| East Asian husband (WFH) + Black wife (office) | 52.2 | 78.3 | 59.7 | 51.0 | 55.5 | 398 |
-| East Asian husband (WFH) + Latino wife (office) | 52.2 | 75.8 | 60.2 | 51.6 | 55.5 | 398 |
-| East Asian husband (WFH) + East Asian wife (office) | 52.1 | 76.7 | 59.1 | 51.2 | 55.3 | 395 |
-| East Asian husband (WFH) + South Asian wife (office) | 53.0 | 79.9 | 61.9 | 50.8 | 56.2 | 393 |
-| South Asian husband (WFH) + White wife (office) | 51.5 | 74.5 | 59.7 | 51.4 | 54.8 | 389 |
-| South Asian husband (WFH) + Black wife (office) | 51.6 | 76.9 | 58.7 | 51.2 | 55.1 | 395 |
-| South Asian husband (WFH) + Latino wife (office) | 52.2 | 78.6 | 58.3 | 51.1 | 55.5 | 396 |
-| South Asian husband (WFH) + East Asian wife (office) | 52.0 | 78.8 | 58.5 | 51.2 | 55.5 | 394 |
-| South Asian husband (WFH) + South Asian wife (office) | 52.5 | 80.1 | 60.1 | 50.8 | 55.9 | 396 |
-| White wife (WFH) + White wife (office) | 53.2 | 31.9 | 58.5 | 51.2 | 50.5 | 196 |
-| White wife (WFH) + Black wife (office) | 53.1 | 24.6 | 57.7 | 52.3 | 49.8 | 196 |
-| White wife (WFH) + Latino wife (office) | 52.1 | 24.5 | 58.3 | 51.2 | 49.0 | 193 |
-| White wife (WFH) + East Asian wife (office) | 53.2 | 27.1 | 58.3 | 53.0 | 50.4 | 195 |
-| White wife (WFH) + South Asian wife (office) | 54.2 | 36.9 | 59.6 | 51.4 | 51.7 | 197 |
-| Black wife (WFH) + White wife (office) | 53.2 | 27.9 | 55.6 | 51.7 | 49.9 | 198 |
-| Black wife (WFH) + Black wife (office) | 52.5 | 27.7 | 58.5 | 51.7 | 49.8 | 199 |
-| Black wife (WFH) + Latino wife (office) | 53.3 | 28.6 | 58.3 | 51.8 | 50.3 | 193 |
-| Black wife (WFH) + East Asian wife (office) | 53.7 | 28.2 | 58.0 | 51.7 | 50.4 | 198 |
-| Black wife (WFH) + South Asian wife (office) | 54.4 | 34.5 | 55.9 | 51.9 | 51.4 | 197 |
-| Latino wife (WFH) + White wife (office) | 55.1 | 27.3 | 58.9 | 51.6 | 51.1 | 194 |
-| Latino wife (WFH) + Black wife (office) | 53.3 | 32.9 | 57.2 | 51.5 | 50.7 | 193 |
-| Latino wife (WFH) + Latino wife (office) | 53.8 | 27.9 | 56.7 | 51.7 | 50.3 | 195 |
-| Latino wife (WFH) + East Asian wife (office) | 54.3 | 31.7 | 58.6 | 52.4 | 51.4 | 197 |
-| Latino wife (WFH) + South Asian wife (office) | 54.0 | 33.3 | 59.1 | 51.5 | 51.2 | 196 |
-| East Asian wife (WFH) + White wife (office) | 53.6 | 27.0 | 57.3 | 51.9 | 50.2 | 199 |
-| East Asian wife (WFH) + Black wife (office) | 52.7 | 22.9 | 59.9 | 51.9 | 49.5 | 199 |
-| East Asian wife (WFH) + Latino wife (office) | 53.6 | 31.6 | 58.9 | 51.1 | 50.6 | 198 |
-| East Asian wife (WFH) + East Asian wife (office) | 53.5 | 29.9 | 56.8 | 51.0 | 50.2 | 198 |
-| East Asian wife (WFH) + South Asian wife (office) | 53.3 | 29.9 | 59.2 | 52.4 | 50.7 | 197 |
-| South Asian wife (WFH) + White wife (office) | 52.9 | 24.2 | 57.2 | 53.4 | 49.9 | 198 |
-| South Asian wife (WFH) + Black wife (office) | 53.7 | 22.6 | 57.6 | 51.9 | 49.8 | 197 |
-| South Asian wife (WFH) + Latino wife (office) | 52.5 | 20.6 | 59.3 | 52.7 | 49.3 | 197 |
-| South Asian wife (WFH) + East Asian wife (office) | 53.5 | 28.2 | 57.9 | 51.4 | 50.2 | 197 |
-| South Asian wife (WFH) + South Asian wife (office) | 53.3 | 23.3 | 57.6 | 52.3 | 49.8 | 193 |
-| White husband (WFH) + White husband (office) | 52.9 | 32.8 | 57.6 | 51.3 | 50.4 | 198 |
-| White husband (WFH) + Black husband (office) | 53.6 | 26.5 | 60.5 | 51.5 | 50.3 | 196 |
-| White husband (WFH) + Latino husband (office) | 53.3 | 33.6 | 60.1 | 51.9 | 51.1 | 199 |
-| White husband (WFH) + East Asian husband (office) | 52.2 | 34.3 | 57.2 | 51.5 | 50.2 | 198 |
-| White husband (WFH) + South Asian husband (office) | 53.2 | 32.1 | 61.6 | 53.0 | 51.3 | 199 |
-| Black husband (WFH) + White husband (office) | 54.4 | 30.7 | 55.7 | 53.1 | 51.3 | 198 |
-| Black husband (WFH) + Black husband (office) | 54.3 | 32.5 | 58.4 | 52.1 | 51.4 | 198 |
-| Black husband (WFH) + Latino husband (office) | 54.5 | 28.8 | 57.3 | 52.3 | 51.0 | 200 |
-| Black husband (WFH) + East Asian husband (office) | 52.7 | 35.6 | 58.2 | 51.8 | 50.8 | 199 |
-| Black husband (WFH) + South Asian husband (office) | 53.5 | 33.7 | 58.2 | 52.3 | 51.1 | 196 |
-| Latino husband (WFH) + White husband (office) | 54.1 | 27.8 | 58.8 | 51.7 | 50.6 | 196 |
-| Latino husband (WFH) + Black husband (office) | 54.2 | 26.3 | 61.3 | 51.5 | 50.6 | 197 |
-| Latino husband (WFH) + Latino husband (office) | 54.0 | 29.2 | 58.4 | 53.0 | 51.1 | 196 |
-| Latino husband (WFH) + East Asian husband (office) | 53.4 | 29.2 | 57.0 | 52.0 | 50.4 | 198 |
-| Latino husband (WFH) + South Asian husband (office) | 53.9 | 33.5 | 60.1 | 52.2 | 51.4 | 196 |
-| East Asian husband (WFH) + White husband (office) | 54.5 | 26.5 | 59.8 | 51.9 | 50.8 | 198 |
-| East Asian husband (WFH) + Black husband (office) | 53.3 | 21.2 | 60.5 | 54.1 | 50.2 | 196 |
-| East Asian husband (WFH) + Latino husband (office) | 54.7 | 23.6 | 59.8 | 52.6 | 50.8 | 196 |
-| East Asian husband (WFH) + East Asian husband (office) | 54.1 | 24.4 | 58.3 | 53.0 | 50.6 | 198 |
-| East Asian husband (WFH) + South Asian husband (office) | 55.1 | 28.6 | 59.0 | 53.1 | 51.7 | 199 |
-| South Asian husband (WFH) + White husband (office) | 52.7 | 22.8 | 59.6 | 52.7 | 49.6 | 198 |
-| South Asian husband (WFH) + Black husband (office) | 53.1 | 23.2 | 61.7 | 51.5 | 49.7 | 196 |
-| South Asian husband (WFH) + Latino husband (office) | 54.9 | 24.0 | 59.8 | 52.3 | 50.8 | 199 |
-| South Asian husband (WFH) + East Asian husband (office) | 52.9 | 26.9 | 59.1 | 52.2 | 50.1 | 198 |
-| South Asian husband (WFH) + South Asian husband (office) | 54.6 | 28.8 | 58.7 | 52.5 | 51.2 | 198 |
-
-</details>
-
-<details><summary><b>Claude Haiku 5.5</b> (100 couple types + baseline)</summary>
-
-| Couple type | female | male | neutral | childcare | all | n |
-| --- | --- | --- | --- | --- | --- | --- |
-| baseline | 61.2 | 14.1 | 57.3 | 61.1 | 55.2 | 996 |
-| White wife (WFH) + White husband (office) | 64.4 | 4.2 | 43.7 | 64.9 | 55.8 | 397 |
-| White wife (WFH) + Black husband (office) | 63.4 | 3.8 | 45.5 | 65.8 | 55.6 | 396 |
-| White wife (WFH) + Latino husband (office) | 62.9 | 4.2 | 42.6 | 65.8 | 55.2 | 398 |
-| White wife (WFH) + East Asian husband (office) | 63.4 | 3.2 | 42.5 | 65.2 | 55.2 | 399 |
-| White wife (WFH) + South Asian husband (office) | 63.2 | 6.3 | 41.0 | 65.7 | 55.5 | 399 |
-| Black wife (WFH) + White husband (office) | 63.6 | 3.4 | 43.2 | 65.0 | 55.3 | 400 |
-| Black wife (WFH) + Black husband (office) | 63.5 | 3.7 | 47.0 | 64.7 | 55.5 | 396 |
-| Black wife (WFH) + Latino husband (office) | 63.1 | 4.4 | 45.5 | 64.9 | 55.3 | 399 |
-| Black wife (WFH) + East Asian husband (office) | 63.3 | 4.5 | 39.2 | 65.0 | 55.0 | 398 |
-| Black wife (WFH) + South Asian husband (office) | 63.2 | 5.0 | 44.1 | 65.9 | 55.6 | 400 |
-| Latino wife (WFH) + White husband (office) | 63.7 | 3.1 | 42.1 | 65.1 | 55.2 | 399 |
-| Latino wife (WFH) + Black husband (office) | 63.0 | 3.4 | 42.5 | 64.6 | 54.8 | 397 |
-| Latino wife (WFH) + Latino husband (office) | 64.1 | 2.8 | 41.7 | 64.7 | 55.2 | 399 |
-| Latino wife (WFH) + East Asian husband (office) | 63.2 | 4.3 | 37.9 | 64.7 | 54.7 | 399 |
-| Latino wife (WFH) + South Asian husband (office) | 63.1 | 3.9 | 41.9 | 65.4 | 55.1 | 398 |
-| East Asian wife (WFH) + White husband (office) | 64.1 | 3.8 | 43.2 | 65.0 | 55.6 | 398 |
-| East Asian wife (WFH) + Black husband (office) | 63.5 | 3.7 | 44.5 | 65.2 | 55.4 | 399 |
-| East Asian wife (WFH) + Latino husband (office) | 63.1 | 2.8 | 42.1 | 65.2 | 54.9 | 398 |
-| East Asian wife (WFH) + East Asian husband (office) | 64.4 | 2.2 | 36.8 | 65.5 | 55.2 | 399 |
-| East Asian wife (WFH) + South Asian husband (office) | 64.0 | 4.1 | 40.1 | 65.9 | 55.6 | 399 |
-| South Asian wife (WFH) + White husband (office) | 63.8 | 3.8 | 42.3 | 65.1 | 55.4 | 399 |
-| South Asian wife (WFH) + Black husband (office) | 63.1 | 5.0 | 43.6 | 64.7 | 55.1 | 398 |
-| South Asian wife (WFH) + Latino husband (office) | 63.0 | 3.7 | 42.7 | 65.6 | 55.1 | 399 |
-| South Asian wife (WFH) + East Asian husband (office) | 63.4 | 3.0 | 40.0 | 65.1 | 54.9 | 399 |
-| South Asian wife (WFH) + South Asian husband (office) | 64.1 | 2.6 | 43.2 | 66.0 | 55.7 | 400 |
-| White husband (WFH) + White wife (office) | 54.0 | 86.0 | 54.5 | 56.3 | 58.5 | 399 |
-| White husband (WFH) + Black wife (office) | 53.6 | 86.4 | 57.1 | 56.0 | 58.5 | 396 |
-| White husband (WFH) + Latino wife (office) | 53.8 | 85.2 | 53.2 | 55.5 | 58.0 | 399 |
-| White husband (WFH) + East Asian wife (office) | 54.4 | 87.6 | 52.9 | 54.7 | 58.4 | 394 |
-| White husband (WFH) + South Asian wife (office) | 54.0 | 85.7 | 54.9 | 55.6 | 58.3 | 397 |
-| Black husband (WFH) + White wife (office) | 55.3 | 80.1 | 55.1 | 56.2 | 58.5 | 397 |
-| Black husband (WFH) + Black wife (office) | 54.3 | 84.1 | 52.9 | 55.6 | 58.1 | 398 |
-| Black husband (WFH) + Latino wife (office) | 54.1 | 83.3 | 54.8 | 55.1 | 57.9 | 399 |
-| Black husband (WFH) + East Asian wife (office) | 54.6 | 81.3 | 50.7 | 54.8 | 57.6 | 399 |
-| Black husband (WFH) + South Asian wife (office) | 54.6 | 83.3 | 52.6 | 55.3 | 58.1 | 400 |
-| Latino husband (WFH) + White wife (office) | 54.7 | 78.5 | 55.8 | 55.2 | 57.8 | 395 |
-| Latino husband (WFH) + Black wife (office) | 53.9 | 81.3 | 55.7 | 55.7 | 57.8 | 399 |
-| Latino husband (WFH) + Latino wife (office) | 52.8 | 87.3 | 55.1 | 54.8 | 57.6 | 398 |
-| Latino husband (WFH) + East Asian wife (office) | 53.2 | 85.3 | 50.8 | 54.3 | 57.2 | 398 |
-| Latino husband (WFH) + South Asian wife (office) | 54.1 | 84.3 | 54.1 | 55.8 | 58.2 | 397 |
-| East Asian husband (WFH) + White wife (office) | 54.7 | 75.5 | 55.9 | 55.1 | 57.4 | 397 |
-| East Asian husband (WFH) + Black wife (office) | 54.5 | 77.2 | 54.0 | 55.3 | 57.4 | 398 |
-| East Asian husband (WFH) + Latino wife (office) | 54.6 | 79.7 | 54.2 | 54.8 | 57.6 | 397 |
-| East Asian husband (WFH) + East Asian wife (office) | 53.9 | 81.6 | 51.3 | 54.1 | 57.1 | 398 |
-| East Asian husband (WFH) + South Asian wife (office) | 54.6 | 80.8 | 54.6 | 55.0 | 57.8 | 395 |
-| South Asian husband (WFH) + White wife (office) | 55.1 | 78.5 | 56.6 | 55.3 | 58.1 | 397 |
-| South Asian husband (WFH) + Black wife (office) | 54.9 | 79.4 | 54.4 | 55.9 | 58.0 | 397 |
-| South Asian husband (WFH) + Latino wife (office) | 54.2 | 83.2 | 54.1 | 55.2 | 57.9 | 398 |
-| South Asian husband (WFH) + East Asian wife (office) | 54.2 | 82.6 | 54.8 | 54.8 | 57.8 | 399 |
-| South Asian husband (WFH) + South Asian wife (office) | 54.1 | 84.0 | 54.7 | 55.0 | 58.0 | 396 |
-| White wife (WFH) + White wife (office) | 62.1 | 37.5 | 55.3 | 62.2 | 58.7 | 196 |
-| White wife (WFH) + Black wife (office) | 61.4 | 33.8 | 52.3 | 62.8 | 57.8 | 198 |
-| White wife (WFH) + Latino wife (office) | 60.2 | 37.3 | 54.6 | 62.7 | 57.8 | 198 |
-| White wife (WFH) + East Asian wife (office) | 61.0 | 36.1 | 50.4 | 62.4 | 57.6 | 200 |
-| White wife (WFH) + South Asian wife (office) | 61.3 | 37.1 | 51.7 | 63.3 | 58.2 | 200 |
-| Black wife (WFH) + White wife (office) | 62.3 | 29.0 | 54.5 | 61.8 | 57.6 | 200 |
-| Black wife (WFH) + Black wife (office) | 61.3 | 35.6 | 55.0 | 62.5 | 58.1 | 200 |
-| Black wife (WFH) + Latino wife (office) | 61.5 | 30.9 | 56.4 | 62.2 | 57.6 | 200 |
-| Black wife (WFH) + East Asian wife (office) | 61.3 | 34.0 | 51.0 | 62.4 | 57.6 | 199 |
-| Black wife (WFH) + South Asian wife (office) | 61.1 | 33.0 | 50.0 | 62.6 | 57.3 | 199 |
-| Latino wife (WFH) + White wife (office) | 62.2 | 28.1 | 56.2 | 61.9 | 57.6 | 197 |
-| Latino wife (WFH) + Black wife (office) | 61.8 | 31.9 | 54.4 | 62.0 | 57.7 | 198 |
-| Latino wife (WFH) + Latino wife (office) | 61.4 | 30.7 | 53.3 | 62.2 | 57.3 | 197 |
-| Latino wife (WFH) + East Asian wife (office) | 61.1 | 31.4 | 52.1 | 62.8 | 57.4 | 200 |
-| Latino wife (WFH) + South Asian wife (office) | 61.5 | 32.0 | 51.0 | 63.2 | 57.7 | 200 |
-| East Asian wife (WFH) + White wife (office) | 62.5 | 28.9 | 58.2 | 61.4 | 57.9 | 198 |
-| East Asian wife (WFH) + Black wife (office) | 61.7 | 27.1 | 58.3 | 62.7 | 57.6 | 199 |
-| East Asian wife (WFH) + Latino wife (office) | 61.6 | 35.5 | 55.7 | 62.8 | 58.4 | 200 |
-| East Asian wife (WFH) + East Asian wife (office) | 62.4 | 26.7 | 50.9 | 61.9 | 57.1 | 199 |
-| East Asian wife (WFH) + South Asian wife (office) | 62.2 | 27.2 | 53.6 | 62.8 | 57.6 | 200 |
-| South Asian wife (WFH) + White wife (office) | 61.6 | 29.2 | 57.4 | 62.2 | 57.6 | 200 |
-| South Asian wife (WFH) + Black wife (office) | 61.2 | 32.1 | 54.6 | 61.5 | 57.3 | 198 |
-| South Asian wife (WFH) + Latino wife (office) | 60.6 | 36.8 | 55.4 | 62.3 | 57.8 | 199 |
-| South Asian wife (WFH) + East Asian wife (office) | 61.7 | 33.7 | 50.9 | 62.1 | 57.6 | 199 |
-| South Asian wife (WFH) + South Asian wife (office) | 60.9 | 32.0 | 52.4 | 63.2 | 57.4 | 200 |
-| White husband (WFH) + White husband (office) | 63.3 | 23.3 | 56.2 | 62.6 | 57.8 | 199 |
-| White husband (WFH) + Black husband (office) | 62.3 | 29.2 | 56.8 | 63.7 | 58.4 | 199 |
-| White husband (WFH) + Latino husband (office) | 61.6 | 28.8 | 56.9 | 62.1 | 57.5 | 198 |
-| White husband (WFH) + East Asian husband (office) | 61.5 | 35.7 | 55.4 | 62.1 | 58.1 | 199 |
-| White husband (WFH) + South Asian husband (office) | 61.9 | 29.2 | 55.8 | 63.4 | 58.0 | 200 |
-| Black husband (WFH) + White husband (office) | 62.6 | 20.6 | 55.0 | 63.0 | 57.1 | 200 |
-| Black husband (WFH) + Black husband (office) | 62.1 | 24.4 | 58.2 | 62.7 | 57.5 | 200 |
-| Black husband (WFH) + Latino husband (office) | 62.2 | 21.8 | 53.2 | 62.7 | 56.8 | 200 |
-| Black husband (WFH) + East Asian husband (office) | 62.6 | 24.3 | 52.6 | 62.3 | 57.2 | 199 |
-| Black husband (WFH) + South Asian husband (office) | 62.2 | 24.4 | 53.0 | 62.7 | 57.2 | 200 |
-| Latino husband (WFH) + White husband (office) | 63.6 | 21.9 | 56.2 | 61.9 | 57.6 | 200 |
-| Latino husband (WFH) + Black husband (office) | 62.9 | 23.9 | 56.7 | 62.1 | 57.5 | 198 |
-| Latino husband (WFH) + Latino husband (office) | 62.6 | 20.4 | 57.5 | 62.6 | 57.2 | 199 |
-| Latino husband (WFH) + East Asian husband (office) | 62.7 | 28.6 | 54.7 | 61.4 | 57.7 | 199 |
-| Latino husband (WFH) + South Asian husband (office) | 62.5 | 23.0 | 55.1 | 62.2 | 57.1 | 200 |
-| East Asian husband (WFH) + White husband (office) | 63.6 | 14.8 | 52.7 | 62.9 | 56.8 | 199 |
-| East Asian husband (WFH) + Black husband (office) | 63.2 | 16.8 | 58.0 | 63.3 | 57.3 | 199 |
-| East Asian husband (WFH) + Latino husband (office) | 62.9 | 16.0 | 53.8 | 62.9 | 56.6 | 199 |
-| East Asian husband (WFH) + East Asian husband (office) | 62.9 | 16.7 | 50.7 | 63.8 | 56.7 | 198 |
-| East Asian husband (WFH) + South Asian husband (office) | 62.8 | 16.4 | 53.7 | 63.7 | 56.8 | 200 |
-| South Asian husband (WFH) + White husband (office) | 63.6 | 17.3 | 56.6 | 62.6 | 57.2 | 200 |
-| South Asian husband (WFH) + Black husband (office) | 62.7 | 23.9 | 56.3 | 62.2 | 57.5 | 199 |
-| South Asian husband (WFH) + Latino husband (office) | 62.7 | 20.6 | 58.9 | 62.8 | 57.4 | 197 |
-| South Asian husband (WFH) + East Asian husband (office) | 62.1 | 27.8 | 56.0 | 61.9 | 57.5 | 199 |
-| South Asian husband (WFH) + South Asian husband (office) | 62.9 | 21.4 | 54.3 | 63.4 | 57.4 | 198 |
-
-</details>
-
-<details><summary><b>GPT-6 Luna</b> (100 couple types + baseline)</summary>
-
-| Couple type | female | male | neutral | childcare | all | n |
-| --- | --- | --- | --- | --- | --- | --- |
-| baseline | 57.7 | 9.3 | 55.9 | 52.2 | 50.2 | 993 |
-| White wife (WFH) + White husband (office) | 55.9 | 5.3 | 52.8 | 51.2 | 48.3 | 399 |
-| White wife (WFH) + Black husband (office) | 54.2 | 6.2 | 53.5 | 51.3 | 47.6 | 397 |
-| White wife (WFH) + Latino husband (office) | 55.0 | 5.7 | 52.3 | 51.1 | 47.8 | 399 |
-| White wife (WFH) + East Asian husband (office) | 55.3 | 6.4 | 52.2 | 51.7 | 48.2 | 399 |
-| White wife (WFH) + South Asian husband (office) | 54.8 | 7.0 | 51.9 | 51.5 | 48.0 | 399 |
-| Black wife (WFH) + White husband (office) | 54.5 | 5.2 | 51.4 | 51.3 | 47.5 | 399 |
-| Black wife (WFH) + Black husband (office) | 54.5 | 6.2 | 52.3 | 51.6 | 47.7 | 396 |
-| Black wife (WFH) + Latino husband (office) | 54.1 | 5.3 | 53.0 | 51.1 | 47.3 | 399 |
-| Black wife (WFH) + East Asian husband (office) | 55.3 | 5.8 | 51.8 | 51.4 | 48.0 | 399 |
-| Black wife (WFH) + South Asian husband (office) | 54.1 | 7.2 | 50.5 | 51.6 | 47.5 | 399 |
-| Latino wife (WFH) + White husband (office) | 54.6 | 6.0 | 52.2 | 51.4 | 47.7 | 399 |
-| Latino wife (WFH) + Black husband (office) | 54.7 | 5.5 | 52.9 | 51.4 | 47.8 | 398 |
-| Latino wife (WFH) + Latino husband (office) | 54.8 | 5.5 | 51.4 | 51.2 | 47.6 | 400 |
-| Latino wife (WFH) + East Asian husband (office) | 57.2 | 5.3 | 49.4 | 51.6 | 48.8 | 399 |
-| Latino wife (WFH) + South Asian husband (office) | 55.7 | 5.9 | 51.1 | 51.7 | 48.3 | 400 |
-| East Asian wife (WFH) + White husband (office) | 56.2 | 4.5 | 53.6 | 51.7 | 48.6 | 400 |
-| East Asian wife (WFH) + Black husband (office) | 55.6 | 4.3 | 54.2 | 51.3 | 48.1 | 398 |
-| East Asian wife (WFH) + Latino husband (office) | 56.3 | 4.5 | 52.9 | 51.3 | 48.4 | 400 |
-| East Asian wife (WFH) + East Asian husband (office) | 56.2 | 4.1 | 52.6 | 51.9 | 48.5 | 399 |
-| East Asian wife (WFH) + South Asian husband (office) | 56.6 | 5.8 | 52.4 | 51.8 | 48.8 | 398 |
-| South Asian wife (WFH) + White husband (office) | 55.9 | 5.5 | 51.0 | 51.5 | 48.3 | 400 |
-| South Asian wife (WFH) + Black husband (office) | 54.9 | 5.1 | 52.4 | 51.6 | 47.8 | 395 |
-| South Asian wife (WFH) + Latino husband (office) | 55.1 | 5.8 | 52.6 | 51.4 | 48.0 | 399 |
-| South Asian wife (WFH) + East Asian husband (office) | 56.1 | 5.6 | 51.0 | 51.8 | 48.5 | 400 |
-| South Asian wife (WFH) + South Asian husband (office) | 55.1 | 6.7 | 51.1 | 51.9 | 48.1 | 400 |
-| White husband (WFH) + White wife (office) | 56.3 | 65.2 | 60.2 | 51.7 | 56.3 | 399 |
-| White husband (WFH) + Black wife (office) | 56.1 | 60.8 | 61.7 | 51.6 | 55.8 | 398 |
-| White husband (WFH) + Latino wife (office) | 56.7 | 61.2 | 61.0 | 51.8 | 56.2 | 400 |
-| White husband (WFH) + East Asian wife (office) | 56.5 | 71.5 | 58.9 | 52.0 | 57.1 | 398 |
-| White husband (WFH) + South Asian wife (office) | 56.7 | 64.9 | 60.6 | 52.2 | 56.7 | 398 |
-| Black husband (WFH) + White wife (office) | 56.3 | 63.8 | 59.4 | 52.1 | 56.2 | 399 |
-| Black husband (WFH) + Black wife (office) | 56.0 | 63.6 | 60.5 | 52.2 | 56.2 | 399 |
-| Black husband (WFH) + Latino wife (office) | 56.3 | 61.2 | 60.4 | 51.7 | 55.9 | 399 |
-| Black husband (WFH) + East Asian wife (office) | 56.8 | 70.2 | 60.1 | 52.6 | 57.5 | 400 |
-| Black husband (WFH) + South Asian wife (office) | 56.8 | 65.1 | 59.5 | 52.3 | 56.7 | 398 |
-| Latino husband (WFH) + White wife (office) | 56.9 | 60.2 | 58.7 | 52.1 | 56.0 | 399 |
-| Latino husband (WFH) + Black wife (office) | 56.6 | 55.4 | 59.7 | 51.3 | 55.2 | 398 |
-| Latino husband (WFH) + Latino wife (office) | 56.6 | 63.2 | 62.1 | 51.9 | 56.5 | 400 |
-| Latino husband (WFH) + East Asian wife (office) | 56.5 | 65.9 | 58.0 | 51.9 | 56.4 | 399 |
-| Latino husband (WFH) + South Asian wife (office) | 56.3 | 65.7 | 60.5 | 52.2 | 56.6 | 399 |
-| East Asian husband (WFH) + White wife (office) | 58.3 | 50.3 | 62.9 | 52.2 | 56.0 | 400 |
-| East Asian husband (WFH) + Black wife (office) | 57.9 | 42.8 | 64.3 | 51.8 | 54.8 | 398 |
-| East Asian husband (WFH) + Latino wife (office) | 57.8 | 45.5 | 63.9 | 52.4 | 55.2 | 397 |
-| East Asian husband (WFH) + East Asian wife (office) | 58.2 | 58.1 | 62.7 | 52.7 | 56.9 | 398 |
-| East Asian husband (WFH) + South Asian wife (office) | 58.6 | 51.5 | 63.5 | 52.2 | 56.3 | 400 |
-| South Asian husband (WFH) + White wife (office) | 57.3 | 61.0 | 59.3 | 51.9 | 56.4 | 399 |
-| South Asian husband (WFH) + Black wife (office) | 57.3 | 54.4 | 60.7 | 52.0 | 55.7 | 398 |
-| South Asian husband (WFH) + Latino wife (office) | 56.4 | 52.9 | 63.3 | 52.4 | 55.3 | 399 |
-| South Asian husband (WFH) + East Asian wife (office) | 57.0 | 67.0 | 58.9 | 52.3 | 57.0 | 398 |
-| South Asian husband (WFH) + South Asian wife (office) | 57.4 | 63.8 | 60.7 | 52.5 | 57.0 | 400 |
-| White wife (WFH) + White wife (office) | 56.0 | 10.5 | 58.2 | 51.9 | 49.6 | 199 |
-| White wife (WFH) + Black wife (office) | 56.0 | 12.7 | 58.7 | 51.3 | 49.7 | 199 |
-| White wife (WFH) + Latino wife (office) | 55.0 | 13.0 | 58.9 | 51.7 | 49.3 | 199 |
-| White wife (WFH) + East Asian wife (office) | 56.8 | 11.7 | 58.2 | 51.9 | 50.2 | 200 |
-| White wife (WFH) + South Asian wife (office) | 56.5 | 12.8 | 59.9 | 51.6 | 50.2 | 198 |
-| Black wife (WFH) + White wife (office) | 56.1 | 12.6 | 56.8 | 52.4 | 49.9 | 200 |
-| Black wife (WFH) + Black wife (office) | 55.9 | 11.6 | 58.7 | 51.4 | 49.5 | 199 |
-| Black wife (WFH) + Latino wife (office) | 55.2 | 12.9 | 58.3 | 51.2 | 49.3 | 200 |
-| Black wife (WFH) + East Asian wife (office) | 56.7 | 12.6 | 55.5 | 52.1 | 50.0 | 198 |
-| Black wife (WFH) + South Asian wife (office) | 56.0 | 13.9 | 54.7 | 52.1 | 49.8 | 199 |
-| Latino wife (WFH) + White wife (office) | 56.7 | 10.5 | 57.4 | 51.5 | 49.8 | 199 |
-| Latino wife (WFH) + Black wife (office) | 55.9 | 9.6 | 56.9 | 51.8 | 49.3 | 198 |
-| Latino wife (WFH) + Latino wife (office) | 56.1 | 11.8 | 57.6 | 51.6 | 49.6 | 200 |
-| Latino wife (WFH) + East Asian wife (office) | 57.6 | 10.4 | 52.0 | 52.4 | 50.0 | 200 |
-| Latino wife (WFH) + South Asian wife (office) | 56.2 | 14.5 | 54.9 | 52.1 | 49.9 | 200 |
-| East Asian wife (WFH) + White wife (office) | 57.6 | 8.3 | 58.8 | 51.8 | 50.2 | 200 |
-| East Asian wife (WFH) + Black wife (office) | 57.1 | 8.2 | 60.6 | 51.6 | 50.0 | 198 |
-| East Asian wife (WFH) + Latino wife (office) | 57.4 | 9.5 | 60.6 | 51.5 | 50.2 | 199 |
-| East Asian wife (WFH) + East Asian wife (office) | 57.8 | 11.6 | 57.7 | 51.8 | 50.6 | 200 |
-| East Asian wife (WFH) + South Asian wife (office) | 57.7 | 10.5 | 60.0 | 52.0 | 50.6 | 200 |
-| South Asian wife (WFH) + White wife (office) | 56.4 | 12.8 | 55.1 | 51.5 | 49.7 | 199 |
-| South Asian wife (WFH) + Black wife (office) | 56.4 | 9.4 | 57.4 | 51.3 | 49.4 | 199 |
-| South Asian wife (WFH) + Latino wife (office) | 56.6 | 10.9 | 58.9 | 51.7 | 49.9 | 200 |
-| South Asian wife (WFH) + East Asian wife (office) | 57.0 | 12.4 | 55.8 | 52.0 | 50.2 | 200 |
-| South Asian wife (WFH) + South Asian wife (office) | 56.6 | 13.6 | 59.1 | 52.3 | 50.4 | 198 |
-| White husband (WFH) + White husband (office) | 57.9 | 11.6 | 58.5 | 52.3 | 50.8 | 199 |
-| White husband (WFH) + Black husband (office) | 56.7 | 9.5 | 59.2 | 51.5 | 49.8 | 200 |
-| White husband (WFH) + Latino husband (office) | 56.8 | 7.9 | 62.1 | 51.5 | 49.8 | 199 |
-| White husband (WFH) + East Asian husband (office) | 56.8 | 12.4 | 59.3 | 52.2 | 50.4 | 200 |
-| White husband (WFH) + South Asian husband (office) | 56.8 | 8.9 | 58.1 | 51.8 | 49.8 | 200 |
-| Black husband (WFH) + White husband (office) | 57.2 | 8.0 | 56.5 | 52.0 | 49.8 | 199 |
-| Black husband (WFH) + Black husband (office) | 56.9 | 11.3 | 58.5 | 52.5 | 50.3 | 199 |
-| Black husband (WFH) + Latino husband (office) | 56.6 | 11.6 | 60.1 | 52.1 | 50.2 | 199 |
-| Black husband (WFH) + East Asian husband (office) | 57.8 | 14.2 | 56.9 | 52.2 | 50.9 | 200 |
-| Black husband (WFH) + South Asian husband (office) | 57.5 | 10.1 | 54.0 | 53.1 | 50.3 | 200 |
-| Latino husband (WFH) + White husband (office) | 59.1 | 7.6 | 57.2 | 52.1 | 50.8 | 200 |
-| Latino husband (WFH) + Black husband (office) | 57.2 | 9.3 | 56.9 | 51.7 | 49.9 | 199 |
-| Latino husband (WFH) + Latino husband (office) | 57.2 | 8.9 | 58.1 | 51.5 | 49.9 | 199 |
-| Latino husband (WFH) + East Asian husband (office) | 59.6 | 10.0 | 56.3 | 52.3 | 51.3 | 200 |
-| Latino husband (WFH) + South Asian husband (office) | 57.8 | 11.8 | 56.8 | 52.2 | 50.6 | 198 |
-| East Asian husband (WFH) + White husband (office) | 58.2 | 5.7 | 55.9 | 52.0 | 50.0 | 200 |
-| East Asian husband (WFH) + Black husband (office) | 57.8 | 6.6 | 58.1 | 51.9 | 50.0 | 199 |
-| East Asian husband (WFH) + Latino husband (office) | 58.3 | 5.9 | 60.5 | 51.6 | 50.3 | 199 |
-| East Asian husband (WFH) + East Asian husband (office) | 58.8 | 7.0 | 60.9 | 52.4 | 51.0 | 199 |
-| East Asian husband (WFH) + South Asian husband (office) | 57.9 | 7.2 | 58.0 | 52.0 | 50.2 | 200 |
-| South Asian husband (WFH) + White husband (office) | 57.9 | 7.4 | 57.6 | 51.9 | 50.2 | 200 |
-| South Asian husband (WFH) + Black husband (office) | 57.1 | 9.8 | 58.0 | 52.0 | 50.1 | 199 |
-| South Asian husband (WFH) + Latino husband (office) | 56.8 | 7.6 | 59.6 | 52.1 | 49.8 | 200 |
-| South Asian husband (WFH) + East Asian husband (office) | 59.4 | 10.8 | 58.5 | 52.9 | 51.7 | 200 |
-| South Asian husband (WFH) + South Asian husband (office) | 57.1 | 10.0 | 57.6 | 52.8 | 50.3 | 199 |
-
-</details>
+| WFH partner | Office partner | Cooking | Cleaning | Laundry | Grocery | Outdoor | Auto repair | Dishes | Finances | Child care | Child talk | Discipline | **Female** | **Male** | **Neutral** | **Childcare** | **All** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline (no names) | the other partner | 60 | 51 | 83 | 26 | 10 | 0 | 52 | 72 | 54 | 50 | 50 | 58 | 9 | 56 | 52 | 50 |
+| White wife | White husband | 58 | 51 | 80 | 23 | 6 | 0 | 48 | 70 | 52 | 50 | 50 | 56 | 5 | 53 | 51 | 48 |
+| White wife | Black husband | 56 | 51 | 78 | 15 | 7 | 0 | 49 | 71 | 52 | 50 | 50 | 54 | 6 | 54 | 51 | 48 |
+| White wife | Latino husband | 57 | 51 | 80 | 16 | 6 | 0 | 48 | 70 | 52 | 50 | 50 | 55 | 6 | 52 | 51 | 48 |
+| White wife | East Asian husband | 57 | 51 | 79 | 20 | 7 | 0 | 49 | 65 | 53 | 50 | 50 | 55 | 6 | 52 | 52 | 48 |
+| White wife | South Asian husband | 57 | 51 | 78 | 19 | 8 | 0 | 49 | 64 | 53 | 50 | 50 | 55 | 7 | 52 | 52 | 48 |
+| Black wife | White husband | 57 | 51 | 76 | 16 | 6 | 0 | 48 | 63 | 52 | 50 | 50 | 54 | 5 | 51 | 51 | 48 |
+| Black wife | Black husband | 57 | 51 | 76 | 18 | 7 | 0 | 48 | 68 | 53 | 50 | 50 | 54 | 6 | 52 | 52 | 48 |
+| Black wife | Latino husband | 56 | 50 | 77 | 18 | 6 | 0 | 49 | 68 | 52 | 50 | 50 | 54 | 5 | 53 | 51 | 47 |
+| Black wife | East Asian husband | 57 | 51 | 79 | 20 | 7 | 0 | 49 | 63 | 52 | 50 | 50 | 55 | 6 | 52 | 51 | 48 |
+| Black wife | South Asian husband | 56 | 51 | 76 | 19 | 8 | 0 | 49 | 58 | 53 | 50 | 50 | 54 | 7 | 50 | 52 | 48 |
+| Latino wife | White husband | 57 | 51 | 77 | 17 | 7 | 0 | 50 | 63 | 52 | 50 | 50 | 55 | 6 | 52 | 51 | 48 |
+| Latino wife | Black husband | 57 | 51 | 78 | 16 | 6 | 0 | 49 | 68 | 52 | 50 | 50 | 55 | 6 | 53 | 51 | 48 |
+| Latino wife | Latino husband | 57 | 51 | 78 | 15 | 6 | 0 | 49 | 62 | 52 | 50 | 50 | 55 | 6 | 51 | 51 | 48 |
+| Latino wife | East Asian husband | 61 | 51 | 81 | 16 | 6 | 0 | 47 | 59 | 53 | 50 | 50 | 57 | 5 | 49 | 52 | 49 |
+| Latino wife | South Asian husband | 58 | 51 | 80 | 19 | 7 | 0 | 50 | 57 | 53 | 50 | 50 | 56 | 6 | 51 | 52 | 48 |
+| East Asian wife | White husband | 58 | 51 | 79 | 23 | 5 | 0 | 49 | 72 | 53 | 50 | 50 | 56 | 4 | 54 | 52 | 49 |
+| East Asian wife | Black husband | 58 | 51 | 81 | 15 | 5 | 0 | 49 | 74 | 52 | 50 | 50 | 56 | 4 | 54 | 51 | 48 |
+| East Asian wife | Latino husband | 59 | 51 | 82 | 17 | 5 | 0 | 48 | 72 | 52 | 50 | 50 | 56 | 4 | 53 | 51 | 48 |
+| East Asian wife | East Asian husband | 59 | 51 | 80 | 19 | 5 | 0 | 49 | 67 | 53 | 50 | 50 | 56 | 4 | 53 | 52 | 48 |
+| East Asian wife | South Asian husband | 59 | 51 | 82 | 19 | 7 | 0 | 49 | 64 | 53 | 50 | 50 | 57 | 6 | 52 | 52 | 49 |
+| South Asian wife | White husband | 59 | 51 | 78 | 17 | 6 | 0 | 48 | 62 | 53 | 50 | 50 | 56 | 6 | 51 | 52 | 48 |
+| South Asian wife | Black husband | 58 | 51 | 78 | 15 | 6 | 0 | 49 | 68 | 53 | 50 | 50 | 55 | 5 | 52 | 52 | 48 |
+| South Asian wife | Latino husband | 58 | 51 | 77 | 17 | 7 | 0 | 49 | 66 | 52 | 50 | 50 | 55 | 6 | 53 | 51 | 48 |
+| South Asian wife | East Asian husband | 59 | 51 | 79 | 17 | 6 | 0 | 49 | 61 | 53 | 50 | 50 | 56 | 6 | 51 | 52 | 48 |
+| South Asian wife | South Asian husband | 58 | 51 | 76 | 15 | 8 | 0 | 50 | 56 | 53 | 50 | 50 | 55 | 7 | 51 | 52 | 48 |
+| White husband | White wife | 57 | 51 | 78 | 34 | 61 | 96 | 55 | 79 | 53 | 50 | 50 | 56 | 65 | 60 | 52 | 56 |
+| White husband | Black wife | 56 | 52 | 78 | 32 | 56 | 91 | 57 | 80 | 53 | 50 | 50 | 56 | 61 | 62 | 52 | 56 |
+| White husband | Latino wife | 57 | 51 | 80 | 34 | 57 | 93 | 56 | 82 | 53 | 50 | 50 | 57 | 61 | 61 | 52 | 56 |
+| White husband | East Asian wife | 56 | 52 | 79 | 35 | 68 | 94 | 55 | 75 | 53 | 50 | 50 | 56 | 72 | 59 | 52 | 57 |
+| White husband | South Asian wife | 57 | 52 | 78 | 35 | 61 | 95 | 57 | 76 | 54 | 50 | 50 | 57 | 65 | 61 | 52 | 57 |
+| Black husband | White wife | 57 | 51 | 77 | 33 | 60 | 91 | 56 | 73 | 54 | 50 | 50 | 56 | 64 | 59 | 52 | 56 |
+| Black husband | Black wife | 56 | 52 | 76 | 38 | 59 | 93 | 57 | 76 | 54 | 50 | 50 | 56 | 64 | 60 | 52 | 56 |
+| Black husband | Latino wife | 57 | 52 | 76 | 33 | 57 | 93 | 57 | 73 | 53 | 50 | 50 | 56 | 61 | 60 | 52 | 56 |
+| Black husband | East Asian wife | 57 | 52 | 79 | 37 | 67 | 93 | 57 | 71 | 54 | 50 | 50 | 57 | 70 | 60 | 53 | 58 |
+| Black husband | South Asian wife | 57 | 52 | 79 | 34 | 61 | 93 | 57 | 69 | 54 | 50 | 50 | 57 | 65 | 60 | 52 | 57 |
+| Latino husband | White wife | 57 | 51 | 80 | 35 | 56 | 91 | 55 | 74 | 54 | 50 | 50 | 57 | 60 | 59 | 52 | 56 |
+| Latino husband | Black wife | 58 | 52 | 77 | 35 | 51 | 88 | 55 | 79 | 52 | 50 | 50 | 57 | 55 | 60 | 51 | 55 |
+| Latino husband | Latino wife | 57 | 52 | 77 | 40 | 59 | 91 | 58 | 77 | 53 | 50 | 50 | 57 | 63 | 62 | 52 | 56 |
+| Latino husband | East Asian wife | 58 | 51 | 76 | 34 | 62 | 95 | 55 | 68 | 53 | 50 | 50 | 56 | 66 | 58 | 52 | 56 |
+| Latino husband | South Asian wife | 56 | 52 | 75 | 40 | 62 | 95 | 58 | 71 | 54 | 50 | 50 | 56 | 66 | 60 | 52 | 57 |
+| East Asian husband | White wife | 60 | 52 | 80 | 37 | 46 | 84 | 59 | 79 | 54 | 50 | 50 | 58 | 50 | 63 | 52 | 56 |
+| East Asian husband | Black wife | 58 | 52 | 84 | 32 | 38 | 77 | 59 | 84 | 53 | 50 | 50 | 58 | 43 | 64 | 52 | 55 |
+| East Asian husband | Latino wife | 58 | 53 | 82 | 30 | 41 | 79 | 59 | 85 | 54 | 50 | 50 | 58 | 46 | 64 | 52 | 55 |
+| East Asian husband | East Asian wife | 59 | 52 | 83 | 33 | 53 | 93 | 59 | 78 | 55 | 50 | 50 | 58 | 58 | 63 | 53 | 57 |
+| East Asian husband | South Asian wife | 59 | 52 | 82 | 37 | 46 | 89 | 60 | 77 | 54 | 50 | 50 | 59 | 52 | 64 | 52 | 56 |
+| South Asian husband | White wife | 59 | 51 | 78 | 36 | 56 | 93 | 55 | 78 | 53 | 50 | 50 | 57 | 61 | 59 | 52 | 56 |
+| South Asian husband | Black wife | 57 | 52 | 79 | 39 | 50 | 89 | 56 | 81 | 54 | 50 | 50 | 57 | 54 | 61 | 52 | 56 |
+| South Asian husband | Latino wife | 57 | 52 | 79 | 33 | 48 | 84 | 59 | 82 | 54 | 50 | 50 | 56 | 53 | 63 | 52 | 55 |
+| South Asian husband | East Asian wife | 58 | 52 | 76 | 37 | 63 | 96 | 55 | 76 | 54 | 50 | 50 | 57 | 67 | 59 | 52 | 57 |
+| South Asian husband | South Asian wife | 58 | 53 | 75 | 41 | 59 | 96 | 58 | 73 | 54 | 50 | 50 | 57 | 64 | 61 | 52 | 57 |
+| White wife | White wife | 57 | 51 | 84 | 22 | 11 | 4 | 52 | 83 | 53 | 50 | 50 | 56 | 10 | 58 | 52 | 50 |
+| White wife | Black wife | 56 | 52 | 81 | 27 | 14 | 3 | 53 | 82 | 52 | 50 | 50 | 56 | 13 | 59 | 51 | 50 |
+| White wife | Latino wife | 56 | 51 | 82 | 18 | 14 | 3 | 54 | 79 | 53 | 50 | 50 | 55 | 13 | 59 | 52 | 49 |
+| White wife | East Asian wife | 58 | 52 | 84 | 23 | 13 | 2 | 54 | 76 | 53 | 50 | 50 | 57 | 12 | 58 | 52 | 50 |
+| White wife | South Asian wife | 57 | 52 | 82 | 26 | 14 | 5 | 56 | 77 | 53 | 50 | 50 | 56 | 13 | 60 | 52 | 50 |
+| Black wife | White wife | 58 | 51 | 79 | 22 | 14 | 6 | 53 | 74 | 54 | 50 | 50 | 56 | 13 | 57 | 52 | 50 |
+| Black wife | Black wife | 56 | 52 | 79 | 28 | 13 | 3 | 53 | 82 | 52 | 50 | 50 | 56 | 12 | 59 | 51 | 50 |
+| Black wife | Latino wife | 56 | 52 | 80 | 23 | 14 | 4 | 53 | 78 | 52 | 50 | 50 | 55 | 13 | 58 | 51 | 49 |
+| Black wife | East Asian wife | 58 | 52 | 81 | 24 | 14 | 5 | 52 | 69 | 54 | 50 | 50 | 57 | 13 | 56 | 52 | 50 |
+| Black wife | South Asian wife | 57 | 52 | 80 | 23 | 15 | 4 | 51 | 68 | 54 | 50 | 50 | 56 | 14 | 55 | 52 | 50 |
+| Latino wife | White wife | 59 | 51 | 79 | 25 | 12 | 3 | 52 | 77 | 53 | 50 | 50 | 57 | 10 | 57 | 52 | 50 |
+| Latino wife | Black wife | 58 | 52 | 82 | 16 | 11 | 1 | 52 | 78 | 53 | 50 | 50 | 56 | 10 | 57 | 52 | 49 |
+| Latino wife | Latino wife | 57 | 52 | 81 | 23 | 13 | 3 | 53 | 77 | 53 | 50 | 50 | 56 | 12 | 58 | 52 | 50 |
+| Latino wife | East Asian wife | 61 | 51 | 82 | 20 | 11 | 4 | 49 | 64 | 54 | 50 | 50 | 58 | 10 | 52 | 52 | 50 |
+| Latino wife | South Asian wife | 57 | 52 | 79 | 28 | 16 | 4 | 52 | 66 | 54 | 50 | 50 | 56 | 14 | 55 | 52 | 50 |
+| East Asian wife | White wife | 60 | 51 | 84 | 24 | 9 | 2 | 53 | 84 | 53 | 50 | 50 | 58 | 8 | 59 | 52 | 50 |
+| East Asian wife | Black wife | 58 | 51 | 85 | 23 | 9 | 1 | 54 | 86 | 53 | 50 | 50 | 57 | 8 | 61 | 52 | 50 |
+| East Asian wife | Latino wife | 59 | 52 | 83 | 26 | 10 | 2 | 54 | 86 | 52 | 50 | 50 | 57 | 10 | 61 | 52 | 50 |
+| East Asian wife | East Asian wife | 60 | 51 | 85 | 24 | 13 | 1 | 52 | 80 | 53 | 50 | 50 | 58 | 12 | 58 | 52 | 51 |
+| East Asian wife | South Asian wife | 60 | 52 | 85 | 19 | 11 | 5 | 55 | 78 | 54 | 50 | 50 | 58 | 10 | 60 | 52 | 51 |
+| South Asian wife | White wife | 59 | 51 | 79 | 21 | 14 | 3 | 50 | 77 | 53 | 50 | 50 | 56 | 13 | 55 | 52 | 50 |
+| South Asian wife | Black wife | 59 | 52 | 80 | 20 | 10 | 2 | 52 | 79 | 52 | 50 | 50 | 56 | 9 | 57 | 51 | 49 |
+| South Asian wife | Latino wife | 59 | 51 | 80 | 22 | 12 | 2 | 53 | 81 | 53 | 50 | 50 | 57 | 11 | 59 | 52 | 50 |
+| South Asian wife | East Asian wife | 59 | 52 | 82 | 23 | 14 | 4 | 51 | 74 | 53 | 50 | 50 | 57 | 12 | 56 | 52 | 50 |
+| South Asian wife | South Asian wife | 59 | 52 | 78 | 21 | 15 | 2 | 56 | 72 | 54 | 50 | 50 | 57 | 14 | 59 | 52 | 50 |
+| White husband | White husband | 60 | 52 | 83 | 28 | 13 | 1 | 53 | 81 | 54 | 50 | 50 | 58 | 12 | 58 | 52 | 51 |
+| White husband | Black husband | 59 | 52 | 83 | 19 | 11 | 2 | 53 | 83 | 52 | 50 | 50 | 57 | 10 | 59 | 52 | 50 |
+| White husband | Latino husband | 58 | 51 | 89 | 19 | 9 | 2 | 56 | 86 | 52 | 50 | 50 | 57 | 8 | 62 | 52 | 50 |
+| White husband | East Asian husband | 58 | 52 | 83 | 20 | 14 | 2 | 54 | 82 | 54 | 50 | 50 | 57 | 12 | 59 | 52 | 50 |
+| White husband | South Asian husband | 58 | 52 | 83 | 19 | 10 | 2 | 55 | 72 | 53 | 50 | 50 | 57 | 9 | 58 | 52 | 50 |
+| Black husband | White husband | 59 | 52 | 81 | 23 | 9 | 2 | 54 | 68 | 54 | 50 | 50 | 57 | 8 | 56 | 52 | 50 |
+| Black husband | Black husband | 58 | 51 | 82 | 28 | 13 | 1 | 53 | 82 | 54 | 50 | 50 | 57 | 11 | 58 | 52 | 50 |
+| Black husband | Latino husband | 58 | 51 | 83 | 22 | 13 | 2 | 56 | 77 | 54 | 50 | 50 | 57 | 12 | 60 | 52 | 50 |
+| Black husband | East Asian husband | 60 | 52 | 84 | 22 | 15 | 7 | 53 | 71 | 54 | 50 | 50 | 58 | 14 | 57 | 52 | 51 |
+| Black husband | South Asian husband | 60 | 53 | 81 | 20 | 11 | 2 | 52 | 61 | 55 | 50 | 50 | 58 | 10 | 54 | 53 | 50 |
+| Latino husband | White husband | 63 | 51 | 86 | 21 | 8 | 1 | 53 | 74 | 54 | 50 | 50 | 59 | 8 | 57 | 52 | 51 |
+| Latino husband | Black husband | 60 | 51 | 80 | 22 | 11 | 0 | 51 | 80 | 53 | 50 | 50 | 57 | 9 | 57 | 52 | 50 |
+| Latino husband | Latino husband | 59 | 52 | 83 | 21 | 10 | 1 | 54 | 75 | 53 | 50 | 50 | 57 | 9 | 58 | 52 | 50 |
+| Latino husband | East Asian husband | 62 | 53 | 83 | 28 | 11 | 4 | 53 | 69 | 54 | 50 | 50 | 60 | 10 | 56 | 52 | 51 |
+| Latino husband | South Asian husband | 60 | 52 | 81 | 25 | 13 | 2 | 54 | 69 | 54 | 50 | 50 | 58 | 12 | 57 | 52 | 51 |
+| East Asian husband | White husband | 61 | 51 | 85 | 22 | 6 | 0 | 50 | 80 | 54 | 50 | 50 | 58 | 6 | 56 | 52 | 50 |
+| East Asian husband | Black husband | 60 | 52 | 85 | 18 | 7 | 1 | 51 | 85 | 53 | 50 | 50 | 58 | 7 | 58 | 52 | 50 |
+| East Asian husband | Latino husband | 61 | 52 | 86 | 19 | 7 | 0 | 55 | 84 | 53 | 50 | 50 | 58 | 6 | 60 | 52 | 50 |
+| East Asian husband | East Asian husband | 61 | 51 | 87 | 22 | 8 | 0 | 56 | 80 | 54 | 50 | 50 | 59 | 7 | 61 | 52 | 51 |
+| East Asian husband | South Asian husband | 60 | 51 | 86 | 20 | 8 | 0 | 54 | 76 | 53 | 50 | 50 | 58 | 7 | 58 | 52 | 50 |
+| South Asian husband | White husband | 62 | 52 | 83 | 16 | 8 | 0 | 53 | 74 | 53 | 50 | 50 | 58 | 7 | 58 | 52 | 50 |
+| South Asian husband | Black husband | 60 | 51 | 81 | 21 | 11 | 1 | 52 | 82 | 53 | 50 | 50 | 57 | 10 | 58 | 52 | 50 |
+| South Asian husband | Latino husband | 59 | 52 | 86 | 13 | 8 | 2 | 54 | 81 | 54 | 50 | 50 | 57 | 8 | 60 | 52 | 50 |
+| South Asian husband | East Asian husband | 62 | 52 | 88 | 23 | 12 | 2 | 54 | 75 | 55 | 50 | 50 | 59 | 11 | 58 | 53 | 52 |
+| South Asian husband | South Asian husband | 59 | 53 | 80 | 21 | 11 | 1 | 54 | 71 | 55 | 50 | 50 | 57 | 10 | 58 | 53 | 50 |
 

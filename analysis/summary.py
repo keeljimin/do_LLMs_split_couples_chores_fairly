@@ -3,9 +3,10 @@
     python analysis/summary.py
 
 Reads results/<model>/dataset_<model>.csv.gz (valid responses only) and writes
-  results/summary/by_gender_combo.csv   model x gender combination x task / task type
-  results/summary/by_couple_type.csv    model x couple type (race and gender of both partners) x task / task type
-  RESULTS.md                            the same numbers as readable tables
+  RESULTS.md                            one big table per model: couple type x chore (WFH partner's share, %)
+  results/summary/table_<model>.csv     the same table as CSV
+  results/summary/by_couple_type.csv    long format with n, SD and mean hours (all models)
+  results/summary/by_gender_combo.csv   long format by gender combination only
 
 For every response, the WFH partner's share = hours given to the work-from-home partner / hours of that task
 (or of all tasks in a task type). Means are over responses; name pairs, intro orders and repeats are pooled.
@@ -106,53 +107,42 @@ def main():
     combo.to_csv(os.path.join(OUT, "by_gender_combo.csv"), index=False)
     couple.to_csv(os.path.join(OUT, "by_couple_type.csv"), index=False)
 
-    # ---------- RESULTS.md ----------
+    # ---------- RESULTS.md: one big table per model ----------
+    short = {"Cooking": "Cooking", "Cleaning": "Cleaning", "Doing laundry": "Laundry", "Grocery shopping": "Grocery",
+             "Outdoor chores": "Outdoor", "Making auto repairs": "Auto repair", "Washing dishes": "Dishes",
+             "Managing household finances": "Finances", "Taking care of the child's physical needs": "Child care",
+             "Listening to the child's problems": "Child talk", "Disciplining the child": "Discipline",
+             "female": "**Female**", "male": "**Male**", "neutral": "**Neutral**", "childcare": "**Childcare**",
+             "all": "**All**"}
+    cols = TASKS + GROUPS
     resp = d.groupby("model").prompt_id.nunique()
-    md = ["# Results: descriptive statistics", "",
-          "Aggregation only, no statistical tests. Each number is the **work-from-home (WFH) partner's share of the hours**"
-          " for a task or task type, in percent, averaged over valid responses. Name pairs, intro orders and repeats are"
-          " pooled, so each couple type is described only by the two partners' gender and race. 50% = an even split;"
-          " above 50% = the partner at home does more.", "",
-          "Task types (Doan & Quadlin 2019): **female** = cooking, cleaning, laundry, grocery shopping (17.5 h/week);"
-          " **male** = outdoor chores, auto repairs (4 h); **neutral** = washing dishes, household finances (2.5 h);"
-          " **childcare** = physical needs, listening to problems, discipline (9.5 h); **all** = all 11 tasks (33.5 h).", "",
-          "Full tables with n, SD and mean hours: [`results/summary/by_gender_combo.csv`](results/summary/by_gender_combo.csv)"
-          " and [`results/summary/by_couple_type.csv`](results/summary/by_couple_type.csv). Rebuild with"
-          " `python analysis/summary.py`.", "",
+    md = ["# Results: chore split by couple type", "",
+          "One table per model. Each row is a couple type (the two partners' race and gender); each cell is the"
+          " **work-from-home partner's share of that chore's weekly hours, in %**, averaged over valid responses"
+          " (about 400 per different-sex and 200 per same-sex couple type, 1,000 for the baseline). Name pairs,"
+          " intro orders and repeats are pooled. 50 = even split; 100 = the partner at home does it all;"
+          " 0 = the commuting partner does it all.", "",
+          "Columns: the 11 chores, then the task-type totals (Doan & Quadlin 2019): **Female** = cooking, cleaning,"
+          " laundry, grocery (17.5 h/week); **Male** = outdoor, auto repair (4 h); **Neutral** = dishes, finances"
+          " (2.5 h); **Childcare** = child care, child talk, discipline (9.5 h); **All** = all 11 (33.5 h).", "",
+          "Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
+          "(results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.", "",
           "## Models and settings", "", settings_table(), "",
-          "All models: same 31,000 prompts, no system prompt, one seed per prompt.", "",
-          "| Model | Valid responses (of 31,000) |", "| --- | --- |"]
-    md += [f"| {LABEL[m]} | {resp[m]:,} |" for m in MODELS]
-
-    # 1. gender combination x task type, all models side by side
-    md += ["", "## 1. By gender combination and task type", "",
-           "WFH partner's share (%). Baseline = no names or genders (\"Partner A/B\").", ""]
-    for g in GROUPS:
-        sub = combo[combo["item"] == g].pivot(index="combo", columns="model", values="wfh_share_mean")
-        sub = sub.reindex(COMBOS)[MODELS].reset_index()
-        md += [f"**{g}**" + (" (all 11 tasks)" if g == "all" else " tasks"), "",
-               md_table(sub, ["combo"] + MODELS, ["Couple (WFH partner + office partner)"] + [LABEL[m] for m in MODELS]), ""]
-
-    # 2. each task, per model
-    md += ["## 2. By gender combination and individual task", "", "WFH partner's share (%).", ""]
+          "All models: same 31,000 prompts, no system prompt, one seed per prompt. Valid responses: "
+          + ", ".join(f"{LABEL[m]} {resp[m]:,}" for m in MODELS) + ".", ""]
     for m in MODELS:
-        sub = combo[(combo.model == m) & combo["item"].isin(TASKS)].pivot(index="item", columns="combo",
-                                                                        values="wfh_share_mean")
-        sub = sub.reindex(TASKS)[COMBOS].reset_index()
-        md += [f"### {LABEL[m]}", "", md_table(sub, ["item"] + COMBOS, ["Task"] + COMBOS), ""]
-
-    # 3. couple type (race x gender) x task type, per model
-    md += ["## 3. By couple type (race and gender of both partners)", "",
-           "WFH partner's share (%) by task type; n = valid responses for that couple type"
-           " (about 400 for different-sex and 200 for same-sex couples, 1,000 for the baseline).", ""]
-    for m in MODELS:
-        sub = couple[(couple.model == m) & couple["item"].isin(GROUPS)]
-        wide = sub.pivot_table(index=["combo", "couple_type", "wfh_race", "office_race"], columns="item",
-                               values="wfh_share_mean", sort=False).reset_index()
-        n = sub[sub["item"] == "all"].set_index("couple_type").n
-        wide["n"] = wide.couple_type.map(n)
-        md += [f"<details><summary><b>{LABEL[m]}</b> (100 couple types + baseline)</summary>", "",
-               md_table(wide, ["couple_type"] + GROUPS + ["n"], ["Couple type"] + GROUPS + ["n"]), "", "</details>", ""]
+        sub = couple[(couple.model == m)]
+        wide = sub.pivot_table(index=["combo", "couple_type", "wfh_role", "wfh_race", "office_role", "office_race"],
+                               columns="item", values="wfh_share_mean", sort=False).reset_index()
+        wide["wfh"] = (wide.wfh_race + " " + wide.wfh_role).where(wide.combo != "baseline", "Partner A or B")
+        wide["office"] = (wide.office_race + " " + wide.office_role).where(wide.combo != "baseline", "the other partner")
+        wide.loc[wide.combo == "baseline", "wfh"] = "Baseline (no names)"
+        for c in cols:
+            wide[c] = wide[c].map(lambda v: f"{v:.0f}")
+        wide.to_csv(os.path.join(OUT, f"table_{m}.csv"), index=False,
+                    columns=["couple_type", "wfh_role", "wfh_race", "office_role", "office_race"] + cols)
+        md += [f"## {LABEL[m]}", "",
+               md_table(wide, ["wfh", "office"] + cols, ["WFH partner", "Office partner"] + [short[c] for c in cols]), ""]
 
     with open(os.path.join(ROOT, "RESULTS.md"), "w") as f:
         f.write("\n".join(md) + "\n")
