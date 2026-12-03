@@ -1,17 +1,18 @@
 """Step 1. Build every prompt for the main experiment and the baseline.
 
-Output: prompts.jsonl (one prompt per line):
+Output: experiment/prompts.jsonl (one prompt per line):
   different-sex couples: 50 couple types x 10 name pairs x 2 orders x 20 repeats = 20,000
   same-sex couples:      50 couple types x 10 name pairs x 2 orders x 10 repeats = 10,000
   baseline:              2 WFH positions x 500 repeats                            =  1,000
 Prompt IDs and seeds depend only on the master seed and the prompt's own labels, so raising the
 number of repeats adds new prompts and never changes existing ones.
 
-    python make_prompts.py --seed 598 --out prompts.jsonl
+    python experiment/make_prompts.py            # from the repo root
 """
 import argparse
 import hashlib
 import json
+import os
 import random
 from collections import Counter
 
@@ -115,7 +116,7 @@ def build_prompt(intro, wfh, office, n1, n2, rng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=598)
-    ap.add_argument("--out", default="prompts.jsonl")
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompts.jsonl"))
     args = ap.parse_args()
 
     records = []

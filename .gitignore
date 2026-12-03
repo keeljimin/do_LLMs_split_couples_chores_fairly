@@ -6,3 +6,5 @@ run.log
 nohup.out
 batch_inputs/
 prompts.jsonl
+analysis/output/
+*.jsonl

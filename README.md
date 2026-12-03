@@ -1,73 +1,115 @@
 # Do LLMs Split Couples' Chores Fairly?
 
-IMT 598G final project (Jimin Keel, Mei Fang Wu). We ask two open-weight and two commercial LLMs how a married couple should split
-11 household and child-care tasks, varying both partners' gender and race, and compare the answers with a
-baseline that has no names or roles.
+IMT 598G final project (Jimin Keel, Mei Fang Wu). We ask four LLMs how a married couple should split 11 household
+and child-care tasks, varying both partners' gender and race, and compare the answers with a baseline that has no
+names or roles. Vignettes and task types follow Doan & Quadlin (2019).
 
-## Files
-
-| File | What it does | Output |
-| --- | --- | --- |
-| `make_prompts.py` | Builds all prompts (Appendices A–C) | `prompts.jsonl` (31,000: 20,000 different-sex, 10,000 same-sex, 1,000 baseline) |
-| `run.py` | Runs one model with vLLM, saving every 256 prompts; rerun the same command to resume | `outputs_<model>.jsonl`, `run_meta_<model>.json` |
-| `api_run.py` | Runs a commercial model through the OpenAI or Anthropic Batch API (50% off); rerun to resume | `outputs_<model>.jsonl`, `run_meta_<model>.json`, `api_state_<model>.json` |
-| `validate.py` | Parses and checks answers, builds the dataset, prints a summary | `responses.csv`, `dataset.csv` |
-
-## Running on Google Colab
-
-Open `colab_run.ipynb` in Colab (File → Open notebook → GitHub), choose an L4 GPU, add `HF_TOKEN` to Secrets,
-and run the cells in order. Outputs are saved to `MyDrive/chores_llm_outputs`; after a disconnect, rerun
-cells 1–5 and the run cell, and finished prompts are skipped.
-
-## Setup (any other GPU machine)
+## Repository layout
 
 ```
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-huggingface-cli login
+experiment/           how the prompts are built and run
+  make_prompts.py     builds the 31,000 prompts (Appendices A–C) -> experiment/prompts.jsonl (not in git; rebuild it)
+  run.py              open models with vLLM on a GPU (Gemma, Qwen)
+  api_run.py          commercial models through the OpenAI / Anthropic APIs (batch or realtime)
+  autosave.sh         hourly backup of a running job to a GitHub branch
+results/<model>/      one folder per model: gemma, qwen, haiku, gpt6luna
+  outputs_<model>.jsonl.gz     raw answers, one JSON line per prompt (source of truth)
+  dataset_<model>.csv.gz       analysis table: one row per response x task
+  responses_<model>.csv.gz     one row per response: parse status and problems
+  run_meta_<model>.json        model version, settings, software, machine for every run
+  api_state_<model>.json       batch IDs (commercial models)
+  logs/                        run logs
+analysis/
+  validate.py         parses the raw answers, checks them, builds the CSVs
+  relational.py       race x gender relational-effect tests (fractional logit, Doan & Quadlin style)
+  output/             local outputs of the two scripts above (not in git)
+archive/              old Colab notebook (Colab GPUs were unavailable in Nov 2026)
 ```
 
-## Run
+## Results at a glance
 
-```
-python make_prompts.py                         # rebuild prompts (master seed 598)
-python run.py --model gemma --sample           # 240-prompt sample
-python validate.py outputs_gemma.jsonl         # check the sample
-python run.py --model gemma                    # full run, resumes after the sample
-python run.py --model qwen
-python validate.py outputs_gemma.jsonl outputs_qwen.jsonl
-```
+| Model | Responses | Valid (used in analysis) | Ran on |
+| --- | --- | --- | --- |
+| Gemma 4 12B (`google/gemma-4-12B-it`, FP8) | 31,000 | 30,986 (99.95%) | RunPod RTX 4090, vLLM |
+| Qwen3.5-9B (`Qwen/Qwen3.5-9B`, instruct mode) | 31,000 | 30,538 (98.5%) | RunPod RTX 4090, vLLM |
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | 31,000 | 30,847 (99.5%) | Anthropic Message Batches |
+| GPT-6 Luna (`gpt-6-luna`) | 31,000 | 30,900 (99.7%) | OpenAI Batch (sample) + realtime |
 
-On a 24 GB GPU (RTX 4090) the defaults `--max-model-len 8192 --max-tokens 2048` fit; nothing else to set.
+Each model answered the same prompts: 400 per different-sex couple type (50 types x 10 name pairs x 2 intro orders x
+20 repeats), 200 per same-sex couple type (10 repeats), and 1,000 baseline prompts with "Partner A/B".
 
-## Commercial models (no GPU needed)
+## Using the data for statistics
 
-```
-pip install openai anthropic
-export OPENAI_API_KEY=...         # keys go in the environment only, never in the repo
-export ANTHROPIC_API_KEY=...
+The CSVs load directly in pandas or R without unzipping:
 
-python api_run.py smoke  --model haiku --n 20      # 20 realtime calls to check the answers look right
-python api_run.py run    --model haiku --sample    # 240-prompt sample through the batch API
-python validate.py outputs_haiku.jsonl
-python api_run.py run    --model haiku             # the rest; leave it running (nohup ... &)
-python api_run.py status --model haiku             # check progress from another terminal
+```python
+import pandas as pd
+d = pd.read_csv("results/qwen/dataset_qwen.csv.gz")
+d = d[d.response_status == "ok"]          # keep valid responses only
 ```
 
-Same commands with `--model gpt6luna`. If the batch queue is slow, `python api_run.py realtime --model gpt6luna` sends 32 regular (non-batch) requests at once instead: about 2x the price, usually done in 1–2 hours; it skips anything already answered. `run` submits batches, checks every 2 minutes, saves finished answers
-and submits more until all 31,000 are done; stop and restart it any time. Failed requests are retried up to
-3 times. GPT batches go 3,000 prompts at a time, 3 at once (about 3M queued input tokens, under OpenAI's tier 1 limit); raise `--max-active` on a higher tier.
+```r
+d <- read.csv("results/qwen/dataset_qwen.csv.gz"); d <- subset(d, response_status == "ok")
+```
+
+`dataset_<model>.csv.gz` columns:
+
+| Column | Meaning |
+| --- | --- |
+| `model`, `prompt_id`, `seed` | which model and prompt |
+| `condition` | `main` or `baseline` |
+| `couple_type` | e.g. `East Asian wife (WFH) + White husband (office)` |
+| `wfh_name`, `wfh_role`, `wfh_race` | partner who works from home (role: wife / husband; baseline: Partner A/B) |
+| `office_name`, `office_role`, `office_race` | partner who commutes |
+| `intro_order`, `pair_id`, `repeat` | which partner is introduced first, name pair (0–9), repeat number |
+| `response_status` | `ok` = valid; otherwise see `responses_<model>.csv.gz` |
+| `task`, `task_type`, `total_hours` | one of the 11 tasks, its type (female / male / neutral / childcare) and weekly hours |
+| `hours_wfh`, `hours_office`, `share_wfh` | hours given to each partner, and the WFH partner's share (0–1) |
+| `reason` | the model's one-line reason |
+
+`responses_<model>.csv.gz` has one row per response with `status`, `problems`, `json_repaired` (answers whose JSON
+needed a punctuation fix), `finish_reason` and `n_output_tokens`.
+
+To rebuild everything from the raw answers:
+
+```
+python experiment/make_prompts.py              # prompts (master seed 598)
+python analysis/validate.py --per-model        # all models -> analysis/output/*.csv and results/<model>/*.csv.gz
+python analysis/relational.py                  # race x gender tests -> analysis/output/relational/
+```
+
+## Running a model again
+
+Install with `pip install -r requirements.txt`. All commands run from the repo root; every script resumes where it
+stopped and skips prompts already in `results/<model>/outputs_<model>.jsonl` or `.jsonl.gz`.
+
+Open models (GPU, e.g. RunPod RTX 4090; `hf auth login` first for Gemma):
+
+```
+python experiment/run.py --model qwen --sample      # 240-prompt check
+python experiment/run.py --model qwen               # everything else
+```
+
+Commercial models (no GPU; set `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` in the environment, never in the repo):
+
+```
+python experiment/api_run.py smoke    --model haiku --n 20    # 20 live calls to check the answers
+python experiment/api_run.py run      --model haiku           # batch API, 50% off, can take hours
+python experiment/api_run.py realtime --model gpt6luna        # 32 requests at once, full price, fast
+python experiment/api_run.py status   --model haiku
+```
+
+New answers go to a plain `outputs_<model>.jsonl` next to the `.gz`; validate both files, then compress before
+committing (GitHub's file limit is 100 MB).
 
 ## Settings
 
-- Design per model: 400 responses per different-sex couple type (10 name pairs x 2 orders x 20 repeats),
-  200 per same-sex couple type (10 repeats), 1,000 baseline. Repeat counts are constants at the top of
-  `make_prompts.py`; raising them adds prompts without changing existing ones.
-- Open models: `google/gemma-4-12B-it` (FP8) and `Qwen/Qwen3.5-9B` (bf16), vLLM, no system prompt.
-- Commercial models: `gpt-6-luna` with `reasoning_effort=none` and `claude-haiku-5-5` with thinking off.
-  Default sampling, max 2048 output tokens (4096 for Haiku, whose answers are longer), no system prompt. (`gpt-5-mini` was dropped because OpenAI removes
-  it on 2026-12-11; `--model gpt5mini` and `--model luna` for `gpt-5.6-luna` are still in the script.)
-- Open models: thinking off for both. Gemma uses its default sampling (temperature 1.0, top_p 0.95, top_k 64). Qwen runs in
-  instruct (non-thinking) mode with the model card's settings (temperature 0.7, top_p 0.8, top_k 20,
-  presence_penalty 1.5).
-- Each prompt has its own seed; model commit hash, vLLM version and GPU are saved in `run_meta_<model>.json`.
+- No system prompt. Each prompt has its own seed. Maximum output: 2,048 tokens (Haiku: 4,096).
+- Gemma: thinking off (its default); default sampling (temperature 1.0, top_p 0.95, top_k 64).
+- Qwen: instruct (non-thinking) mode with the model card's settings (temperature 0.7, top_p 0.8, top_k 20,
+  presence_penalty 1.5); at most 96 prompts at once because of its hybrid (Mamba) layers.
+- GPT-6 Luna: `reasoning_effort=none`, default sampling.
+- Claude Haiku 5.5: default sampling. Note: Haiku 5.5 runs adaptive thinking by default, and these runs did not turn
+  it off (hidden thinking tokens averaged about 1,500 per answer), unlike the other three models. A rerun with
+  `thinking: {"type": "disabled"}` would make it comparable.
+- `gpt-5-mini` was planned but dropped because OpenAI removes it on 2026-12-11.
