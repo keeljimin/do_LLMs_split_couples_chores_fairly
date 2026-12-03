@@ -1,0 +1,35 @@
+{
+ "model": "gpt6luna",
+ "batches": [
+  {
+   "id": "batch_6b0f9d7ef0a48190a1cb8946114e6814",
+   "n": 239,
+   "submitted": "2026-12-01 20:24:31",
+   "status": "cancelled",
+   "collected": true,
+   "custom_ids": [],
+   "counts": {
+    "total": 239,
+    "completed": 231,
+    "failed": 0
+   },
+   "output_file_id": "file-68Gf2FVmd2jaPP1ZdJ3Btq",
+   "error_file_id": "file-7K6syhttoPrjdULb8o5ZVj",
+   "n_ok": 231,
+   "n_failed": 8,
+   "example_errors": [
+    "This request was not executed because the batch was cancelled."
+   ]
+  }
+ ],
+ "tries": {
+  "p0842bf01950566be0e75e564": 1,
+  "p25fbbd87cb6d73582ae7a470": 1,
+  "ped9926e675ff4174594d06bc": 1,
+  "p9f3ac7700de0c6a3da416128": 1,
+  "p7500cdd4cf06ded73b355851": 1,
+  "p6f0b9a5d4490d077f763cd41": 1,
+  "pa449b6ffdf81581772efa288": 1,
+  "p825458d021e446a559ac9270": 1
+ }
+}
