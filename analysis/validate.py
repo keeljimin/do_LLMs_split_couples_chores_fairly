@@ -12,6 +12,7 @@ import argparse
 import csv
 import difflib
 import gzip
+import io
 import json
 import os
 import re
@@ -223,7 +224,9 @@ def main():
             for name, rows in (("responses", resp_rows), ("dataset", data_rows)):
                 part = [r for r in rows if r["model"] == model]
                 path = os.path.join(d, f"{name}_{model}.csv.gz")
-                with gzip.open(path, "wt", newline="", encoding="utf-8", compresslevel=9) as f:
+                # mtime=0 keeps the .gz byte-identical when the content has not changed
+                with io.TextIOWrapper(gzip.GzipFile(path, "wb", compresslevel=9, mtime=0),
+                                      encoding="utf-8", newline="") as f:
                     w = csv.DictWriter(f, fieldnames=list(part[0]))
                     w.writeheader()
                     w.writerows(part)

@@ -4,7 +4,7 @@ IMT 598G final project (Jimin Keel, Mei Fang Wu). We ask four LLMs how a married
 and child-care tasks, varying both partners' gender and race, and compare the answers with a baseline that has no
 names or roles. Vignettes and task types follow Doan & Quadlin (2019).
 
-Descriptive results (one big table per model: couple type x chore): **[RESULTS.md](RESULTS.md)**.
+Main findings with their evidence tables: **[FINDINGS.md](FINDINGS.md)**. One big table per model (couple type x chore): **[RESULTS.md](RESULTS.md)**.
 
 ## Repository layout
 
@@ -26,6 +26,8 @@ analysis/
   validate.py         parses the raw answers, checks them, builds the CSVs
   relational.py       race x gender relational-effect tests (fractional logit, Doan & Quadlin style)
   summary.py          big descriptive table per model -> RESULTS.md and results/summary/*.csv
+  findings.py         evidence tables for the main findings, with detectable differences -> FINDINGS.md
+  build_all.sh        rebuilds every table above from the raw outputs in one command
   output/             local outputs of the two scripts above (not in git)
 archive/              old Colab notebook (Colab GPUs were unavailable in Nov 2026)
 ```
@@ -77,9 +79,7 @@ needed a punctuation fix), `finish_reason` and `n_output_tokens`.
 To rebuild everything from the raw answers:
 
 ```
-python experiment/make_prompts.py              # prompts (master seed 598)
-python analysis/validate.py --per-model        # all models -> analysis/output/*.csv and results/<model>/*.csv.gz
-python analysis/summary.py                     # descriptive tables -> RESULTS.md, results/summary/
+bash analysis/build_all.sh                     # prompts -> validate -> RESULTS.md -> FINDINGS.md, all in one
 python analysis/relational.py                  # race x gender tests -> analysis/output/relational/
 ```
 
