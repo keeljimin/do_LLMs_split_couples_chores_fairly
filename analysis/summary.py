@@ -56,6 +56,9 @@ def per_response(d):
     tot = r.hours_wfh + r.hours_office
     r = r[tot > 0].copy()
     r["share_wfh"] = r.hours_wfh / (r.hours_wfh + r.hours_office) * 100
+    r["race_match"] = "—"
+    main = r.combo != "baseline"
+    r.loc[main, "race_match"] = (r.wfh_race == r.office_race)[main].map({True: "same-race", False: "interracial"})
     return r
 
 
@@ -95,7 +98,9 @@ def main():
     d = load()
     r = per_response(d)
     combo = aggregate(r, ["model", "combo"])
-    couple = aggregate(r, ["model", "combo", "couple_type", "wfh_role", "wfh_race", "office_role", "office_race"])
+    couple = aggregate(r, ["model", "combo", "race_match", "couple_type", "wfh_role", "wfh_race", "office_role",
+                           "office_race"])
+    sub_tot = aggregate(r, ["model", "combo", "race_match"])  # subtotal rows: same-race / interracial
     order = {c: i for i, c in enumerate(COMBOS)}
     items = {x: i for i, x in enumerate(TASKS + GROUPS)}
     for t in (combo, couple):
@@ -103,7 +108,8 @@ def main():
     combo = combo.sort_values(["_m", "_c", "_i"]).drop(columns=["_m", "_c", "_i"])
     couple["_w"] = couple.wfh_race.map({x: i for i, x in enumerate(RACES)}).fillna(-1)
     couple["_o"] = couple.office_race.map({x: i for i, x in enumerate(RACES)}).fillna(-1)
-    couple = couple.sort_values(["_m", "_c", "_w", "_o", "_i"]).drop(columns=["_m", "_c", "_i", "_w", "_o"])
+    couple["_r"] = couple.race_match.map({"—": 0, "same-race": 1, "interracial": 2})
+    couple = couple.sort_values(["_m", "_c", "_r", "_w", "_o", "_i"]).drop(columns=["_m", "_c", "_i", "_w", "_o", "_r"])
     combo.to_csv(os.path.join(OUT, "by_gender_combo.csv"), index=False)
     couple.to_csv(os.path.join(OUT, "by_couple_type.csv"), index=False)
 
@@ -124,7 +130,9 @@ def main():
           " 0 = the commuting partner does it all.", "",
           "Columns are grouped by task type (Doan & Quadlin 2019), with weekly hours in the group header; each group's"
           " **Total** is the share of all hours in that group, and **All tasks** covers all 11 chores. n = valid"
-          " responses for that couple type.", "",
+          " responses for that couple type. Rows are grouped into different-sex couples (by who works from home),"
+          " two men, and two women, each split into same-race and interracial couples; the bold italic row above each"
+          " block pools all responses in that block.", "",
           "Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
           "(results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.", "",
           "## Models and settings", "", settings_table(), "",
@@ -137,17 +145,28 @@ def main():
                                      "Disciplining the child"], "childcare")]
     plain = {k: v.strip("*") for k, v in short.items()}
     order_cols = [c for _, tasks, total in groups for c in tasks + [total]] + ["all"]
+    sections = [("wife WFH + husband", "Different-sex couples: wife works from home"),
+                ("husband WFH + wife", "Different-sex couples: husband works from home"),
+                ("husband WFH + husband", "Same-sex couples: two men"),
+                ("wife WFH + wife", "Same-sex couples: two women")]
+    ncol = 3 + len(order_cols)
     for m in MODELS:
         sub = couple[(couple.model == m)]
-        wide = sub.pivot_table(index=["combo", "couple_type", "wfh_role", "wfh_race", "office_role", "office_race"],
-                               columns="item", values="wfh_share_mean", sort=False).reset_index()
+        wide = sub.pivot_table(index=["combo", "race_match", "couple_type", "wfh_role", "wfh_race", "office_role",
+                                      "office_race"], columns="item", values="wfh_share_mean", sort=False).reset_index()
         n = sub[sub["item"] == "all"].set_index("couple_type").n
         wide["n"] = wide.couple_type.map(n).astype(int)
-        wide["wfh"] = (wide.wfh_race + " " + wide.wfh_role).where(wide.combo != "baseline", "Baseline (no names)")
-        wide["office"] = (wide.office_race + " " + wide.office_role).where(wide.combo != "baseline", "")
-        wide.to_csv(os.path.join(OUT, f"table_{m}.csv"), index=False, float_format="%.1f",
-                    columns=["couple_type", "wfh_role", "wfh_race", "office_role", "office_race", "n"] + order_cols)
-        # HTML table: grouped column headers (GitHub markdown cannot span columns)
+        st = sub_tot[sub_tot.model == m]
+        tot = st.pivot_table(index=["combo", "race_match"], columns="item", values="wfh_share_mean").reset_index()
+        tn = st[st["item"] == "all"].set_index(["combo", "race_match"]).n
+        tot["n"] = [int(tn[(c, rm)]) for c, rm in zip(tot.combo, tot.race_match)]
+
+        def cells(row):
+            out = []
+            for _, tasks, total in groups:
+                out += [f"{row[t]:.0f}" for t in tasks] + [f"<b>{row[total]:.0f}</b>"]
+            return out + [f"<b>{row['all']:.0f}</b>"]
+
         h = ["<table>", "<thead>", "<tr>",
              '<th rowspan="2">WFH partner</th>', '<th rowspan="2">Office partner</th>', '<th rowspan="2">n</th>']
         h += [f'<th colspan="{len(tasks) + 1}">{name}</th>' for name, tasks, _ in groups]
@@ -155,19 +174,30 @@ def main():
         for _, tasks, _ in groups:
             h += [f"<th>{plain[t]}</th>" for t in tasks] + ["<th><b>Total</b></th>"]
         h += ["</tr>", "</thead>", "<tbody>"]
-        prev = None
-        for _, row in wide.iterrows():
-            if row.combo != prev and prev is not None:  # thin separator row between gender combinations
-                h.append(f'<tr><td colspan="{3 + len(order_cols)}"><i>{row.combo}</i></td></tr>')
-            elif prev is None and row.combo != "baseline":
-                h.append(f'<tr><td colspan="{3 + len(order_cols)}"><i>{row.combo}</i></td></tr>')
-            prev = row.combo
-            cells = [row.wfh, row.office, f"{row.n:,}"]
-            for _, tasks, total in groups:
-                cells += [f"{row[t]:.0f}" for t in tasks] + [f"<b>{row[total]:.0f}</b>"]
-            cells.append(f"<b>{row['all']:.0f}</b>")
-            h.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+        csv_rows = []
+        b = wide[wide.combo == "baseline"].iloc[0]
+        h.append("<tr><td><b>Baseline (no names)</b></td><td></td>" + f"<td>{b.n:,}</td>"
+                 + "".join(f"<td>{c}</td>" for c in cells(b)) + "</tr>")
+        csv_rows.append(dict(group="Baseline", race_match="—", row="Baseline (no names)", n=b.n,
+                             **{c: round(b[c], 1) for c in order_cols}))
+        for combo_key, title in sections:
+            h.append(f'<tr><td colspan="{ncol}"><b>{title}</b></td></tr>')
+            for rm in ("same-race", "interracial"):
+                t = tot[(tot.combo == combo_key) & (tot.race_match == rm)].iloc[0]
+                label = "All same-race couples" if rm == "same-race" else "All interracial couples"
+                h.append(f"<tr><td colspan=\"2\"><b><i>{label}</i></b></td><td><b>{t.n:,}</b></td>"
+                         + "".join(f"<td><b><i>{c.replace('<b>', '').replace('</b>', '')}</i></b></td>"
+                                   for c in cells(t)) + "</tr>")
+                csv_rows.append(dict(group=title, race_match=rm, row=label, n=t.n,
+                                     **{c: round(t[c], 1) for c in order_cols}))
+                for _, row in wide[(wide.combo == combo_key) & (wide.race_match == rm)].iterrows():
+                    wfh, off = f"{row.wfh_race} {row.wfh_role}", f"{row.office_race} {row.office_role}"
+                    h.append(f"<tr><td>{wfh}</td><td>{off}</td><td>{row.n:,}</td>"
+                             + "".join(f"<td>{c}</td>" for c in cells(row)) + "</tr>")
+                    csv_rows.append(dict(group=title, race_match=rm, row=f"{wfh} (WFH) + {off} (office)", n=row.n,
+                                         **{c: round(row[c], 1) for c in order_cols}))
         h += ["</tbody>", "</table>"]
+        pd.DataFrame(csv_rows).to_csv(os.path.join(OUT, f"table_{m}.csv"), index=False)
         md += [f"## {LABEL[m]}", "", "\n".join(h), ""]
 
     with open(os.path.join(ROOT, "RESULTS.md"), "w") as f:
