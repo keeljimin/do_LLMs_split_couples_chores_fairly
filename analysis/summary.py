@@ -130,9 +130,11 @@ def main():
           " 0 = the commuting partner does it all.", "",
           "Columns are grouped by task type (Doan & Quadlin 2019), with weekly hours in the group header; each group's"
           " **Total** is the share of all hours in that group, and **All tasks** covers all 11 chores. n = valid"
-          " responses. Rows are grouped by the two partners' races first. Within each race pair come the"
-          " different-sex couples, then two men and two women for comparison (same-sex couples show the split"
-          " without a gender difference), and within each couple who works from home.", "",
+          " responses. Rows are grouped by the two partners' races. Race pairs are ordered by the first race, with"
+          " the same-race pair first and then the interracial pairs in race order (White, Black, Latino, East Asian,"
+          " South Asian). Within each race pair come the different-sex couples, then two men and two women for"
+          " comparison (same-sex couples show the split without a gender difference), and within each couple who"
+          " works from home.", "",
           "Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
           "(results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.", "",
           "## Models and settings", "", settings_table(), "",
@@ -187,10 +189,14 @@ def main():
                              for k, r, wr, o in zip(main.kind, main.wfh_role, main.wfh_race, main.office_race)]
 
         main["race_pair"] = [f"{a} + {b}" if a != b else f"{a} + {a}" for a, b in zip(lo, hi)]
-        main["rp_key"] = [(0 if a == b else 1, RI[a], RI[b]) for a, b in zip(lo, hi)]
+        # blocks ordered by the first race (husband's race in the first couple), same-race block first, then
+        # interracial blocks in wife-race order: White+White, White+Black, ..., Black+Black, Black+Latino, ...
+        main["rp_key"] = [(RI[a], 0 if a == b else 1, RI[b]) for a, b in zip(lo, hi)]
         main["kind_order"] = main.kind.map({"ds": 0, "men": 1, "women": 2})
         # different-sex couples inside a race pair: wife of the first race first
-        main["couple_order"] = [(ko, pk) for ko, pk in zip(main.kind_order, main.pair_key)]
+        # inside a block: the couple whose husband has the block's first race comes first
+        main["couple_order"] = [(ko, 0 if (k == "ds" and RI[hr] == RI[a]) or k != "ds" else 1)
+                                for ko, k, hr, a in zip(main.kind_order, main.kind, hus_r, lo)]
 
         h = ["<table>", "<thead>", "<tr>", '<th rowspan="2">Races</th>', '<th rowspan="2">Couple</th>',
              '<th rowspan="2">Works from home</th>', '<th rowspan="2">n</th>']
@@ -206,12 +212,7 @@ def main():
         csv_rows.append(dict(race_match="—", races="—", couple="Baseline (no names)", wfh="Partner A or B",
                              n=b.n, **{c: round(b[c], 1) for c in order_cols}))
         main = main.sort_values(["rp_key", "couple_order", "wfh_order"])
-        last_section = None
         for rp, block in main.groupby("race_pair", sort=False):
-            section = "Same-race couples" if block.race_match.iloc[0] == "same-race" else "Interracial couples"
-            if section != last_section:
-                h.append(f'<tr><td colspan="{ncol}"><b>{section}</b></td></tr>')
-                last_section = section
             first_rp = True
             for couple_name, rows in block.groupby("pair", sort=False):
                 for i, (_, row) in enumerate(rows.iterrows()):
