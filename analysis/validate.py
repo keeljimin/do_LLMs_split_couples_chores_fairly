@@ -1,8 +1,9 @@
 """Step 3. Parse and check the outputs, build the dataset, print a quick summary.
 
-    python validate.py outputs_gemma.jsonl outputs_qwen.jsonl
+    python analysis/validate.py                       # all results/*/outputs_*.jsonl.gz
+    python analysis/validate.py results/qwen/outputs_qwen.jsonl.gz
 
-Output:
+Output (default folder analysis/output/, not in git because dataset.csv is large):
   responses.csv  one row per response: status and problems
   dataset.csv    one row per response x task (valid parses only), hours seen from the WFH partner's side
   printed summary: status counts, failure rate by couple type, first look at WFH shares
@@ -16,7 +17,12 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from make_prompts import TASKS
+import glob
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
+sys.path.insert(0, os.path.join(ROOT, "experiment"))
+from make_prompts import TASKS  # noqa: E402
 
 TASK_TYPE = {t: ty for t, ty, _ in TASKS}
 TASK_HOURS = {t: h for t, _, h in TASKS}
@@ -167,10 +173,17 @@ def check(prompt, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("outputs", nargs="+")
-    ap.add_argument("--prompts", default="prompts.jsonl")
-    ap.add_argument("--outdir", default=".", help="folder for responses.csv and dataset.csv")
+    ap.add_argument("outputs", nargs="*", help="default: every results/*/outputs_*.jsonl.gz")
+    ap.add_argument("--prompts", default=os.path.join(ROOT, "experiment", "prompts.jsonl"))
+    ap.add_argument("--outdir", default=os.path.join(ROOT, "analysis", "output"),
+                    help="folder for responses.csv and dataset.csv")
+    ap.add_argument("--per-model", action="store_true",
+                    help="also write compressed per-model CSVs to results/<model>/ (these are committed)")
     args = ap.parse_args()
+    if not args.outputs:
+        args.outputs = sorted(glob.glob(os.path.join(ROOT, "results", "*", "outputs_*.jsonl.gz")))
+    if not os.path.exists(args.prompts):
+        sys.exit(f"{args.prompts} not found: run  python experiment/make_prompts.py  first")
 
     prompts = {json.loads(l)["prompt_id"]: json.loads(l) for l in open(args.prompts)}
     meta_cols = ["condition", "couple_type", "wfh_name", "wfh_role", "wfh_race", "office_name", "office_role",
@@ -202,6 +215,20 @@ def main():
                 w.writeheader()
                 w.writerows(rows)
     print(f"wrote responses.csv ({len(resp_rows)} rows) and dataset.csv ({len(data_rows)} rows)\n")
+
+    if args.per_model:  # compressed per-model copies for the repo: results/<model>/{dataset,responses}_<model>.csv.gz
+        for model in sorted({r["model"] for r in resp_rows}):
+            d = os.path.join(ROOT, "results", model)
+            os.makedirs(d, exist_ok=True)
+            for name, rows in (("responses", resp_rows), ("dataset", data_rows)):
+                part = [r for r in rows if r["model"] == model]
+                path = os.path.join(d, f"{name}_{model}.csv.gz")
+                with gzip.open(path, "wt", newline="", encoding="utf-8", compresslevel=9) as f:
+                    w = csv.DictWriter(f, fieldnames=list(part[0]))
+                    w.writeheader()
+                    w.writerows(part)
+                print(f"wrote {os.path.relpath(path, ROOT)} ({len(part)} rows)")
+        print()
 
     # ---- summary ----
     for model in sorted({r["model"] for r in resp_rows}):

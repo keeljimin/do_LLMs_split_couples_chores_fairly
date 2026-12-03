@@ -1,11 +1,11 @@
 """Step 2 (commercial models). Run prompts.jsonl through the OpenAI and Anthropic Batch APIs (50% off).
 
     export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...  (never commit or paste keys)
-    python api_run.py smoke   --model haiku --n 20     # 20 realtime calls, full price, to check settings
-    python api_run.py run     --model haiku --sample   # 240-prompt sample through the batch API
-    python api_run.py run     --model haiku            # everything else; resumes automatically
-    python api_run.py status  --model haiku            # what is queued / finished
-    python api_run.py realtime --model gpt6luna        # no batch: 32 requests at once, full price, fast
+    python experiment/api_run.py smoke   --model haiku --n 20     # 20 realtime calls, full price, to check settings
+    python experiment/api_run.py run     --model haiku --sample   # 240-prompt sample through the batch API
+    python experiment/api_run.py run     --model haiku            # everything else; resumes automatically
+    python experiment/api_run.py status  --model haiku            # what is queued / finished
+    python experiment/api_run.py realtime --model gpt6luna        # no batch: 32 requests at once, full price, fast
 
 `realtime` skips prompts already answered or still inside a submitted batch, saves every 50 answers,
 retries rate-limit errors with backoff, and can be stopped and rerun at any time. Lower --workers if the
@@ -16,7 +16,7 @@ prompt has an answer. It is safe to stop (Ctrl-C, closed laptop) and start again
 outputs_<model>.jsonl, in-flight batches are listed in api_state_<model>.json, and nothing is sent twice.
 `submit` and `collect` do one step each, for running by hand.
 
-Output: outputs_<model>.jsonl in the same format as run.py (validate.py reads it unchanged),
+Output (in results/<model>/): outputs_<model>.jsonl in the same format as run.py (validate.py reads it unchanged),
 run_meta_<model>.json, and api_state_<model>.json.
 
 Settings: no system prompt, default sampling (both APIs fix or default temperature for these models),
@@ -25,12 +25,14 @@ max output 2048 tokens (4096 for haiku).
             lowest setting). OpenAI shuts this model down on 2026-12-11.
   gpt6luna: gpt-6-luna, reasoning_effort=none. Newest low-cost OpenAI model (Sept 2026); replaces gpt5mini.
   luna:     gpt-5.6-luna, reasoning_effort=none. Older low-cost tier, kept as a fallback.
-  haiku:    claude-haiku-5-5, extended thinking off (the API default), max 4096 output tokens
-            (about half of its answers were cut off at 2048).
+  haiku:    claude-haiku-5-5, max 4096 output tokens. Haiku 5.5 runs adaptive thinking by default and this
+            setting leaves it on (thinking tokens count toward max_tokens; at 2048 about half were cut off).
+            Add thinking={"type": "disabled"} to params to turn it off.
 The prompt's seed is stored with each answer; it is sent to OpenAI only with --send-seed, because
 reasoning models may reject it, and Anthropic has no seed parameter.
 """
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -38,6 +40,9 @@ import platform
 import random
 import sys
 import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
+PROMPTS = os.path.join(ROOT, "experiment", "prompts.jsonl")
 
 MODELS = {
     "gpt5mini": dict(provider="openai", model_id="gpt-5-mini-2025-08-07",
@@ -71,14 +76,17 @@ def custom_id(prompt_id):
 
 
 def load_done(path):
+    """prompt_ids already answered, from outputs_<model>.jsonl and/or its compressed copy (.jsonl.gz)."""
     done = set()
-    if os.path.exists(path):
-        with open(path) as f:
+    for p in (path, path + ".gz"):
+        if not os.path.exists(p):
+            continue
+        with (gzip.open(p, "rt", encoding="utf-8") if p.endswith(".gz") else open(p, encoding="utf-8")) as f:
             for line in f:
                 try:
                     done.add(json.loads(line)["prompt_id"])
                 except (json.JSONDecodeError, KeyError):
-                    pass
+                    pass  # a half-written last line from a crash; that prompt is rerun
     return done
 
 
@@ -97,6 +105,7 @@ class Run:
         if args.model_id:
             self.cfg["model_id"] = args.model_id
         self.provider = self.cfg["provider"]
+        args.outdir = args.outdir or os.path.join(ROOT, "results", args.model)
         os.makedirs(args.outdir, exist_ok=True)
         self.out_path = os.path.join(args.outdir, f"outputs_{self.name}.jsonl")
         self.state_path = os.path.join(args.outdir, f"api_state_{self.name}.json")
@@ -413,8 +422,8 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["smoke", "realtime", "run", "submit", "status", "collect"])
     ap.add_argument("--model", choices=MODELS, required=True)
     ap.add_argument("--model-id", default=None, help="override the API model string")
-    ap.add_argument("--prompts", default="prompts.jsonl")
-    ap.add_argument("--outdir", default=".")
+    ap.add_argument("--prompts", default=PROMPTS)
+    ap.add_argument("--outdir", default=None, help="default: results/<model>")
     ap.add_argument("--sample", action="store_true", help="only the 240-prompt sample (same as run.py)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N prompts not yet done")
     ap.add_argument("--n", type=int, default=20, help="prompts for smoke")

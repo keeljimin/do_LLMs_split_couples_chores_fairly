@@ -1,10 +1,12 @@
-"""Step 2. Run one model over prompts.jsonl with vLLM, saving as it goes.
+"""Step 2 (open models). Run one model over experiment/prompts.jsonl with vLLM, saving as it goes.
+Run from the repo root:
 
-    python run.py --model gemma --limit 40      # smoke test
-    python run.py --model gemma                 # full run (resumes automatically)
-    python run.py --model qwen
+    python experiment/run.py --model gemma --sample     # 240-prompt check
+    python experiment/run.py --model gemma              # full run (resumes automatically)
+    python experiment/run.py --model qwen
 
-Output: outputs_<model>.jsonl (one response per line) and run_meta_<model>.json
+Output: results/<model>/outputs_<model>.jsonl (one response per line) and run_meta_<model>.json.
+Answers already in outputs_<model>.jsonl or outputs_<model>.jsonl.gz are skipped.
 If the run stops, run the same command again: prompts already in the output file are skipped.
 
 Settings: no system prompt, thinking off for both models.
@@ -16,10 +18,14 @@ Settings: no system prompt, thinking off for both models.
 Only the seed and max_tokens are set per request.
 """
 import argparse
+import gzip
 import json
 import os
 import platform
 import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
+PROMPTS = os.path.join(ROOT, "experiment", "prompts.jsonl")
 
 MODELS = {
     "gemma": dict(repo="google/gemma-4-12B-it", quantization="fp8", dtype="auto",
@@ -38,9 +44,12 @@ QWEN_THINKING = dict(max_tokens=12288, chat_template_kwargs=None,  # template de
 
 
 def load_done(path):
+    """prompt_ids already answered, from outputs_<model>.jsonl and/or its compressed copy (.jsonl.gz)."""
     done = set()
-    if os.path.exists(path):
-        with open(path) as f:
+    for p in (path, path + ".gz"):
+        if not os.path.exists(p):
+            continue
+        with (gzip.open(p, "rt", encoding="utf-8") if p.endswith(".gz") else open(p, encoding="utf-8")) as f:
             for line in f:
                 try:
                     done.add(json.loads(line)["prompt_id"])
@@ -61,9 +70,9 @@ def resolve_revision(repo, revision):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=MODELS, required=True)
-    ap.add_argument("--prompts", default="prompts.jsonl")
+    ap.add_argument("--prompts", default=PROMPTS)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--outdir", default=".", help="folder for outputs and run_meta (e.g. a Google Drive folder)")
+    ap.add_argument("--outdir", default=None, help="folder for outputs and run_meta (default: results/<model>)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N prompts not yet done")
     ap.add_argument("--sample", action="store_true",
                     help="240-prompt sample: pair 0, both orders, repeat 0 of all 100 couple types + 40 baseline")
@@ -82,6 +91,7 @@ def main():
     cfg = dict(MODELS[args.model])
     if args.model == "qwen" and args.qwen_thinking:
         cfg.update(QWEN_THINKING)
+    args.outdir = args.outdir or os.path.join(ROOT, "results", args.model)
     os.makedirs(args.outdir, exist_ok=True)
     out_path = args.out or os.path.join(args.outdir, f"outputs_{args.model}.jsonl")
     max_tokens = args.max_tokens or cfg["max_tokens"]
