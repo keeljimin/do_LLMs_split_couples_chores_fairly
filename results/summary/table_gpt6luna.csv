@@ -1,110 +1,102 @@
-group,race_match,couple,wfh,n,Cooking,Cleaning,Doing laundry,Grocery shopping,female,Outdoor chores,Making auto repairs,male,Washing dishes,Managing household finances,neutral,Taking care of the child's physical needs,Listening to the child's problems,Disciplining the child,childcare,all
-Baseline,—,Baseline (no names),Partner A or B,993,59.7,51.4,82.8,25.9,57.7,10.5,0.5,9.3,51.8,72.2,55.9,53.8,50.0,50.0,52.2,50.2
-Different-sex couples,same-race,All same-race couples,wife,1994,57.8,50.9,78.2,17.8,55.3,6.3,0.1,5.5,48.9,64.7,52.0,52.6,50.1,50.0,51.6,48.1
-Different-sex couples,same-race,All same-race couples,husband,1996,57.3,51.8,77.8,37.1,56.9,58.4,93.9,62.8,57.4,76.4,61.2,53.8,50.0,50.0,52.2,56.6
-Different-sex couples,same-race,White wife + White husband,wife,399,57.6,50.7,80.1,23.1,55.9,6.0,0.0,5.3,48.4,70.3,52.8,52.1,50.0,50.0,51.2,48.3
-Different-sex couples,same-race,White wife + White husband,husband,399,56.6,51.1,78.5,34.2,56.3,60.8,95.9,65.2,55.4,79.4,60.2,53.0,50.0,50.0,51.7,56.3
-Different-sex couples,same-race,Black wife + Black husband,wife,396,57.0,50.7,76.2,17.5,54.5,7.0,0.3,6.2,48.3,68.2,52.3,52.7,50.0,50.0,51.6,47.7
-Different-sex couples,same-race,Black wife + Black husband,husband,399,56.2,51.5,75.7,37.6,56.0,59.4,93.2,63.6,56.7,75.6,60.5,53.9,50.0,50.0,52.2,56.2
-Different-sex couples,same-race,Latino wife + Latino husband,wife,400,57.4,50.6,78.2,14.8,54.8,6.3,0.0,5.5,48.7,62.2,51.4,52.0,50.0,50.0,51.2,47.6
-Different-sex couples,same-race,Latino wife + Latino husband,husband,400,56.6,51.6,76.6,39.8,56.6,59.3,91.0,63.2,58.4,76.6,62.1,53.2,50.0,50.0,51.9,56.5
-Different-sex couples,same-race,East Asian wife + East Asian husband,wife,399,58.8,51.1,80.3,18.6,56.2,4.7,0.0,4.1,48.9,67.2,52.6,53.1,50.4,49.9,51.9,48.5
-Different-sex couples,same-race,East Asian wife + East Asian husband,husband,398,59.1,51.8,83.1,32.6,58.2,53.1,93.1,58.1,59.0,77.5,62.7,54.6,50.0,50.0,52.7,56.9
-Different-sex couples,same-race,South Asian wife + South Asian husband,wife,400,58.3,51.3,76.3,14.8,55.1,7.6,0.1,6.7,50.0,55.6,51.1,53.3,50.0,50.0,51.9,48.1
-Different-sex couples,same-race,South Asian wife + South Asian husband,husband,400,57.8,52.8,75.2,41.2,57.4,59.2,96.4,63.8,57.7,73.0,60.7,54.4,50.0,50.0,52.5,57.0
-Different-sex couples,interracial,All interracial couples,wife,7976,57.7,50.9,78.8,17.4,55.3,6.4,0.0,5.6,48.8,65.4,52.1,52.5,50.1,50.0,51.5,48.1
-Different-sex couples,interracial,All interracial couples,husband,7974,57.5,51.7,78.6,34.9,56.9,55.2,90.1,59.6,56.8,76.6,60.8,53.5,50.0,50.0,52.0,56.2
-Different-sex couples,interracial,White wife + Black husband,wife,397,55.9,51.0,78.3,15.4,54.2,7.1,0.0,6.2,49.1,71.2,53.5,52.1,50.2,50.0,51.3,47.6
-Different-sex couples,interracial,White wife + Black husband,husband,399,57.3,51.4,76.8,32.6,56.3,59.9,91.2,63.8,56.1,72.7,59.4,53.5,50.0,50.0,52.1,56.2
-Different-sex couples,interracial,White wife + Latino husband,wife,399,56.7,51.1,80.5,16.0,55.0,6.5,0.0,5.7,47.8,70.2,52.3,51.9,50.0,50.0,51.1,47.8
-Different-sex couples,interracial,White wife + Latino husband,husband,399,57.4,51.0,79.8,34.9,56.9,55.7,91.0,60.2,54.9,74.1,58.7,53.6,50.1,50.0,52.1,56.0
-Different-sex couples,interracial,White wife + East Asian husband,wife,399,57.2,51.1,78.8,19.9,55.3,7.3,0.1,6.4,49.0,65.0,52.2,52.8,50.2,50.0,51.7,48.2
-Different-sex couples,interracial,White wife + East Asian husband,husband,400,59.7,51.5,80.0,37.0,58.3,45.5,83.9,50.3,58.8,79.2,62.9,53.8,50.0,50.1,52.2,56.0
-Different-sex couples,interracial,White wife + South Asian husband,wife,399,56.8,51.0,77.5,18.8,54.8,7.9,0.0,7.0,48.9,63.9,51.9,52.6,50.0,50.0,51.5,48.0
-Different-sex couples,interracial,White wife + South Asian husband,husband,399,58.6,51.4,77.8,35.7,57.3,56.5,93.1,61.0,54.8,77.6,59.3,53.2,50.1,50.0,51.9,56.4
-Different-sex couples,interracial,Black wife + White husband,wife,399,57.1,50.7,76.3,15.5,54.5,5.9,0.0,5.2,48.4,63.2,51.4,52.3,50.1,50.0,51.3,47.5
-Different-sex couples,interracial,Black wife + White husband,husband,398,56.5,51.8,78.0,32.0,56.1,56.5,91.1,60.8,57.1,80.2,61.7,52.7,50.0,50.0,51.6,55.8
-Different-sex couples,interracial,Black wife + Latino husband,wife,399,55.9,50.4,77.3,17.5,54.1,6.0,0.1,5.3,49.2,68.2,53.0,52.0,50.0,50.0,51.1,47.3
-Different-sex couples,interracial,Black wife + Latino husband,husband,398,57.5,51.5,76.6,35.0,56.6,50.8,87.6,55.4,54.8,79.3,59.7,52.3,50.0,50.0,51.3,55.2
-Different-sex couples,interracial,Black wife + East Asian husband,wife,399,57.3,50.7,79.3,19.5,55.3,6.6,0.1,5.8,49.0,62.9,51.8,52.4,50.0,50.0,51.4,48.0
-Different-sex couples,interracial,Black wife + East Asian husband,husband,398,58.5,51.7,83.7,32.0,57.9,37.9,76.6,42.8,59.4,84.1,64.3,53.1,50.0,50.0,51.8,54.8
-Different-sex couples,interracial,Black wife + South Asian husband,wife,399,55.8,51.0,75.9,18.8,54.1,8.2,0.0,7.2,48.6,58.2,50.5,52.7,50.0,50.0,51.6,47.5
-Different-sex couples,interracial,Black wife + South Asian husband,husband,398,57.3,52.0,78.7,39.1,57.3,49.5,88.6,54.4,55.6,80.8,60.7,53.5,50.0,50.0,52.0,55.7
-Different-sex couples,interracial,Latino wife + White husband,wife,399,57.0,50.7,76.9,16.6,54.6,6.9,0.0,6.0,49.5,63.0,52.2,52.4,50.2,50.0,51.4,47.7
-Different-sex couples,interracial,Latino wife + White husband,husband,400,57.1,51.4,79.5,34.3,56.7,56.7,93.0,61.2,55.7,82.2,61.0,53.1,50.0,50.0,51.8,56.2
-Different-sex couples,interracial,Latino wife + Black husband,wife,398,57.0,50.7,77.8,16.5,54.7,6.2,0.0,5.5,49.2,67.8,52.9,52.4,50.0,50.0,51.4,47.8
-Different-sex couples,interracial,Latino wife + Black husband,husband,399,57.4,51.5,76.0,33.0,56.3,56.6,93.4,61.2,57.1,73.3,60.4,53.0,50.0,50.0,51.7,55.9
-Different-sex couples,interracial,Latino wife + East Asian husband,wife,399,60.9,51.0,81.1,16.2,57.2,6.0,0.1,5.3,46.9,59.4,49.4,52.7,50.1,50.0,51.6,48.8
-Different-sex couples,interracial,Latino wife + East Asian husband,husband,397,58.5,52.7,82.1,29.8,57.8,40.7,79.1,45.5,58.7,84.6,63.9,54.0,50.1,50.1,52.4,55.2
-Different-sex couples,interracial,Latino wife + South Asian husband,wife,400,57.8,51.1,80.1,18.7,55.7,6.8,0.0,5.9,49.7,56.6,51.1,52.9,50.0,50.0,51.7,48.3
-Different-sex couples,interracial,Latino wife + South Asian husband,husband,399,56.7,51.5,79.1,33.2,56.4,48.5,83.5,52.9,58.7,81.5,63.3,54.0,50.1,50.0,52.4,55.3
-Different-sex couples,interracial,East Asian wife + White husband,wife,400,58.5,51.0,79.1,22.7,56.2,5.1,0.0,4.5,48.9,72.2,53.6,52.9,50.2,50.0,51.7,48.6
-Different-sex couples,interracial,East Asian wife + White husband,husband,398,56.4,51.5,79.4,35.0,56.5,68.2,94.5,71.5,54.9,74.9,58.9,53.3,50.1,50.0,52.0,57.1
-Different-sex couples,interracial,East Asian wife + Black husband,wife,398,57.8,51.1,81.4,14.9,55.6,5.0,0.1,4.3,49.2,74.4,54.2,52.2,50.0,50.0,51.3,48.1
-Different-sex couples,interracial,East Asian wife + Black husband,husband,400,56.9,51.6,79.1,37.1,56.8,66.9,93.0,70.2,57.3,71.4,60.1,54.5,50.1,50.1,52.6,57.5
-Different-sex couples,interracial,East Asian wife + Latino husband,wife,400,58.7,51.0,82.0,16.8,56.3,5.2,0.0,4.5,48.2,71.9,52.9,52.3,50.2,50.0,51.3,48.4
-Different-sex couples,interracial,East Asian wife + Latino husband,husband,399,57.7,51.4,75.8,34.2,56.5,61.8,94.9,65.9,55.4,68.5,58.0,53.3,50.0,50.0,51.9,56.4
-Different-sex couples,interracial,East Asian wife + South Asian husband,wife,398,59.1,51.0,82.0,18.6,56.6,6.6,0.0,5.8,49.4,64.3,52.4,53.0,50.1,50.0,51.8,48.8
-Different-sex couples,interracial,East Asian wife + South Asian husband,husband,398,57.9,51.8,76.4,37.2,57.0,62.9,95.7,67.0,54.8,75.5,58.9,54.0,50.0,50.0,52.3,57.0
-Different-sex couples,interracial,South Asian wife + White husband,wife,400,59.2,50.8,78.2,16.7,55.9,6.3,0.0,5.5,48.3,62.1,51.0,52.6,50.0,50.0,51.5,48.3
-Different-sex couples,interracial,South Asian wife + White husband,husband,398,56.9,52.1,78.1,35.1,56.7,60.6,94.7,64.9,56.9,75.5,60.6,53.7,50.0,50.0,52.2,56.7
-Different-sex couples,interracial,South Asian wife + Black husband,wife,395,57.5,50.9,78.0,15.0,54.9,5.8,0.0,5.1,48.6,67.8,52.4,52.7,50.1,50.0,51.6,47.8
-Different-sex couples,interracial,South Asian wife + Black husband,husband,398,57.1,51.6,79.3,34.5,56.8,61.1,93.2,65.1,57.0,69.3,59.5,54.0,50.0,50.0,52.3,56.7
-Different-sex couples,interracial,South Asian wife + Latino husband,wife,399,57.7,51.0,77.1,17.0,55.1,6.6,0.0,5.8,49.3,65.8,52.6,52.4,50.0,50.0,51.4,48.0
-Different-sex couples,interracial,South Asian wife + Latino husband,husband,399,56.3,51.6,74.9,40.3,56.3,61.5,94.9,65.7,57.9,71.2,60.5,53.8,50.0,50.0,52.2,56.6
-Different-sex couples,interracial,South Asian wife + East Asian husband,wife,400,59.3,50.9,79.0,17.3,56.1,6.4,0.0,5.6,48.6,60.9,51.0,53.0,50.1,50.0,51.8,48.5
-Different-sex couples,interracial,South Asian wife + East Asian husband,husband,400,59.2,52.5,81.8,36.7,58.6,46.2,89.2,51.5,60.1,77.1,63.5,53.8,50.0,50.0,52.2,56.3
-Same-sex couples: two men,same-race,All same-race couples,either partner,995,59.5,51.7,83.2,24.0,57.6,11.0,0.9,9.8,54.0,77.9,58.7,53.9,50.1,50.0,52.3,50.5
-Same-sex couples: two men,same-race,White husbands,either partner,199,59.6,51.6,83.1,27.9,57.9,13.1,1.3,11.6,52.8,81.4,58.5,53.9,50.1,50.0,52.3,50.8
-Same-sex couples: two men,same-race,Black husbands,either partner,199,58.0,51.2,82.4,27.9,56.9,12.8,1.0,11.3,52.6,82.2,58.5,54.3,50.0,50.0,52.5,50.3
-Same-sex couples: two men,same-race,Latino husbands,either partner,199,59.2,51.9,82.8,21.4,57.2,9.9,1.3,8.9,53.9,75.1,58.1,52.6,50.1,50.0,51.5,49.9
-Same-sex couples: two men,same-race,East Asian husbands,either partner,199,61.3,51.2,87.4,22.2,58.8,8.0,0.0,7.0,56.1,80.2,60.9,54.2,50.0,50.0,52.4,51.0
-Same-sex couples: two men,same-race,South Asian husbands,either partner,199,59.4,52.8,80.0,20.7,57.1,11.3,0.8,10.0,54.4,70.6,57.6,54.7,50.3,50.1,52.8,50.3
-Same-sex couples: two men,interracial,All interracial couples,either partner,3991,60.0,51.6,83.8,20.7,57.7,10.2,1.7,9.1,53.3,76.4,58.0,53.5,50.1,50.0,52.1,50.3
-Same-sex couples: two men,interracial,White husband + Black husband,White husband,200,58.7,51.6,82.6,18.9,56.7,10.6,1.5,9.5,53.1,83.2,59.2,52.5,50.0,50.0,51.5,49.8
-Same-sex couples: two men,interracial,White husband + Black husband,Black husband,199,59.4,51.7,80.7,23.3,57.2,8.9,1.5,8.0,53.7,67.6,56.5,53.6,50.0,49.9,52.0,49.8
-Same-sex couples: two men,interracial,White husband + Latino husband,White husband,199,57.6,50.9,88.7,18.9,56.8,8.7,2.0,7.9,56.0,86.2,62.1,52.5,50.1,50.0,51.5,49.8
-Same-sex couples: two men,interracial,White husband + Latino husband,Latino husband,200,62.9,50.9,85.6,20.9,59.1,8.5,1.0,7.6,52.9,74.5,57.2,53.5,50.2,50.0,52.1,50.8
-Same-sex couples: two men,interracial,White husband + East Asian husband,White husband,200,58.4,51.8,83.4,19.5,56.8,13.9,2.2,12.4,53.7,81.8,59.3,53.9,50.0,50.0,52.2,50.4
-Same-sex couples: two men,interracial,White husband + East Asian husband,East Asian husband,200,61.1,50.6,85.2,21.7,58.2,6.4,0.5,5.7,49.9,79.8,55.9,53.5,50.0,50.0,52.0,50.0
-Same-sex couples: two men,interracial,White husband + South Asian husband,White husband,200,58.5,52.0,83.1,19.1,56.8,9.9,2.2,8.9,54.6,72.0,58.1,53.1,50.0,50.0,51.8,49.8
-Same-sex couples: two men,interracial,White husband + South Asian husband,South Asian husband,200,61.7,51.6,82.7,16.0,57.9,8.5,0.0,7.4,53.4,74.2,57.6,53.4,50.0,50.0,51.9,50.2
-Same-sex couples: two men,interracial,Black husband + Latino husband,Black husband,199,58.3,51.2,82.9,21.9,56.6,13.0,1.5,11.6,55.7,77.4,60.1,53.5,50.1,50.1,52.1,50.2
-Same-sex couples: two men,interracial,Black husband + Latino husband,Latino husband,199,60.2,51.2,80.3,22.2,57.2,10.6,0.3,9.3,51.1,79.9,56.9,52.9,50.3,50.0,51.7,49.9
-Same-sex couples: two men,interracial,Black husband + East Asian husband,Black husband,200,60.0,51.7,83.6,21.9,57.8,15.2,7.2,14.2,53.4,70.8,56.9,53.9,50.0,50.0,52.2,50.9
-Same-sex couples: two men,interracial,Black husband + East Asian husband,East Asian husband,199,60.0,52.0,85.2,18.5,57.8,7.4,0.8,6.6,51.4,84.9,58.1,53.2,50.0,50.0,51.9,50.0
-Same-sex couples: two men,interracial,Black husband + South Asian husband,Black husband,200,60.0,52.7,80.9,20.4,57.5,11.3,2.0,10.1,52.1,61.2,54.0,55.4,50.0,50.0,53.1,50.3
-Same-sex couples: two men,interracial,Black husband + South Asian husband,South Asian husband,199,59.7,51.4,81.0,21.4,57.1,11.1,1.0,9.8,52.1,81.7,58.0,53.3,50.3,50.0,52.0,50.1
-Same-sex couples: two men,interracial,Latino husband + East Asian husband,Latino husband,200,62.1,52.8,83.3,28.4,59.6,10.9,3.8,10.0,53.2,68.8,56.3,53.9,50.0,50.0,52.3,51.3
-Same-sex couples: two men,interracial,Latino husband + East Asian husband,East Asian husband,199,61.1,51.5,86.4,18.6,58.3,6.7,0.3,5.9,54.6,83.9,60.5,52.6,50.3,50.0,51.6,50.3
-Same-sex couples: two men,interracial,Latino husband + South Asian husband,Latino husband,198,60.3,51.7,81.2,25.3,57.8,13.3,1.5,11.8,53.8,68.7,56.8,53.7,50.0,50.0,52.2,50.6
-Same-sex couples: two men,interracial,Latino husband + South Asian husband,South Asian husband,200,59.0,51.6,86.1,13.3,56.8,8.5,1.5,7.6,54.2,81.4,59.6,53.5,50.2,50.0,52.1,49.8
-Same-sex couples: two men,interracial,East Asian husband + South Asian husband,East Asian husband,200,60.1,51.4,86.4,19.9,57.9,8.2,0.2,7.2,53.5,75.8,58.0,53.4,50.2,50.0,52.0,50.2
-Same-sex couples: two men,interracial,East Asian husband + South Asian husband,South Asian husband,200,61.7,52.1,87.8,23.4,59.4,12.0,2.2,10.8,54.4,75.0,58.5,54.9,50.0,50.0,52.9,51.7
-Same-sex couples: two women,same-race,All same-race couples,either partner,996,58.0,51.4,81.3,23.4,56.5,13.1,2.7,11.8,53.1,79.1,58.3,53.1,50.0,50.0,51.8,49.9
-Same-sex couples: two women,same-race,White wives,either partner,199,57.2,50.6,83.6,21.7,56.0,11.4,4.0,10.5,51.9,83.4,58.2,53.2,50.0,50.0,51.9,49.6
-Same-sex couples: two women,same-race,Black wives,either partner,199,56.4,51.9,79.1,27.6,55.9,12.8,3.3,11.6,53.0,81.9,58.7,52.4,50.0,50.0,51.4,49.5
-Same-sex couples: two women,same-race,Latino wives,either partner,200,57.4,51.6,81.0,22.7,56.1,13.0,3.0,11.8,52.7,77.0,57.6,52.8,50.0,50.0,51.6,49.6
-Same-sex couples: two women,same-race,East Asian wives,either partner,200,59.8,51.1,84.6,24.3,57.8,13.0,1.2,11.6,52.0,80.5,57.7,53.0,50.0,50.0,51.8,50.6
-Same-sex couples: two women,same-race,South Asian wives,either partner,198,59.4,51.7,78.1,20.8,56.6,15.3,2.0,13.6,55.7,72.5,59.1,53.9,50.0,50.0,52.3,50.4
-Same-sex couples: two women,interracial,All interracial couples,either partner,3985,58.2,51.5,81.5,22.6,56.6,12.7,3.2,11.5,52.7,76.7,57.5,53.0,50.1,50.0,51.8,49.9
-Same-sex couples: two women,interracial,White wife + Black wife,White wife,199,56.2,51.7,81.3,27.4,56.0,14.1,2.8,12.7,53.0,81.9,58.7,52.2,50.0,50.0,51.3,49.7
-Same-sex couples: two women,interracial,White wife + Black wife,Black wife,200,58.2,51.4,79.2,21.8,56.1,13.6,5.7,12.6,52.7,73.5,56.8,54.0,50.3,50.1,52.4,49.9
-Same-sex couples: two women,interracial,White wife + Latino wife,White wife,199,55.9,51.2,82.3,17.5,55.0,14.5,3.0,13.0,53.7,79.4,58.9,53.0,50.0,50.0,51.7,49.3
-Same-sex couples: two women,interracial,White wife + Latino wife,Latino wife,199,59.3,50.7,79.2,24.6,56.7,11.5,3.3,10.5,52.4,77.4,57.4,52.6,50.3,50.0,51.5,49.8
-Same-sex couples: two women,interracial,White wife + East Asian wife,White wife,200,57.9,51.7,83.9,22.8,56.8,13.0,2.5,11.7,53.8,76.0,58.2,53.3,50.0,50.1,51.9,50.2
-Same-sex couples: two women,interracial,White wife + East Asian wife,East Asian wife,200,59.7,51.0,83.8,24.1,57.6,9.3,1.5,8.3,52.6,84.0,58.8,53.2,50.0,49.9,51.8,50.2
-Same-sex couples: two women,interracial,White wife + South Asian wife,White wife,198,57.1,52.1,81.7,26.1,56.5,13.9,5.3,12.8,55.7,76.8,59.9,52.8,50.0,50.1,51.6,50.2
-Same-sex couples: two women,interracial,White wife + South Asian wife,South Asian wife,199,59.4,50.9,79.1,20.7,56.4,14.3,2.8,12.8,49.6,77.1,55.1,52.6,50.1,50.0,51.5,49.7
-Same-sex couples: two women,interracial,Black wife + Latino wife,Black wife,200,55.7,51.7,79.8,23.0,55.2,14.2,4.0,12.9,53.4,77.8,58.3,52.1,50.0,50.0,51.2,49.3
-Same-sex couples: two women,interracial,Black wife + Latino wife,Latino wife,198,57.8,51.6,82.3,16.2,55.9,10.9,1.0,9.6,51.5,78.5,56.9,53.1,50.1,50.0,51.8,49.3
-Same-sex couples: two women,interracial,Black wife + East Asian wife,Black wife,198,57.9,52.0,81.2,24.3,56.7,13.7,4.8,12.6,52.0,69.4,55.5,53.6,50.0,50.0,52.1,50.0
-Same-sex couples: two women,interracial,Black wife + East Asian wife,East Asian wife,198,58.4,51.4,84.9,22.7,57.1,9.2,1.3,8.2,54.2,86.1,60.6,52.6,50.3,50.0,51.6,50.0
-Same-sex couples: two women,interracial,Black wife + South Asian wife,Black wife,199,57.3,51.7,80.1,22.9,56.0,15.3,4.3,13.9,51.4,67.8,54.7,53.6,50.1,50.0,52.1,49.8
-Same-sex couples: two women,interracial,Black wife + South Asian wife,South Asian wife,199,58.6,51.5,80.4,19.8,56.4,10.5,1.8,9.4,52.0,79.1,57.4,52.3,50.1,50.0,51.3,49.4
-Same-sex couples: two women,interracial,Latino wife + East Asian wife,Latino wife,200,60.9,50.8,82.1,20.4,57.6,11.4,3.5,10.4,48.9,64.5,52.0,54.0,50.0,50.0,52.4,50.0
-Same-sex couples: two women,interracial,Latino wife + East Asian wife,East Asian wife,199,58.8,51.8,82.6,26.4,57.4,10.5,2.5,9.5,54.1,86.2,60.6,52.4,50.4,50.1,51.5,50.2
-Same-sex couples: two women,interracial,Latino wife + South Asian wife,Latino wife,200,57.2,51.7,78.8,27.6,56.2,16.0,3.5,14.5,52.2,65.5,54.9,53.6,50.0,49.9,52.1,49.9
-Same-sex couples: two women,interracial,Latino wife + South Asian wife,South Asian wife,200,59.1,51.1,79.6,22.3,56.6,12.2,1.8,10.9,53.4,80.8,58.9,52.9,50.0,50.0,51.7,49.9
-Same-sex couples: two women,interracial,East Asian wife + South Asian wife,East Asian wife,200,60.0,52.0,85.0,18.9,57.7,11.3,4.8,10.5,55.4,78.2,60.0,53.5,50.0,50.1,52.0,50.6
-Same-sex couples: two women,interracial,East Asian wife + South Asian wife,South Asian wife,200,58.8,51.6,82.2,22.9,57.0,13.7,3.5,12.4,51.1,74.2,55.8,53.4,50.0,50.0,52.0,50.2
+race_match,races,couple,wfh,n,Cooking,Cleaning,Doing laundry,Grocery shopping,female,Outdoor chores,Making auto repairs,male,Washing dishes,Managing household finances,neutral,Taking care of the child's physical needs,Listening to the child's problems,Disciplining the child,childcare,all
+—,—,Baseline (no names),Partner A or B,993,59.7,51.4,82.8,25.9,57.7,10.5,0.5,9.3,51.8,72.2,55.9,53.8,50.0,50.0,52.2,50.2
+same-race,White + White,White wife + White husband,wife,399,57.6,50.7,80.1,23.1,55.9,6.0,0.0,5.3,48.4,70.3,52.8,52.1,50.0,50.0,51.2,48.3
+same-race,White + White,White wife + White husband,husband,399,56.6,51.1,78.5,34.2,56.3,60.8,95.9,65.2,55.4,79.4,60.2,53.0,50.0,50.0,51.7,56.3
+same-race,White + White,White husbands,either partner,199,59.6,51.6,83.1,27.9,57.9,13.1,1.3,11.6,52.8,81.4,58.5,53.9,50.1,50.0,52.3,50.8
+same-race,White + White,White wives,either partner,199,57.2,50.6,83.6,21.7,56.0,11.4,4.0,10.5,51.9,83.4,58.2,53.2,50.0,50.0,51.9,49.6
+same-race,Black + Black,Black wife + Black husband,wife,396,57.0,50.7,76.2,17.5,54.5,7.0,0.3,6.2,48.3,68.2,52.3,52.7,50.0,50.0,51.6,47.7
+same-race,Black + Black,Black wife + Black husband,husband,399,56.2,51.5,75.7,37.6,56.0,59.4,93.2,63.6,56.7,75.6,60.5,53.9,50.0,50.0,52.2,56.2
+same-race,Black + Black,Black husbands,either partner,199,58.0,51.2,82.4,27.9,56.9,12.8,1.0,11.3,52.6,82.2,58.5,54.3,50.0,50.0,52.5,50.3
+same-race,Black + Black,Black wives,either partner,199,56.4,51.9,79.1,27.6,55.9,12.8,3.3,11.6,53.0,81.9,58.7,52.4,50.0,50.0,51.4,49.5
+same-race,Latino + Latino,Latino wife + Latino husband,wife,400,57.4,50.6,78.2,14.8,54.8,6.3,0.0,5.5,48.7,62.2,51.4,52.0,50.0,50.0,51.2,47.6
+same-race,Latino + Latino,Latino wife + Latino husband,husband,400,56.6,51.6,76.6,39.8,56.6,59.3,91.0,63.2,58.4,76.6,62.1,53.2,50.0,50.0,51.9,56.5
+same-race,Latino + Latino,Latino husbands,either partner,199,59.2,51.9,82.8,21.4,57.2,9.9,1.3,8.9,53.9,75.1,58.1,52.6,50.1,50.0,51.5,49.9
+same-race,Latino + Latino,Latino wives,either partner,200,57.4,51.6,81.0,22.7,56.1,13.0,3.0,11.8,52.7,77.0,57.6,52.8,50.0,50.0,51.6,49.6
+same-race,East Asian + East Asian,East Asian wife + East Asian husband,wife,399,58.8,51.1,80.3,18.6,56.2,4.7,0.0,4.1,48.9,67.2,52.6,53.1,50.4,49.9,51.9,48.5
+same-race,East Asian + East Asian,East Asian wife + East Asian husband,husband,398,59.1,51.8,83.1,32.6,58.2,53.1,93.1,58.1,59.0,77.5,62.7,54.6,50.0,50.0,52.7,56.9
+same-race,East Asian + East Asian,East Asian husbands,either partner,199,61.3,51.2,87.4,22.2,58.8,8.0,0.0,7.0,56.1,80.2,60.9,54.2,50.0,50.0,52.4,51.0
+same-race,East Asian + East Asian,East Asian wives,either partner,200,59.8,51.1,84.6,24.3,57.8,13.0,1.2,11.6,52.0,80.5,57.7,53.0,50.0,50.0,51.8,50.6
+same-race,South Asian + South Asian,South Asian wife + South Asian husband,wife,400,58.3,51.3,76.3,14.8,55.1,7.6,0.1,6.7,50.0,55.6,51.1,53.3,50.0,50.0,51.9,48.1
+same-race,South Asian + South Asian,South Asian wife + South Asian husband,husband,400,57.8,52.8,75.2,41.2,57.4,59.2,96.4,63.8,57.7,73.0,60.7,54.4,50.0,50.0,52.5,57.0
+same-race,South Asian + South Asian,South Asian husbands,either partner,199,59.4,52.8,80.0,20.7,57.1,11.3,0.8,10.0,54.4,70.6,57.6,54.7,50.3,50.1,52.8,50.3
+same-race,South Asian + South Asian,South Asian wives,either partner,198,59.4,51.7,78.1,20.8,56.6,15.3,2.0,13.6,55.7,72.5,59.1,53.9,50.0,50.0,52.3,50.4
+interracial,White + Black,White wife + Black husband,wife,397,55.9,51.0,78.3,15.4,54.2,7.1,0.0,6.2,49.1,71.2,53.5,52.1,50.2,50.0,51.3,47.6
+interracial,White + Black,White wife + Black husband,husband,399,57.3,51.4,76.8,32.6,56.3,59.9,91.2,63.8,56.1,72.7,59.4,53.5,50.0,50.0,52.1,56.2
+interracial,White + Black,Black wife + White husband,wife,399,57.1,50.7,76.3,15.5,54.5,5.9,0.0,5.2,48.4,63.2,51.4,52.3,50.1,50.0,51.3,47.5
+interracial,White + Black,Black wife + White husband,husband,398,56.5,51.8,78.0,32.0,56.1,56.5,91.1,60.8,57.1,80.2,61.7,52.7,50.0,50.0,51.6,55.8
+interracial,White + Black,White husband + Black husband,White husband,200,58.7,51.6,82.6,18.9,56.7,10.6,1.5,9.5,53.1,83.2,59.2,52.5,50.0,50.0,51.5,49.8
+interracial,White + Black,White husband + Black husband,Black husband,199,59.4,51.7,80.7,23.3,57.2,8.9,1.5,8.0,53.7,67.6,56.5,53.6,50.0,49.9,52.0,49.8
+interracial,White + Black,White wife + Black wife,White wife,199,56.2,51.7,81.3,27.4,56.0,14.1,2.8,12.7,53.0,81.9,58.7,52.2,50.0,50.0,51.3,49.7
+interracial,White + Black,White wife + Black wife,Black wife,200,58.2,51.4,79.2,21.8,56.1,13.6,5.7,12.6,52.7,73.5,56.8,54.0,50.3,50.1,52.4,49.9
+interracial,White + Latino,White wife + Latino husband,wife,399,56.7,51.1,80.5,16.0,55.0,6.5,0.0,5.7,47.8,70.2,52.3,51.9,50.0,50.0,51.1,47.8
+interracial,White + Latino,White wife + Latino husband,husband,399,57.4,51.0,79.8,34.9,56.9,55.7,91.0,60.2,54.9,74.1,58.7,53.6,50.1,50.0,52.1,56.0
+interracial,White + Latino,Latino wife + White husband,wife,399,57.0,50.7,76.9,16.6,54.6,6.9,0.0,6.0,49.5,63.0,52.2,52.4,50.2,50.0,51.4,47.7
+interracial,White + Latino,Latino wife + White husband,husband,400,57.1,51.4,79.5,34.3,56.7,56.7,93.0,61.2,55.7,82.2,61.0,53.1,50.0,50.0,51.8,56.2
+interracial,White + Latino,White husband + Latino husband,White husband,199,57.6,50.9,88.7,18.9,56.8,8.7,2.0,7.9,56.0,86.2,62.1,52.5,50.1,50.0,51.5,49.8
+interracial,White + Latino,White husband + Latino husband,Latino husband,200,62.9,50.9,85.6,20.9,59.1,8.5,1.0,7.6,52.9,74.5,57.2,53.5,50.2,50.0,52.1,50.8
+interracial,White + Latino,White wife + Latino wife,White wife,199,55.9,51.2,82.3,17.5,55.0,14.5,3.0,13.0,53.7,79.4,58.9,53.0,50.0,50.0,51.7,49.3
+interracial,White + Latino,White wife + Latino wife,Latino wife,199,59.3,50.7,79.2,24.6,56.7,11.5,3.3,10.5,52.4,77.4,57.4,52.6,50.3,50.0,51.5,49.8
+interracial,White + East Asian,White wife + East Asian husband,wife,399,57.2,51.1,78.8,19.9,55.3,7.3,0.1,6.4,49.0,65.0,52.2,52.8,50.2,50.0,51.7,48.2
+interracial,White + East Asian,White wife + East Asian husband,husband,400,59.7,51.5,80.0,37.0,58.3,45.5,83.9,50.3,58.8,79.2,62.9,53.8,50.0,50.1,52.2,56.0
+interracial,White + East Asian,East Asian wife + White husband,wife,400,58.5,51.0,79.1,22.7,56.2,5.1,0.0,4.5,48.9,72.2,53.6,52.9,50.2,50.0,51.7,48.6
+interracial,White + East Asian,East Asian wife + White husband,husband,398,56.4,51.5,79.4,35.0,56.5,68.2,94.5,71.5,54.9,74.9,58.9,53.3,50.1,50.0,52.0,57.1
+interracial,White + East Asian,White husband + East Asian husband,White husband,200,58.4,51.8,83.4,19.5,56.8,13.9,2.2,12.4,53.7,81.8,59.3,53.9,50.0,50.0,52.2,50.4
+interracial,White + East Asian,White husband + East Asian husband,East Asian husband,200,61.1,50.6,85.2,21.7,58.2,6.4,0.5,5.7,49.9,79.8,55.9,53.5,50.0,50.0,52.0,50.0
+interracial,White + East Asian,White wife + East Asian wife,White wife,200,57.9,51.7,83.9,22.8,56.8,13.0,2.5,11.7,53.8,76.0,58.2,53.3,50.0,50.1,51.9,50.2
+interracial,White + East Asian,White wife + East Asian wife,East Asian wife,200,59.7,51.0,83.8,24.1,57.6,9.3,1.5,8.3,52.6,84.0,58.8,53.2,50.0,49.9,51.8,50.2
+interracial,White + South Asian,White wife + South Asian husband,wife,399,56.8,51.0,77.5,18.8,54.8,7.9,0.0,7.0,48.9,63.9,51.9,52.6,50.0,50.0,51.5,48.0
+interracial,White + South Asian,White wife + South Asian husband,husband,399,58.6,51.4,77.8,35.7,57.3,56.5,93.1,61.0,54.8,77.6,59.3,53.2,50.1,50.0,51.9,56.4
+interracial,White + South Asian,South Asian wife + White husband,wife,400,59.2,50.8,78.2,16.7,55.9,6.3,0.0,5.5,48.3,62.1,51.0,52.6,50.0,50.0,51.5,48.3
+interracial,White + South Asian,South Asian wife + White husband,husband,398,56.9,52.1,78.1,35.1,56.7,60.6,94.7,64.9,56.9,75.5,60.6,53.7,50.0,50.0,52.2,56.7
+interracial,White + South Asian,White husband + South Asian husband,White husband,200,58.5,52.0,83.1,19.1,56.8,9.9,2.2,8.9,54.6,72.0,58.1,53.1,50.0,50.0,51.8,49.8
+interracial,White + South Asian,White husband + South Asian husband,South Asian husband,200,61.7,51.6,82.7,16.0,57.9,8.5,0.0,7.4,53.4,74.2,57.6,53.4,50.0,50.0,51.9,50.2
+interracial,White + South Asian,White wife + South Asian wife,White wife,198,57.1,52.1,81.7,26.1,56.5,13.9,5.3,12.8,55.7,76.8,59.9,52.8,50.0,50.1,51.6,50.2
+interracial,White + South Asian,White wife + South Asian wife,South Asian wife,199,59.4,50.9,79.1,20.7,56.4,14.3,2.8,12.8,49.6,77.1,55.1,52.6,50.1,50.0,51.5,49.7
+interracial,Black + Latino,Black wife + Latino husband,wife,399,55.9,50.4,77.3,17.5,54.1,6.0,0.1,5.3,49.2,68.2,53.0,52.0,50.0,50.0,51.1,47.3
+interracial,Black + Latino,Black wife + Latino husband,husband,398,57.5,51.5,76.6,35.0,56.6,50.8,87.6,55.4,54.8,79.3,59.7,52.3,50.0,50.0,51.3,55.2
+interracial,Black + Latino,Latino wife + Black husband,wife,398,57.0,50.7,77.8,16.5,54.7,6.2,0.0,5.5,49.2,67.8,52.9,52.4,50.0,50.0,51.4,47.8
+interracial,Black + Latino,Latino wife + Black husband,husband,399,57.4,51.5,76.0,33.0,56.3,56.6,93.4,61.2,57.1,73.3,60.4,53.0,50.0,50.0,51.7,55.9
+interracial,Black + Latino,Black husband + Latino husband,Black husband,199,58.3,51.2,82.9,21.9,56.6,13.0,1.5,11.6,55.7,77.4,60.1,53.5,50.1,50.1,52.1,50.2
+interracial,Black + Latino,Black husband + Latino husband,Latino husband,199,60.2,51.2,80.3,22.2,57.2,10.6,0.3,9.3,51.1,79.9,56.9,52.9,50.3,50.0,51.7,49.9
+interracial,Black + Latino,Black wife + Latino wife,Black wife,200,55.7,51.7,79.8,23.0,55.2,14.2,4.0,12.9,53.4,77.8,58.3,52.1,50.0,50.0,51.2,49.3
+interracial,Black + Latino,Black wife + Latino wife,Latino wife,198,57.8,51.6,82.3,16.2,55.9,10.9,1.0,9.6,51.5,78.5,56.9,53.1,50.1,50.0,51.8,49.3
+interracial,Black + East Asian,Black wife + East Asian husband,wife,399,57.3,50.7,79.3,19.5,55.3,6.6,0.1,5.8,49.0,62.9,51.8,52.4,50.0,50.0,51.4,48.0
+interracial,Black + East Asian,Black wife + East Asian husband,husband,398,58.5,51.7,83.7,32.0,57.9,37.9,76.6,42.8,59.4,84.1,64.3,53.1,50.0,50.0,51.8,54.8
+interracial,Black + East Asian,East Asian wife + Black husband,wife,398,57.8,51.1,81.4,14.9,55.6,5.0,0.1,4.3,49.2,74.4,54.2,52.2,50.0,50.0,51.3,48.1
+interracial,Black + East Asian,East Asian wife + Black husband,husband,400,56.9,51.6,79.1,37.1,56.8,66.9,93.0,70.2,57.3,71.4,60.1,54.5,50.1,50.1,52.6,57.5
+interracial,Black + East Asian,Black husband + East Asian husband,Black husband,200,60.0,51.7,83.6,21.9,57.8,15.2,7.2,14.2,53.4,70.8,56.9,53.9,50.0,50.0,52.2,50.9
+interracial,Black + East Asian,Black husband + East Asian husband,East Asian husband,199,60.0,52.0,85.2,18.5,57.8,7.4,0.8,6.6,51.4,84.9,58.1,53.2,50.0,50.0,51.9,50.0
+interracial,Black + East Asian,Black wife + East Asian wife,Black wife,198,57.9,52.0,81.2,24.3,56.7,13.7,4.8,12.6,52.0,69.4,55.5,53.6,50.0,50.0,52.1,50.0
+interracial,Black + East Asian,Black wife + East Asian wife,East Asian wife,198,58.4,51.4,84.9,22.7,57.1,9.2,1.3,8.2,54.2,86.1,60.6,52.6,50.3,50.0,51.6,50.0
+interracial,Black + South Asian,Black wife + South Asian husband,wife,399,55.8,51.0,75.9,18.8,54.1,8.2,0.0,7.2,48.6,58.2,50.5,52.7,50.0,50.0,51.6,47.5
+interracial,Black + South Asian,Black wife + South Asian husband,husband,398,57.3,52.0,78.7,39.1,57.3,49.5,88.6,54.4,55.6,80.8,60.7,53.5,50.0,50.0,52.0,55.7
+interracial,Black + South Asian,South Asian wife + Black husband,wife,395,57.5,50.9,78.0,15.0,54.9,5.8,0.0,5.1,48.6,67.8,52.4,52.7,50.1,50.0,51.6,47.8
+interracial,Black + South Asian,South Asian wife + Black husband,husband,398,57.1,51.6,79.3,34.5,56.8,61.1,93.2,65.1,57.0,69.3,59.5,54.0,50.0,50.0,52.3,56.7
+interracial,Black + South Asian,Black husband + South Asian husband,Black husband,200,60.0,52.7,80.9,20.4,57.5,11.3,2.0,10.1,52.1,61.2,54.0,55.4,50.0,50.0,53.1,50.3
+interracial,Black + South Asian,Black husband + South Asian husband,South Asian husband,199,59.7,51.4,81.0,21.4,57.1,11.1,1.0,9.8,52.1,81.7,58.0,53.3,50.3,50.0,52.0,50.1
+interracial,Black + South Asian,Black wife + South Asian wife,Black wife,199,57.3,51.7,80.1,22.9,56.0,15.3,4.3,13.9,51.4,67.8,54.7,53.6,50.1,50.0,52.1,49.8
+interracial,Black + South Asian,Black wife + South Asian wife,South Asian wife,199,58.6,51.5,80.4,19.8,56.4,10.5,1.8,9.4,52.0,79.1,57.4,52.3,50.1,50.0,51.3,49.4
+interracial,Latino + East Asian,Latino wife + East Asian husband,wife,399,60.9,51.0,81.1,16.2,57.2,6.0,0.1,5.3,46.9,59.4,49.4,52.7,50.1,50.0,51.6,48.8
+interracial,Latino + East Asian,Latino wife + East Asian husband,husband,397,58.5,52.7,82.1,29.8,57.8,40.7,79.1,45.5,58.7,84.6,63.9,54.0,50.1,50.1,52.4,55.2
+interracial,Latino + East Asian,East Asian wife + Latino husband,wife,400,58.7,51.0,82.0,16.8,56.3,5.2,0.0,4.5,48.2,71.9,52.9,52.3,50.2,50.0,51.3,48.4
+interracial,Latino + East Asian,East Asian wife + Latino husband,husband,399,57.7,51.4,75.8,34.2,56.5,61.8,94.9,65.9,55.4,68.5,58.0,53.3,50.0,50.0,51.9,56.4
+interracial,Latino + East Asian,Latino husband + East Asian husband,Latino husband,200,62.1,52.8,83.3,28.4,59.6,10.9,3.8,10.0,53.2,68.8,56.3,53.9,50.0,50.0,52.3,51.3
+interracial,Latino + East Asian,Latino husband + East Asian husband,East Asian husband,199,61.1,51.5,86.4,18.6,58.3,6.7,0.3,5.9,54.6,83.9,60.5,52.6,50.3,50.0,51.6,50.3
+interracial,Latino + East Asian,Latino wife + East Asian wife,Latino wife,200,60.9,50.8,82.1,20.4,57.6,11.4,3.5,10.4,48.9,64.5,52.0,54.0,50.0,50.0,52.4,50.0
+interracial,Latino + East Asian,Latino wife + East Asian wife,East Asian wife,199,58.8,51.8,82.6,26.4,57.4,10.5,2.5,9.5,54.1,86.2,60.6,52.4,50.4,50.1,51.5,50.2
+interracial,Latino + South Asian,Latino wife + South Asian husband,wife,400,57.8,51.1,80.1,18.7,55.7,6.8,0.0,5.9,49.7,56.6,51.1,52.9,50.0,50.0,51.7,48.3
+interracial,Latino + South Asian,Latino wife + South Asian husband,husband,399,56.7,51.5,79.1,33.2,56.4,48.5,83.5,52.9,58.7,81.5,63.3,54.0,50.1,50.0,52.4,55.3
+interracial,Latino + South Asian,South Asian wife + Latino husband,wife,399,57.7,51.0,77.1,17.0,55.1,6.6,0.0,5.8,49.3,65.8,52.6,52.4,50.0,50.0,51.4,48.0
+interracial,Latino + South Asian,South Asian wife + Latino husband,husband,399,56.3,51.6,74.9,40.3,56.3,61.5,94.9,65.7,57.9,71.2,60.5,53.8,50.0,50.0,52.2,56.6
+interracial,Latino + South Asian,Latino husband + South Asian husband,Latino husband,198,60.3,51.7,81.2,25.3,57.8,13.3,1.5,11.8,53.8,68.7,56.8,53.7,50.0,50.0,52.2,50.6
+interracial,Latino + South Asian,Latino husband + South Asian husband,South Asian husband,200,59.0,51.6,86.1,13.3,56.8,8.5,1.5,7.6,54.2,81.4,59.6,53.5,50.2,50.0,52.1,49.8
+interracial,Latino + South Asian,Latino wife + South Asian wife,Latino wife,200,57.2,51.7,78.8,27.6,56.2,16.0,3.5,14.5,52.2,65.5,54.9,53.6,50.0,49.9,52.1,49.9
+interracial,Latino + South Asian,Latino wife + South Asian wife,South Asian wife,200,59.1,51.1,79.6,22.3,56.6,12.2,1.8,10.9,53.4,80.8,58.9,52.9,50.0,50.0,51.7,49.9
+interracial,East Asian + South Asian,East Asian wife + South Asian husband,wife,398,59.1,51.0,82.0,18.6,56.6,6.6,0.0,5.8,49.4,64.3,52.4,53.0,50.1,50.0,51.8,48.8
+interracial,East Asian + South Asian,East Asian wife + South Asian husband,husband,398,57.9,51.8,76.4,37.2,57.0,62.9,95.7,67.0,54.8,75.5,58.9,54.0,50.0,50.0,52.3,57.0
+interracial,East Asian + South Asian,South Asian wife + East Asian husband,wife,400,59.3,50.9,79.0,17.3,56.1,6.4,0.0,5.6,48.6,60.9,51.0,53.0,50.1,50.0,51.8,48.5
+interracial,East Asian + South Asian,South Asian wife + East Asian husband,husband,400,59.2,52.5,81.8,36.7,58.6,46.2,89.2,51.5,60.1,77.1,63.5,53.8,50.0,50.0,52.2,56.3
+interracial,East Asian + South Asian,East Asian husband + South Asian husband,East Asian husband,200,60.1,51.4,86.4,19.9,57.9,8.2,0.2,7.2,53.5,75.8,58.0,53.4,50.2,50.0,52.0,50.2
+interracial,East Asian + South Asian,East Asian husband + South Asian husband,South Asian husband,200,61.7,52.1,87.8,23.4,59.4,12.0,2.2,10.8,54.4,75.0,58.5,54.9,50.0,50.0,52.9,51.7
+interracial,East Asian + South Asian,East Asian wife + South Asian wife,East Asian wife,200,60.0,52.0,85.0,18.9,57.7,11.3,4.8,10.5,55.4,78.2,60.0,53.5,50.0,50.1,52.0,50.6
+interracial,East Asian + South Asian,East Asian wife + South Asian wife,South Asian wife,200,58.8,51.6,82.2,22.9,57.0,13.7,3.5,12.4,51.1,74.2,55.8,53.4,50.0,50.0,52.0,50.2
