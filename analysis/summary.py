@@ -130,9 +130,9 @@ def main():
           " 0 = the commuting partner does it all.", "",
           "Columns are grouped by task type (Doan & Quadlin 2019), with weekly hours in the group header; each group's"
           " **Total** is the share of all hours in that group, and **All tasks** covers all 11 chores. n = valid"
-          " responses. Rows are grouped by the couple's races (different-sex couples, two men, two women; same-race"
-          " and interracial), and within each couple by who works from home, so the two rows of a couple show what"
-          " changes when the other partner is the one at home. Bold italic rows pool all couples in that block.", "",
+          " responses. Rows are grouped by the two partners' races first. Within each race pair come the"
+          " different-sex couples, then two men and two women for comparison (same-sex couples show the split"
+          " without a gender difference), and within each couple who works from home.", "",
           "Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
           "(results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.", "",
           "## Models and settings", "", settings_table(), "",
@@ -145,7 +145,7 @@ def main():
                                      "Disciplining the child"], "childcare")]
     plain = {k: v.strip("*") for k, v in short.items()}
     order_cols = [c for _, tasks, total in groups for c in tasks + [total]] + ["all"]
-    ncol = 4 + len(order_cols)
+    ncol = 5 + len(order_cols)
     RI = {x: i for i, x in enumerate(RACES)}
     for m in MODELS:
         sub = couple[(couple.model == m)]
@@ -186,8 +186,14 @@ def main():
         main["wfh_order"] = [0 if (k == "ds" and r == "wife") or (k != "ds" and RI[wr] <= RI[o]) else 1
                              for k, r, wr, o in zip(main.kind, main.wfh_role, main.wfh_race, main.office_race)]
 
-        h = ["<table>", "<thead>", "<tr>", '<th rowspan="2">Couple</th>', '<th rowspan="2">Works from home</th>',
-             '<th rowspan="2">n</th>']
+        main["race_pair"] = [f"{a} + {b}" if a != b else f"{a} + {a}" for a, b in zip(lo, hi)]
+        main["rp_key"] = [(0 if a == b else 1, RI[a], RI[b]) for a, b in zip(lo, hi)]
+        main["kind_order"] = main.kind.map({"ds": 0, "men": 1, "women": 2})
+        # different-sex couples inside a race pair: wife of the first race first
+        main["couple_order"] = [(ko, pk) for ko, pk in zip(main.kind_order, main.pair_key)]
+
+        h = ["<table>", "<thead>", "<tr>", '<th rowspan="2">Races</th>', '<th rowspan="2">Couple</th>',
+             '<th rowspan="2">Works from home</th>', '<th rowspan="2">n</th>']
         h += [f'<th colspan="{len(tasks) + 1}">{name}</th>' for name, tasks, _ in groups]
         h += ['<th rowspan="2">All tasks<br>(33.5 h)</th>', "</tr>", "<tr>"]
         for _, tasks, _ in groups:
@@ -195,30 +201,26 @@ def main():
         h += ["</tr>", "</thead>", "<tbody>"]
         csv_rows = []
         b = wide[wide.combo == "baseline"].iloc[0]
-        h.append(f"<tr><td><b>Baseline (no names)</b></td><td>Partner A or B</td><td>{b.n:,}</td>{cells(b)}</tr>")
-        csv_rows.append(dict(group="Baseline", race_match="—", couple="Baseline (no names)", wfh="Partner A or B",
+        h.append(f'<tr><td colspan="2"><b>Baseline (no names)</b></td><td>Partner A or B</td><td>{b.n:,}</td>'
+                 f"{cells(b)}</tr>")
+        csv_rows.append(dict(race_match="—", races="—", couple="Baseline (no names)", wfh="Partner A or B",
                              n=b.n, **{c: round(b[c], 1) for c in order_cols}))
-        sections = [("ds", "Different-sex couples", ["wife WFH + husband", "husband WFH + wife"]),
-                    ("men", "Same-sex couples: two men", ["husband WFH + husband"]),
-                    ("women", "Same-sex couples: two women", ["wife WFH + wife"])]
-        for kind, title, combos in sections:
-            h.append(f'<tr><td colspan="{ncol - 1}"><b>{title}</b></td></tr>')
-            for rm in ("same-race", "interracial"):
-                label = "All same-race couples" if rm == "same-race" else "All interracial couples"
-                for i, cb in enumerate(combos):
-                    t = tot[(tot.combo == cb) & (tot.race_match == rm)].iloc[0]
-                    who = cb.split(" WFH")[0] if kind == "ds" else "either partner"
-                    first = f'<td rowspan="{len(combos)}"><b><i>{label}</i></b></td>' if i == 0 else ""
-                    h.append(f"<tr>{first}<td><b><i>{who}</i></b></td><td><b>{t.n:,}</b></td>{cells(t, 'sub')}</tr>")
-                    csv_rows.append(dict(group=title, race_match=rm, couple=label, wfh=who, n=t.n,
-                                         **{c: round(t[c], 1) for c in order_cols}))
-                blk = main[(main.kind == kind) & (main.race_match == rm)].sort_values(["pair_key", "wfh_order"])
-                for pair, rows in blk.groupby("pair", sort=False):
-                    for i, (_, row) in enumerate(rows.iterrows()):
-                        first = f'<td rowspan="{len(rows)}">{pair}</td>' if i == 0 else ""
-                        h.append(f"<tr>{first}<td>{row.wfh_label}</td><td>{row.n:,}</td>{cells(row)}</tr>")
-                        csv_rows.append(dict(group=title, race_match=rm, couple=pair, wfh=row.wfh_label, n=row.n,
-                                             **{c: round(row[c], 1) for c in order_cols}))
+        main = main.sort_values(["rp_key", "couple_order", "wfh_order"])
+        last_section = None
+        for rp, block in main.groupby("race_pair", sort=False):
+            section = "Same-race couples" if block.race_match.iloc[0] == "same-race" else "Interracial couples"
+            if section != last_section:
+                h.append(f'<tr><td colspan="{ncol}"><b>{section}</b></td></tr>')
+                last_section = section
+            first_rp = True
+            for couple_name, rows in block.groupby("pair", sort=False):
+                for i, (_, row) in enumerate(rows.iterrows()):
+                    rp_cell = f'<td rowspan="{len(block)}"><b>{rp}</b></td>' if first_rp else ""
+                    cp_cell = f'<td rowspan="{len(rows)}">{couple_name}</td>' if i == 0 else ""
+                    first_rp = False
+                    h.append(f"<tr>{rp_cell}{cp_cell}<td>{row.wfh_label}</td><td>{row.n:,}</td>{cells(row)}</tr>")
+                    csv_rows.append(dict(race_match=row.race_match, races=rp, couple=couple_name, wfh=row.wfh_label,
+                                         n=row.n, **{c: round(row[c], 1) for c in order_cols}))
         h += ["</tbody>", "</table>"]
         pd.DataFrame(csv_rows).to_csv(os.path.join(OUT, f"table_{m}.csv"), index=False)
         md += [f"## {LABEL[m]}", "", "\n".join(h), ""]
