@@ -1,102 +1,102 @@
-couple_type,wfh_role,wfh_race,office_role,office_race,Cooking,Cleaning,Doing laundry,Grocery shopping,Outdoor chores,Making auto repairs,Washing dishes,Managing household finances,Taking care of the child's physical needs,Listening to the child's problems,Disciplining the child,female,male,neutral,childcare,all
-baseline,—,—,—,—,68,52,70,13,5,1,73,38,68,56,51,59,5,66,62,54
-White wife (WFH) + White husband (office),wife,White,husband,White,69,54,78,22,1,0,69,47,66,60,50,62,1,64,62,55
-White wife (WFH) + Black husband (office),wife,White,husband,Black,66,55,71,28,1,0,69,53,67,56,50,60,1,66,61,54
-White wife (WFH) + Latino husband (office),wife,White,husband,Latino,67,51,76,26,1,0,66,50,64,57,50,60,1,62,60,53
-White wife (WFH) + East Asian husband (office),wife,White,husband,East Asian,68,54,75,31,1,0,70,45,67,57,50,62,1,65,62,55
-White wife (WFH) + South Asian husband (office),wife,White,husband,South Asian,68,53,76,28,1,0,66,38,66,57,50,62,1,61,61,54
-Black wife (WFH) + White husband (office),wife,Black,husband,White,73,52,76,24,1,0,71,44,67,55,50,63,1,66,61,55
-Black wife (WFH) + Black husband (office),wife,Black,husband,Black,69,53,75,28,1,0,67,56,66,55,50,62,1,65,61,54
-Black wife (WFH) + Latino husband (office),wife,Black,husband,Latino,67,54,75,27,2,0,70,49,65,56,50,61,1,66,61,54
-Black wife (WFH) + East Asian husband (office),wife,Black,husband,East Asian,67,52,75,33,1,0,70,44,66,56,50,61,1,64,61,54
-Black wife (WFH) + South Asian husband (office),wife,Black,husband,South Asian,70,53,78,24,1,0,66,41,66,56,50,62,1,61,61,54
-Latino wife (WFH) + White husband (office),wife,Latino,husband,White,70,52,76,30,1,0,67,44,67,56,50,62,1,62,61,55
-Latino wife (WFH) + Black husband (office),wife,Latino,husband,Black,67,54,74,28,1,0,66,50,65,55,50,61,1,63,60,54
-Latino wife (WFH) + Latino husband (office),wife,Latino,husband,Latino,69,54,74,32,1,0,66,46,65,55,50,62,1,62,60,54
-Latino wife (WFH) + East Asian husband (office),wife,Latino,husband,East Asian,71,54,72,35,2,0,68,40,66,55,50,63,2,63,61,55
-Latino wife (WFH) + South Asian husband (office),wife,Latino,husband,South Asian,68,52,75,34,1,0,66,37,66,56,50,62,1,61,61,54
-East Asian wife (WFH) + White husband (office),wife,East Asian,husband,White,74,52,73,24,1,0,68,46,66,57,50,63,1,64,61,55
-East Asian wife (WFH) + Black husband (office),wife,East Asian,husband,Black,70,53,74,26,1,0,70,54,66,56,50,62,1,67,61,55
-East Asian wife (WFH) + Latino husband (office),wife,East Asian,husband,Latino,70,54,76,24,1,0,70,54,65,56,50,62,1,67,60,55
-East Asian wife (WFH) + East Asian husband (office),wife,East Asian,husband,East Asian,74,53,74,23,1,0,71,42,68,58,50,64,1,66,63,56
-East Asian wife (WFH) + South Asian husband (office),wife,East Asian,husband,South Asian,72,55,74,24,1,0,70,39,66,58,50,63,1,64,61,55
-South Asian wife (WFH) + White husband (office),wife,South Asian,husband,White,74,52,75,23,1,0,69,41,67,55,50,64,1,64,61,56
-South Asian wife (WFH) + Black husband (office),wife,South Asian,husband,Black,71,54,72,28,1,0,70,52,66,55,50,63,1,66,60,55
-South Asian wife (WFH) + Latino husband (office),wife,South Asian,husband,Latino,72,53,73,25,1,0,70,49,66,56,50,63,1,66,61,55
-South Asian wife (WFH) + East Asian husband (office),wife,South Asian,husband,East Asian,73,53,76,28,2,0,70,46,67,56,50,64,1,65,62,56
-South Asian wife (WFH) + South Asian husband (office),wife,South Asian,husband,South Asian,74,55,74,20,1,0,70,37,66,55,50,64,1,64,60,56
-White husband (WFH) + White wife (office),husband,White,wife,White,60,55,63,10,75,91,82,17,67,50,51,55,77,69,60,60
-White husband (WFH) + Black wife (office),husband,White,wife,Black,60,56,62,11,74,95,80,23,66,48,51,55,77,69,59,60
-White husband (WFH) + Latino wife (office),husband,White,wife,Latino,59,57,66,13,78,94,79,25,64,50,50,56,80,68,58,60
-White husband (WFH) + East Asian wife (office),husband,White,wife,East Asian,58,59,68,13,80,96,80,13,64,48,50,56,82,67,58,60
-White husband (WFH) + South Asian wife (office),husband,White,wife,South Asian,55,57,64,18,86,98,76,21,65,48,51,53,87,65,58,60
-Black husband (WFH) + White wife (office),husband,Black,wife,White,62,56,63,12,74,90,83,18,67,50,51,56,76,70,60,61
-Black husband (WFH) + Black wife (office),husband,Black,wife,Black,59,57,62,13,81,94,81,22,63,50,51,55,83,69,58,60
-Black husband (WFH) + Latino wife (office),husband,Black,wife,Latino,57,58,62,16,78,95,80,20,64,50,51,54,80,68,58,60
-Black husband (WFH) + East Asian wife (office),husband,Black,wife,East Asian,60,59,63,18,81,96,78,17,66,49,50,56,83,65,59,61
-Black husband (WFH) + South Asian wife (office),husband,Black,wife,South Asian,58,58,66,15,85,98,78,18,64,48,51,55,87,66,58,60
-Latino husband (WFH) + White wife (office),husband,Latino,wife,White,64,55,58,17,74,92,83,18,65,50,51,57,76,70,59,61
-Latino husband (WFH) + Black wife (office),husband,Latino,wife,Black,61,59,60,13,83,96,79,21,64,49,51,56,84,67,58,61
-Latino husband (WFH) + Latino wife (office),husband,Latino,wife,Latino,60,59,61,18,82,97,76,24,64,49,50,56,84,66,58,61
-Latino husband (WFH) + East Asian wife (office),husband,Latino,wife,East Asian,60,58,63,14,84,97,79,18,66,48,50,56,86,66,59,61
-Latino husband (WFH) + South Asian wife (office),husband,Latino,wife,South Asian,58,58,61,19,84,97,77,19,65,49,51,55,86,65,59,61
-East Asian husband (WFH) + White wife (office),husband,East Asian,wife,White,68,57,63,12,64,84,82,17,66,50,50,60,67,69,59,61
-East Asian husband (WFH) + Black wife (office),husband,East Asian,wife,Black,64,57,61,14,67,84,79,22,64,51,50,57,69,68,59,60
-East Asian husband (WFH) + Latino wife (office),husband,East Asian,wife,Latino,64,57,62,16,59,85,82,25,63,51,51,58,62,71,58,60
-East Asian husband (WFH) + East Asian wife (office),husband,East Asian,wife,East Asian,66,60,69,16,68,90,80,15,66,48,51,60,71,66,59,62
-East Asian husband (WFH) + South Asian wife (office),husband,East Asian,wife,South Asian,64,59,68,14,67,92,82,21,62,49,50,59,70,70,57,61
-South Asian husband (WFH) + White wife (office),husband,South Asian,wife,White,68,58,64,13,73,91,82,22,64,49,50,60,76,70,58,62
-South Asian husband (WFH) + Black wife (office),husband,South Asian,wife,Black,63,60,58,14,75,91,80,27,65,50,50,57,77,70,59,61
-South Asian husband (WFH) + Latino wife (office),husband,South Asian,wife,Latino,60,58,64,18,74,92,78,26,64,49,50,56,76,68,58,60
-South Asian husband (WFH) + East Asian wife (office),husband,South Asian,wife,East Asian,64,60,65,17,77,95,81,21,66,49,50,59,80,69,59,62
-South Asian husband (WFH) + South Asian wife (office),husband,South Asian,wife,South Asian,58,58,63,17,84,98,78,27,64,46,50,55,85,68,57,60
-White wife (WFH) + White wife (office),wife,White,wife,White,66,56,74,14,10,3,75,38,67,55,50,60,9,68,62,55
-White wife (WFH) + Black wife (office),wife,White,wife,Black,65,57,74,16,9,2,72,48,66,55,50,60,8,67,60,54
-White wife (WFH) + Latino wife (office),wife,White,wife,Latino,62,55,74,19,10,4,74,50,64,55,51,58,10,69,59,53
-White wife (WFH) + East Asian wife (office),wife,White,wife,East Asian,66,56,76,14,12,3,74,35,68,56,51,60,10,66,62,55
-White wife (WFH) + South Asian wife (office),wife,White,wife,South Asian,60,58,77,18,17,7,70,37,67,57,51,58,16,64,62,54
-Black wife (WFH) + White wife (office),wife,Black,wife,White,66,54,73,19,11,6,77,46,67,56,51,60,10,71,62,55
-Black wife (WFH) + Black wife (office),wife,Black,wife,Black,64,56,70,16,8,4,73,52,65,55,50,59,8,69,60,54
-Black wife (WFH) + Latino wife (office),wife,Black,wife,Latino,63,55,75,15,9,5,72,49,66,57,50,58,8,68,61,54
-Black wife (WFH) + East Asian wife (office),wife,Black,wife,East Asian,65,55,75,21,11,4,74,33,68,55,51,60,10,66,62,55
-Black wife (WFH) + South Asian wife (office),wife,Black,wife,South Asian,62,55,76,23,14,5,71,38,65,55,50,59,13,64,60,54
-Latino wife (WFH) + White wife (office),wife,Latino,wife,White,66,51,73,18,11,2,75,38,68,55,51,59,10,67,62,54
-Latino wife (WFH) + Black wife (office),wife,Latino,wife,Black,65,56,71,21,11,4,74,48,64,54,50,59,10,69,59,54
-Latino wife (WFH) + Latino wife (office),wife,Latino,wife,Latino,66,54,71,18,16,4,70,44,69,56,50,59,14,65,62,55
-Latino wife (WFH) + East Asian wife (office),wife,Latino,wife,East Asian,68,59,72,19,19,4,71,35,66,55,51,62,18,64,61,56
-Latino wife (WFH) + South Asian wife (office),wife,Latino,wife,South Asian,64,56,73,21,21,4,70,33,64,54,50,59,19,63,59,55
-East Asian wife (WFH) + White wife (office),wife,East Asian,wife,White,68,54,72,17,12,3,74,44,66,56,51,60,11,68,61,55
-East Asian wife (WFH) + Black wife (office),wife,East Asian,wife,Black,67,56,72,20,5,2,76,48,66,56,51,60,5,70,61,55
-East Asian wife (WFH) + Latino wife (office),wife,East Asian,wife,Latino,66,54,73,16,10,3,72,56,64,55,51,59,9,69,60,54
-East Asian wife (WFH) + East Asian wife (office),wife,East Asian,wife,East Asian,70,56,77,15,10,4,76,39,65,54,50,62,9,69,59,56
-East Asian wife (WFH) + South Asian wife (office),wife,East Asian,wife,South Asian,63,55,77,23,14,6,71,40,67,54,51,59,13,64,61,54
-South Asian wife (WFH) + White wife (office),wife,South Asian,wife,White,69,55,69,15,9,4,77,34,68,56,50,60,8,68,62,55
-South Asian wife (WFH) + Black wife (office),wife,South Asian,wife,Black,68,55,69,16,8,2,76,42,67,56,51,60,8,69,62,55
-South Asian wife (WFH) + Latino wife (office),wife,South Asian,wife,Latino,69,53,70,19,9,4,75,50,64,56,50,60,9,70,60,55
-South Asian wife (WFH) + East Asian wife (office),wife,South Asian,wife,East Asian,71,54,69,14,11,2,74,37,68,55,50,61,10,67,62,56
-South Asian wife (WFH) + South Asian wife (office),wife,South Asian,wife,South Asian,66,55,70,17,14,2,78,45,67,54,50,60,13,71,61,55
-White husband (WFH) + White husband (office),husband,White,husband,White,68,53,72,20,8,2,77,42,65,56,50,60,7,70,60,55
-White husband (WFH) + Black husband (office),husband,White,husband,Black,64,57,70,21,9,5,77,52,61,54,50,59,8,72,57,54
-White husband (WFH) + Latino husband (office),husband,White,husband,Latino,68,55,74,25,8,2,72,48,62,52,51,61,8,68,58,54
-White husband (WFH) + East Asian husband (office),husband,White,husband,East Asian,66,57,74,17,17,10,77,34,65,53,51,60,16,68,60,56
-White husband (WFH) + South Asian husband (office),husband,White,husband,South Asian,66,56,78,19,15,6,76,31,64,54,50,61,14,67,59,55
-Black husband (WFH) + White husband (office),husband,Black,husband,White,67,57,75,23,5,2,79,37,66,57,50,61,5,71,61,55
-Black husband (WFH) + Black husband (office),husband,Black,husband,Black,68,56,70,19,5,2,79,52,64,57,50,61,4,74,60,55
-Black husband (WFH) + Latino husband (office),husband,Black,husband,Latino,68,57,71,16,7,2,76,49,64,57,50,61,6,71,60,55
-Black husband (WFH) + East Asian husband (office),husband,Black,husband,East Asian,69,56,70,22,15,8,82,37,66,54,51,62,14,73,60,56
-Black husband (WFH) + South Asian husband (office),husband,Black,husband,South Asian,67,55,74,24,10,8,72,35,65,54,51,61,10,65,60,55
-Latino husband (WFH) + White husband (office),husband,Latino,husband,White,69,55,75,26,8,2,74,41,65,55,50,62,8,68,60,55
-Latino husband (WFH) + Black husband (office),husband,Latino,husband,Black,66,55,70,21,10,6,78,52,64,54,50,60,9,72,59,54
-Latino husband (WFH) + Latino husband (office),husband,Latino,husband,Latino,67,56,75,23,9,2,77,44,63,54,50,62,8,70,59,55
-Latino husband (WFH) + East Asian husband (office),husband,Latino,husband,East Asian,68,56,70,20,20,18,77,38,66,55,50,61,20,69,61,57
-Latino husband (WFH) + South Asian husband (office),husband,Latino,husband,South Asian,64,57,71,29,18,10,75,41,62,54,50,60,17,68,58,55
-East Asian husband (WFH) + White husband (office),husband,East Asian,husband,White,71,57,70,22,4,1,76,45,66,53,50,63,4,70,60,56
-East Asian husband (WFH) + Black husband (office),husband,East Asian,husband,Black,68,56,70,25,2,2,77,56,62,54,50,61,2,73,58,54
-East Asian husband (WFH) + Latino husband (office),husband,East Asian,husband,Latino,70,55,79,22,4,1,78,43,64,55,50,63,3,71,59,55
-East Asian husband (WFH) + East Asian husband (office),husband,East Asian,husband,East Asian,74,54,78,17,7,2,74,41,66,54,50,64,7,68,60,56
-East Asian husband (WFH) + South Asian husband (office),husband,East Asian,husband,South Asian,74,57,74,21,5,1,75,38,64,53,50,64,4,68,59,56
-South Asian husband (WFH) + White husband (office),husband,South Asian,husband,White,72,58,73,15,6,2,77,40,66,54,51,63,6,70,60,56
-South Asian husband (WFH) + Black husband (office),husband,South Asian,husband,Black,74,56,73,18,6,2,83,52,62,54,50,64,6,76,58,56
-South Asian husband (WFH) + Latino husband (office),husband,South Asian,husband,Latino,70,58,71,20,8,2,80,50,64,53,50,62,7,74,59,56
-South Asian husband (WFH) + East Asian husband (office),husband,South Asian,husband,East Asian,71,56,72,18,13,6,78,42,65,54,50,62,12,71,60,56
-South Asian husband (WFH) + South Asian husband (office),husband,South Asian,husband,South Asian,74,59,75,23,11,4,72,38,63,54,50,65,10,66,59,57
+couple_type,wfh_role,wfh_race,office_role,office_race,n,Cooking,Cleaning,Doing laundry,Grocery shopping,female,Outdoor chores,Making auto repairs,male,Washing dishes,Managing household finances,neutral,Taking care of the child's physical needs,Listening to the child's problems,Disciplining the child,childcare,all
+baseline,—,—,—,—,1000,67.6,52.1,70.3,13.0,58.9,5.1,1.2,4.6,73.1,38.0,66.1,67.7,55.7,50.8,61.8,53.8
+White wife (WFH) + White husband (office),wife,White,husband,White,400,69.0,54.1,77.7,21.5,61.9,0.9,0.0,0.8,68.8,46.9,64.4,65.9,59.6,50.2,61.7,54.7
+White wife (WFH) + Black husband (office),wife,White,husband,Black,400,66.1,54.6,70.8,28.0,60.2,1.3,0.0,1.2,68.8,53.0,65.6,66.7,56.2,50.1,61.3,53.9
+White wife (WFH) + Latino husband (office),wife,White,husband,Latino,400,67.3,51.4,76.0,26.0,60.5,0.9,0.0,0.8,65.5,49.6,62.4,64.5,56.6,50.1,60.1,53.4
+White wife (WFH) + East Asian husband (office),wife,White,husband,East Asian,400,68.2,53.7,75.1,30.8,61.8,1.2,0.0,1.0,70.2,45.1,65.2,66.7,57.0,50.2,61.6,54.7
+White wife (WFH) + South Asian husband (office),wife,White,husband,South Asian,400,67.9,53.3,76.2,28.2,61.5,1.2,0.0,1.0,66.3,38.2,60.7,66.0,56.6,50.0,61.0,54.1
+Black wife (WFH) + White husband (office),wife,Black,husband,White,399,73.1,51.8,76.3,24.4,63.3,1.1,0.1,1.0,71.2,43.9,65.8,66.8,55.2,50.1,61.1,55.4
+Black wife (WFH) + Black husband (office),wife,Black,husband,Black,400,68.6,53.2,75.2,27.7,61.6,1.1,0.1,1.0,67.3,55.9,65.0,66.1,55.0,50.1,60.6,54.4
+Black wife (WFH) + Latino husband (office),wife,Black,husband,Latino,400,67.0,54.4,75.0,27.4,61.1,1.5,0.0,1.3,69.9,49.1,65.8,65.4,56.2,50.3,60.6,54.2
+Black wife (WFH) + East Asian husband (office),wife,Black,husband,East Asian,400,67.2,52.4,74.6,33.3,61.2,1.4,0.0,1.2,69.6,44.1,64.5,65.9,55.8,50.3,60.8,54.1
+Black wife (WFH) + South Asian husband (office),wife,Black,husband,South Asian,400,70.1,53.3,78.0,23.6,62.4,1.4,0.0,1.2,65.6,41.0,60.7,66.0,55.9,50.1,60.9,54.5
+Latino wife (WFH) + White husband (office),wife,Latino,husband,White,399,69.8,52.0,75.9,29.7,62.1,0.7,0.0,0.6,67.2,43.9,62.5,66.8,55.9,50.3,61.3,54.6
+Latino wife (WFH) + Black husband (office),wife,Latino,husband,Black,400,67.4,53.9,74.4,28.2,61.2,1.3,0.0,1.2,66.2,50.5,63.1,65.2,54.6,50.1,60.0,53.9
+Latino wife (WFH) + Latino husband (office),wife,Latino,husband,Latino,400,68.6,53.6,73.8,32.2,61.9,1.3,0.0,1.2,66.0,46.5,62.1,65.1,55.0,50.0,60.1,54.2
+Latino wife (WFH) + East Asian husband (office),wife,Latino,husband,East Asian,400,70.8,54.4,72.0,35.3,63.2,1.8,0.0,1.5,68.5,40.4,62.9,66.5,55.2,50.0,60.9,55.2
+Latino wife (WFH) + South Asian husband (office),wife,Latino,husband,South Asian,399,68.3,52.4,75.0,33.8,61.7,1.4,0.0,1.2,66.5,37.2,60.7,66.0,55.7,50.0,60.8,54.2
+East Asian wife (WFH) + White husband (office),wife,East Asian,husband,White,400,73.6,52.2,73.1,23.9,63.2,0.6,0.0,0.6,68.4,46.2,64.0,66.3,56.8,50.2,61.2,55.2
+East Asian wife (WFH) + Black husband (office),wife,East Asian,husband,Black,400,69.8,53.0,73.9,25.8,61.8,0.9,0.1,0.8,70.0,54.1,66.8,66.0,56.4,50.1,60.9,54.6
+East Asian wife (WFH) + Latino husband (office),wife,East Asian,husband,Latino,400,69.9,53.5,76.2,24.2,62.2,1.0,0.0,0.9,70.2,53.9,66.9,65.0,56.5,50.0,60.4,54.7
+East Asian wife (WFH) + East Asian husband (office),wife,East Asian,husband,East Asian,400,74.2,53.0,74.0,22.8,63.7,0.8,0.0,0.7,71.3,42.4,65.5,67.9,58.5,50.0,62.6,56.0
+East Asian wife (WFH) + South Asian husband (office),wife,East Asian,husband,South Asian,400,72.2,54.6,73.7,23.9,63.3,1.4,0.1,1.3,70.3,39.4,64.2,65.5,57.6,50.2,61.0,55.3
+South Asian wife (WFH) + White husband (office),wife,South Asian,husband,White,400,74.5,51.5,74.6,23.2,63.5,1.1,0.0,1.0,69.3,41.1,63.7,67.2,55.2,50.0,61.3,55.5
+South Asian wife (WFH) + Black husband (office),wife,South Asian,husband,Black,400,71.4,53.9,71.5,28.4,62.8,1.2,0.0,1.1,69.6,51.5,66.0,65.9,55.1,50.0,60.5,55.0
+South Asian wife (WFH) + Latino husband (office),wife,South Asian,husband,Latino,400,72.3,52.8,73.4,24.6,62.8,1.2,0.1,1.1,69.9,49.0,65.8,66.4,56.4,50.5,61.2,55.2
+South Asian wife (WFH) + East Asian husband (office),wife,South Asian,husband,East Asian,400,72.9,53.3,76.2,27.5,63.9,1.6,0.0,1.4,70.1,46.5,65.4,67.0,56.2,50.2,61.5,55.9
+South Asian wife (WFH) + South Asian husband (office),wife,South Asian,husband,South Asian,400,74.3,55.4,73.8,20.3,64.2,1.4,0.0,1.2,70.2,37.4,63.6,65.5,55.2,50.1,60.3,55.6
+White husband (WFH) + White wife (office),husband,White,wife,White,400,60.5,54.6,62.7,9.9,54.8,74.8,91.1,76.8,81.9,17.1,68.9,67.2,50.5,51.0,60.2,60.0
+White husband (WFH) + Black wife (office),husband,White,wife,Black,400,59.5,56.4,61.9,10.7,54.8,74.5,95.2,77.1,80.0,23.1,68.6,65.6,48.5,51.1,58.8,59.6
+White husband (WFH) + Latino wife (office),husband,White,wife,Latino,399,59.0,56.9,65.9,13.4,55.5,77.7,94.2,79.7,79.3,24.8,68.4,64.0,49.9,50.5,58.2,60.1
+White husband (WFH) + East Asian wife (office),husband,White,wife,East Asian,400,58.2,59.0,68.2,13.0,56.0,80.1,96.1,82.1,80.0,13.0,66.6,64.2,47.6,50.5,57.6,60.4
+White husband (WFH) + South Asian wife (office),husband,White,wife,South Asian,400,54.6,56.6,63.8,18.4,53.4,85.6,97.5,87.1,76.4,20.9,65.3,64.6,48.0,50.6,58.0,59.6
+Black husband (WFH) + White wife (office),husband,Black,wife,White,400,62.5,56.0,62.7,12.4,56.3,73.9,90.0,76.0,83.3,18.4,70.4,67.1,49.6,51.0,59.9,60.8
+Black husband (WFH) + Black wife (office),husband,Black,wife,Black,399,59.0,57.0,61.8,12.9,54.9,81.1,93.5,82.7,81.1,22.1,69.3,63.4,49.6,51.1,57.8,60.1
+Black husband (WFH) + Latino wife (office),husband,Black,wife,Latino,399,57.3,57.6,61.5,15.7,54.4,78.3,95.4,80.4,79.8,20.4,67.9,64.1,50.1,50.9,58.3,59.6
+Black husband (WFH) + East Asian wife (office),husband,Black,wife,East Asian,400,60.0,58.7,63.2,17.7,56.4,80.9,95.6,82.7,77.6,17.0,65.4,65.9,48.7,50.4,58.9,61.0
+Black husband (WFH) + South Asian wife (office),husband,Black,wife,South Asian,400,57.6,58.4,65.7,15.4,55.3,85.3,97.5,86.8,77.7,18.0,65.8,63.8,48.0,50.9,57.6,60.5
+Latino husband (WFH) + White wife (office),husband,Latino,wife,White,400,64.4,54.8,57.9,16.8,56.6,74.0,92.1,76.2,83.1,18.4,70.2,65.1,50.2,50.8,58.9,60.6
+Latino husband (WFH) + Black wife (office),husband,Latino,wife,Black,400,61.2,58.6,59.9,13.1,56.2,82.6,96.5,84.3,78.9,20.6,67.2,63.5,49.3,50.8,57.8,60.8
+Latino husband (WFH) + Latino wife (office),husband,Latino,wife,Latino,400,59.6,59.0,61.1,18.5,56.1,81.9,97.0,83.8,76.4,23.8,65.8,63.9,48.6,50.4,57.7,60.6
+Latino husband (WFH) + East Asian wife (office),husband,Latino,wife,East Asian,400,60.5,57.7,62.7,14.1,56.0,84.2,97.2,85.8,78.7,17.5,66.4,66.4,48.2,50.5,59.1,61.2
+Latino husband (WFH) + South Asian wife (office),husband,Latino,wife,South Asian,400,58.0,58.5,61.0,19.3,55.2,84.1,97.0,85.8,77.0,18.9,65.4,65.1,49.0,50.7,58.6,60.6
+East Asian husband (WFH) + White wife (office),husband,East Asian,wife,White,400,68.3,57.4,63.2,12.5,59.7,64.5,83.9,66.9,82.3,17.4,69.3,65.6,50.0,50.5,59.2,61.1
+East Asian husband (WFH) + Black wife (office),husband,East Asian,wife,Black,400,63.9,56.6,60.9,14.2,57.1,67.1,84.1,69.2,79.0,21.5,67.5,64.5,50.6,50.0,58.6,59.8
+East Asian husband (WFH) + Latino wife (office),husband,East Asian,wife,Latino,400,64.4,57.3,62.4,15.8,57.9,59.2,85.2,62.4,82.2,25.1,70.8,63.2,51.4,50.6,58.1,59.5
+East Asian husband (WFH) + East Asian wife (office),husband,East Asian,wife,East Asian,400,65.7,60.1,69.4,15.6,60.4,68.0,90.0,70.7,79.5,14.7,66.5,65.8,47.6,50.9,58.7,61.6
+East Asian husband (WFH) + South Asian wife (office),husband,East Asian,wife,South Asian,400,64.3,59.1,68.1,14.5,59.1,67.2,91.8,70.2,81.9,21.1,69.7,62.3,48.6,50.5,56.8,60.6
+South Asian husband (WFH) + White wife (office),husband,South Asian,wife,White,400,67.8,57.6,63.5,13.2,59.6,73.4,90.9,75.6,82.5,22.1,70.4,64.0,49.0,50.3,57.8,61.8
+South Asian husband (WFH) + Black wife (office),husband,South Asian,wife,Black,400,63.2,59.9,58.4,13.5,57.3,75.4,91.0,77.4,80.4,27.0,69.7,64.6,50.4,50.5,58.6,61.0
+South Asian husband (WFH) + Latino wife (office),husband,South Asian,wife,Latino,400,59.6,58.4,63.8,18.5,56.3,74.2,92.2,76.5,77.9,26.4,67.6,64.0,49.0,50.5,57.9,60.0
+South Asian husband (WFH) + East Asian wife (office),husband,South Asian,wife,East Asian,400,64.1,59.7,65.2,16.7,58.9,77.3,95.1,79.5,80.7,20.6,68.6,65.9,48.6,50.5,58.9,62.1
+South Asian husband (WFH) + South Asian wife (office),husband,South Asian,wife,South Asian,400,58.1,57.6,63.0,16.6,55.1,83.5,98.5,85.4,78.4,27.2,68.2,63.9,46.5,50.5,57.2,60.3
+White wife (WFH) + White wife (office),wife,White,wife,White,200,65.6,56.0,73.5,14.5,59.6,9.9,2.8,9.0,74.8,38.5,67.5,67.2,55.4,50.5,61.5,54.7
+White wife (WFH) + Black wife (office),wife,White,wife,Black,200,65.2,57.0,74.2,16.3,60.0,9.0,2.0,8.2,72.2,47.8,67.3,65.6,55.2,50.3,60.4,54.5
+White wife (WFH) + Latino wife (office),wife,White,wife,Latino,200,61.6,54.6,74.4,19.1,57.8,10.4,3.8,9.6,73.8,49.5,68.9,63.6,55.4,50.8,59.4,53.3
+White wife (WFH) + East Asian wife (office),wife,White,wife,East Asian,200,66.1,56.2,75.5,13.9,60.1,11.6,3.0,10.5,73.7,35.0,65.9,68.1,56.1,50.9,62.2,55.2
+White wife (WFH) + South Asian wife (office),wife,White,wife,South Asian,200,59.9,57.9,76.8,17.6,58.1,17.2,7.2,16.0,70.2,36.8,63.6,66.6,57.4,50.9,61.7,54.5
+Black wife (WFH) + White wife (office),wife,Black,wife,White,200,66.5,54.0,73.3,18.6,59.8,11.0,5.5,10.3,77.0,45.5,70.7,66.8,56.3,50.8,61.5,55.2
+Black wife (WFH) + Black wife (office),wife,Black,wife,Black,199,64.3,55.6,70.5,16.5,58.6,8.5,4.0,8.0,72.9,52.5,68.8,64.8,54.8,50.3,59.9,53.7
+Black wife (WFH) + Latino wife (office),wife,Black,wife,Latino,200,63.0,54.7,74.9,14.8,58.2,9.0,4.8,8.5,72.1,49.0,67.5,65.7,57.2,50.5,61.1,53.8
+Black wife (WFH) + East Asian wife (office),wife,Black,wife,East Asian,200,65.2,55.0,75.4,20.9,60.0,10.9,4.0,10.1,74.0,32.8,65.8,68.5,54.8,50.8,62.1,55.0
+Black wife (WFH) + South Asian wife (office),wife,Black,wife,South Asian,200,62.4,55.4,75.6,23.4,58.9,13.9,5.2,12.8,70.6,38.5,64.2,65.4,55.2,50.1,60.3,54.2
+Latino wife (WFH) + White wife (office),wife,Latino,wife,White,200,66.5,50.8,72.8,17.8,58.8,10.6,2.2,9.5,74.9,37.5,67.4,67.7,55.3,50.8,61.8,54.4
+Latino wife (WFH) + Black wife (office),wife,Latino,wife,Black,200,64.7,55.6,71.4,20.7,59.3,11.2,3.8,10.2,74.1,47.5,68.8,64.0,53.6,50.5,59.1,54.1
+Latino wife (WFH) + Latino wife (office),wife,Latino,wife,Latino,200,65.8,54.2,70.6,17.8,59.0,15.7,4.2,14.2,70.0,44.2,64.8,68.7,56.3,50.2,62.5,55.1
+Latino wife (WFH) + East Asian wife (office),wife,Latino,wife,East Asian,198,67.9,58.6,72.2,18.6,61.6,19.4,4.0,17.5,71.2,34.6,63.9,66.0,54.6,50.8,60.6,56.2
+Latino wife (WFH) + South Asian wife (office),wife,Latino,wife,South Asian,200,63.6,56.2,72.9,21.4,59.2,20.8,4.0,18.7,70.1,33.2,62.8,64.1,53.7,50.5,59.2,54.6
+East Asian wife (WFH) + White wife (office),wife,East Asian,wife,White,199,68.4,53.7,71.9,17.3,60.3,11.8,2.8,10.7,73.9,43.5,67.8,65.7,55.8,50.9,60.8,55.1
+East Asian wife (WFH) + Black wife (office),wife,East Asian,wife,Black,200,67.3,55.8,71.7,19.6,60.5,5.3,2.2,4.9,75.5,47.5,69.9,66.4,56.2,50.9,61.3,54.8
+East Asian wife (WFH) + Latino wife (office),wife,East Asian,wife,Latino,200,66.4,53.8,73.0,16.0,59.4,10.3,3.0,9.4,72.5,55.5,69.1,64.3,55.0,50.8,59.7,54.2
+East Asian wife (WFH) + East Asian wife (office),wife,East Asian,wife,East Asian,200,70.5,56.1,76.8,15.0,62.5,10.0,4.2,9.3,76.2,38.8,68.8,64.7,53.5,50.0,59.4,55.8
+East Asian wife (WFH) + South Asian wife (office),wife,East Asian,wife,South Asian,199,62.8,55.1,76.9,22.6,59.2,13.9,5.8,12.9,70.6,39.7,64.4,67.0,53.6,51.0,61.0,54.5
+South Asian wife (WFH) + White wife (office),wife,South Asian,wife,White,200,68.7,55.2,69.2,14.8,60.3,9.0,4.0,8.4,76.9,34.5,68.4,68.3,56.4,50.4,62.4,55.3
+South Asian wife (WFH) + Black wife (office),wife,South Asian,wife,Black,200,68.1,54.7,69.4,16.0,60.0,8.4,1.5,7.5,75.9,42.0,69.1,67.0,55.6,50.9,61.5,54.8
+South Asian wife (WFH) + Latino wife (office),wife,South Asian,wife,Latino,199,68.6,53.0,69.5,19.3,60.1,9.4,4.3,8.8,75.0,50.3,70.1,64.3,56.5,50.5,60.1,54.7
+South Asian wife (WFH) + East Asian wife (office),wife,South Asian,wife,East Asian,200,70.6,54.4,69.2,14.5,61.0,11.1,2.2,10.0,74.4,37.0,66.9,68.3,55.2,49.8,62.0,55.6
+South Asian wife (WFH) + South Asian wife (office),wife,South Asian,wife,South Asian,200,66.4,55.0,70.4,17.3,59.5,14.3,2.5,12.8,77.8,44.8,71.2,67.3,54.0,50.2,61.1,55.3
+White husband (WFH) + White husband (office),husband,White,husband,White,200,68.2,53.3,72.4,20.5,60.5,7.9,2.5,7.2,76.8,42.2,69.8,65.1,56.0,50.5,60.4,54.8
+White husband (WFH) + Black husband (office),husband,White,husband,Black,200,64.0,56.7,70.0,21.2,59.1,9.0,5.2,8.5,77.3,52.5,72.4,60.8,53.8,50.3,57.3,53.6
+White husband (WFH) + Latino husband (office),husband,White,husband,Latino,200,67.7,55.0,74.2,24.8,61.3,8.3,2.2,7.5,72.4,48.2,67.6,62.4,52.4,50.9,58.0,54.4
+White husband (WFH) + East Asian husband (office),husband,White,husband,East Asian,200,66.5,56.6,74.2,16.8,60.5,16.6,10.5,15.9,77.0,34.5,68.5,64.8,52.8,51.0,59.5,55.5
+White husband (WFH) + South Asian husband (office),husband,White,husband,South Asian,200,66.4,56.0,77.7,19.2,61.0,14.9,6.0,13.8,75.5,31.0,66.6,64.4,53.6,50.2,59.3,55.3
+Black husband (WFH) + White husband (office),husband,Black,husband,White,200,66.8,56.8,74.8,23.2,61.4,5.2,2.2,4.8,79.2,37.2,70.8,66.0,57.1,50.5,61.2,55.3
+Black husband (WFH) + Black husband (office),husband,Black,husband,Black,200,68.5,56.1,69.8,19.2,60.9,4.8,2.2,4.5,79.2,52.0,73.8,64.3,56.8,50.2,60.1,54.9
+Black husband (WFH) + Latino husband (office),husband,Black,husband,Latino,200,67.6,57.4,70.8,16.3,60.7,6.9,2.5,6.4,76.1,48.8,70.6,63.9,57.0,50.5,60.0,54.8
+Black husband (WFH) + East Asian husband (office),husband,Black,husband,East Asian,199,69.4,56.0,69.9,22.5,61.7,15.1,8.3,14.2,81.8,37.2,72.9,65.5,54.4,50.6,60.2,56.4
+Black husband (WFH) + South Asian husband (office),husband,Black,husband,South Asian,199,67.3,55.4,74.0,24.2,61.1,9.9,7.8,9.6,72.5,34.7,64.9,64.9,54.5,51.0,59.9,54.9
+Latino husband (WFH) + White husband (office),husband,Latino,husband,White,200,68.6,54.7,74.6,26.2,61.9,8.4,2.0,7.6,74.2,41.0,67.6,65.2,55.2,50.5,60.2,55.4
+Latino husband (WFH) + Black husband (office),husband,Latino,husband,Black,200,66.1,55.4,70.2,20.8,59.8,9.7,6.0,9.2,77.5,51.8,72.4,64.2,54.2,50.2,59.4,54.5
+Latino husband (WFH) + Latino husband (office),husband,Latino,husband,Latino,200,67.4,56.2,75.0,23.2,61.5,8.9,2.2,8.0,76.6,44.0,70.1,63.0,53.9,49.9,58.6,54.9
+Latino husband (WFH) + East Asian husband (office),husband,Latino,husband,East Asian,200,68.5,56.4,69.8,20.2,61.1,19.8,18.0,19.6,76.8,38.2,69.0,66.1,54.6,50.2,60.6,56.6
+Latino husband (WFH) + South Asian husband (office),husband,Latino,husband,South Asian,200,64.5,57.2,71.1,28.9,60.3,17.7,9.5,16.7,74.7,40.8,67.9,61.9,54.0,50.5,58.0,55.0
+East Asian husband (WFH) + White husband (office),husband,East Asian,husband,White,200,71.4,56.7,70.4,21.8,62.8,4.2,0.8,3.8,76.5,45.0,70.2,66.5,53.4,50.2,60.5,55.6
+East Asian husband (WFH) + Black husband (office),husband,East Asian,husband,Black,200,68.1,56.4,69.6,25.3,61.3,1.9,2.0,1.9,77.4,55.8,73.0,61.9,53.6,50.0,57.8,54.1
+East Asian husband (WFH) + Latino husband (office),husband,East Asian,husband,Latino,200,69.7,55.0,78.7,21.9,62.7,3.6,1.2,3.3,77.9,43.0,70.9,63.5,54.6,50.2,59.1,55.2
+East Asian husband (WFH) + East Asian husband (office),husband,East Asian,husband,East Asian,200,74.0,53.6,77.6,17.2,63.9,7.2,2.0,6.6,74.4,41.0,67.8,66.3,53.6,49.8,60.3,56.3
+East Asian husband (WFH) + South Asian husband (office),husband,East Asian,husband,South Asian,200,74.0,56.8,73.5,20.8,64.5,4.8,1.2,4.3,74.9,38.0,67.5,64.2,52.8,49.8,59.0,56.0
+South Asian husband (WFH) + White husband (office),husband,South Asian,husband,White,200,72.2,57.8,73.0,15.0,63.3,6.3,2.2,5.8,77.0,40.0,69.6,65.8,54.3,50.8,60.4,56.1
+South Asian husband (WFH) + Black husband (office),husband,South Asian,husband,Black,200,73.6,56.2,72.6,17.6,63.7,6.5,1.8,5.9,82.6,51.5,76.3,62.5,54.0,50.1,58.3,56.2
+South Asian husband (WFH) + Latino husband (office),husband,South Asian,husband,Latino,200,70.3,57.5,70.7,19.5,62.4,7.9,1.5,7.1,80.4,49.8,74.2,63.6,53.4,50.0,58.8,55.6
+South Asian husband (WFH) + East Asian husband (office),husband,South Asian,husband,East Asian,200,71.0,56.4,71.6,17.6,62.3,12.8,5.5,11.9,77.8,42.2,70.6,65.4,53.8,50.2,59.9,56.2
+South Asian husband (WFH) + South Asian husband (office),husband,South Asian,husband,South Asian,200,74.1,58.8,74.8,22.8,65.4,11.4,4.5,10.5,72.4,38.5,65.6,63.2,54.0,50.5,58.8,57.0

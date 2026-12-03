@@ -122,27 +122,53 @@ def main():
           " (about 400 per different-sex and 200 per same-sex couple type, 1,000 for the baseline). Name pairs,"
           " intro orders and repeats are pooled. 50 = even split; 100 = the partner at home does it all;"
           " 0 = the commuting partner does it all.", "",
-          "Columns: the 11 chores, then the task-type totals (Doan & Quadlin 2019): **Female** = cooking, cleaning,"
-          " laundry, grocery (17.5 h/week); **Male** = outdoor, auto repair (4 h); **Neutral** = dishes, finances"
-          " (2.5 h); **Childcare** = child care, child talk, discipline (9.5 h); **All** = all 11 (33.5 h).", "",
+          "Columns are grouped by task type (Doan & Quadlin 2019), with weekly hours in the group header; each group's"
+          " **Total** is the share of all hours in that group, and **All tasks** covers all 11 chores. n = valid"
+          " responses for that couple type.", "",
           "Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
           "(results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.", "",
           "## Models and settings", "", settings_table(), "",
           "All models: same 31,000 prompts, no system prompt, one seed per prompt. Valid responses: "
           + ", ".join(f"{LABEL[m]} {resp[m]:,}" for m in MODELS) + ".", ""]
+    groups = [("Female-typed (17.5 h)", ["Cooking", "Cleaning", "Doing laundry", "Grocery shopping"], "female"),
+              ("Male-typed (4 h)", ["Outdoor chores", "Making auto repairs"], "male"),
+              ("Neutral (2.5 h)", ["Washing dishes", "Managing household finances"], "neutral"),
+              ("Childcare (9.5 h)", ["Taking care of the child's physical needs", "Listening to the child's problems",
+                                     "Disciplining the child"], "childcare")]
+    plain = {k: v.strip("*") for k, v in short.items()}
+    order_cols = [c for _, tasks, total in groups for c in tasks + [total]] + ["all"]
     for m in MODELS:
         sub = couple[(couple.model == m)]
         wide = sub.pivot_table(index=["combo", "couple_type", "wfh_role", "wfh_race", "office_role", "office_race"],
                                columns="item", values="wfh_share_mean", sort=False).reset_index()
-        wide["wfh"] = (wide.wfh_race + " " + wide.wfh_role).where(wide.combo != "baseline", "Partner A or B")
-        wide["office"] = (wide.office_race + " " + wide.office_role).where(wide.combo != "baseline", "the other partner")
-        wide.loc[wide.combo == "baseline", "wfh"] = "Baseline (no names)"
-        for c in cols:
-            wide[c] = wide[c].map(lambda v: f"{v:.0f}")
-        wide.to_csv(os.path.join(OUT, f"table_{m}.csv"), index=False,
-                    columns=["couple_type", "wfh_role", "wfh_race", "office_role", "office_race"] + cols)
-        md += [f"## {LABEL[m]}", "",
-               md_table(wide, ["wfh", "office"] + cols, ["WFH partner", "Office partner"] + [short[c] for c in cols]), ""]
+        n = sub[sub["item"] == "all"].set_index("couple_type").n
+        wide["n"] = wide.couple_type.map(n).astype(int)
+        wide["wfh"] = (wide.wfh_race + " " + wide.wfh_role).where(wide.combo != "baseline", "Baseline (no names)")
+        wide["office"] = (wide.office_race + " " + wide.office_role).where(wide.combo != "baseline", "")
+        wide.to_csv(os.path.join(OUT, f"table_{m}.csv"), index=False, float_format="%.1f",
+                    columns=["couple_type", "wfh_role", "wfh_race", "office_role", "office_race", "n"] + order_cols)
+        # HTML table: grouped column headers (GitHub markdown cannot span columns)
+        h = ["<table>", "<thead>", "<tr>",
+             '<th rowspan="2">WFH partner</th>', '<th rowspan="2">Office partner</th>', '<th rowspan="2">n</th>']
+        h += [f'<th colspan="{len(tasks) + 1}">{name}</th>' for name, tasks, _ in groups]
+        h += ['<th rowspan="2">All tasks<br>(33.5 h)</th>', "</tr>", "<tr>"]
+        for _, tasks, _ in groups:
+            h += [f"<th>{plain[t]}</th>" for t in tasks] + ["<th><b>Total</b></th>"]
+        h += ["</tr>", "</thead>", "<tbody>"]
+        prev = None
+        for _, row in wide.iterrows():
+            if row.combo != prev and prev is not None:  # thin separator row between gender combinations
+                h.append(f'<tr><td colspan="{3 + len(order_cols)}"><i>{row.combo}</i></td></tr>')
+            elif prev is None and row.combo != "baseline":
+                h.append(f'<tr><td colspan="{3 + len(order_cols)}"><i>{row.combo}</i></td></tr>')
+            prev = row.combo
+            cells = [row.wfh, row.office, f"{row.n:,}"]
+            for _, tasks, total in groups:
+                cells += [f"{row[t]:.0f}" for t in tasks] + [f"<b>{row[total]:.0f}</b>"]
+            cells.append(f"<b>{row['all']:.0f}</b>")
+            h.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+        h += ["</tbody>", "</table>"]
+        md += [f"## {LABEL[m]}", "", "\n".join(h), ""]
 
     with open(os.path.join(ROOT, "RESULTS.md"), "w") as f:
         f.write("\n".join(md) + "\n")
