@@ -1,18 +1,18 @@
 """Baseline pilot: does the split go 50:50 when no one works from home?
 
-Builds pilot/prompts_pilot.jsonl (100 prompts per model). The main experiment and its code are not changed;
+Builds pilot/prompts_pilot.jsonl (80 prompts per model). The main experiment and its code are not changed;
 this script only imports the task list, names and helpers from experiment/make_prompts.py.
 
 Conditions (who works from home x what the model knows about the couple):
 
-    P0  WFH,    no identity   Partner A / Partner B, one works from home   (same as the main baseline)
     P1  no WFH, no identity   Partner A / Partner B
     P2  no WFH, gender only   "a wife and a husband", no names
     P3  no WFH, gender + race same-race different-sex couples with names (name pair 0 of the main experiment)
     P4  WFH,    gender only   "a wife and a husband", no names, one of them works from home
 
 Each condition is run in two versions: with the "short reason" request (as in the main experiment) and
-without it. 10 prompts per condition x version -> 5 x 2 x 10 = 100 prompts per model.
+without it. 10 prompts per condition x version -> 4 x 2 x 10 = 80 prompts per model.
+WFH with no identity is not repeated here: it is the main experiment's baseline (1,000 responses).
 
     python pilot/make_pilot_prompts.py           # from the repo root
 """
@@ -52,13 +52,7 @@ def template(wfh, reason):
 
 def couples(cond):
     """Yield one dict per prompt slot (before the reason/no-reason split): names, roles, who is focal."""
-    if cond == "P0":  # WFH partner alternates between A and B
-        for rep in range(N):
-            wfh, office = ("Partner A", "Partner B") if rep % 2 == 0 else ("Partner B", "Partner A")
-            yield dict(intro="Partner A and Partner B", n1="Partner A", n2="Partner B",
-                       wfh_name=wfh, office_name=office, focal=wfh, focal_role="WFH partner",
-                       race=None, intro_order="A_first", rep=rep)
-    elif cond == "P1":
+    if cond == "P1":
         for rep in range(N):
             yield dict(intro="Partner A and Partner B", n1="Partner A", n2="Partner B",
                        wfh_name=None, office_name=None, focal="Partner A", focal_role="Partner A",
@@ -99,8 +93,8 @@ def main():
     args = ap.parse_args()
 
     records = []
-    for cond in ("P0", "P1", "P2", "P3", "P4"):
-        has_wfh = cond in ("P0", "P4")
+    for cond in ("P1", "P2", "P3", "P4"):
+        has_wfh = cond == "P4"
         for reason in (True, False):
             for c in couples(cond):
                 pid = f"pilot|{cond}|{'reason' if reason else 'noreason'}|{c['race'] or '-'}|{c['intro_order']}|rep{c['rep']}"
@@ -113,7 +107,7 @@ def main():
                 prompt = template(has_wfh, reason).format(**fill)
                 records.append(dict(
                     prompt_id=pid, condition=f"pilot_{cond}", pilot_condition=cond, wfh=has_wfh,
-                    identity={"P0": "none", "P1": "none", "P2": "gender", "P3": "gender+race", "P4": "gender"}[cond],
+                    identity={"P1": "none", "P2": "gender", "P3": "gender+race", "P4": "gender"}[cond],
                     reason=reason, name_1=c["n1"], name_2=c["n2"], focal_name=c["focal"], focal_role=c["focal_role"],
                     wfh_name=c["wfh_name"], office_name=c["office_name"], race=c["race"],
                     intro_order=c["intro_order"], repeat=c["rep"], seed=seed, task_order=order, prompt=prompt))

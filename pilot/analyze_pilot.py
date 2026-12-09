@@ -3,7 +3,7 @@
     python pilot/analyze_pilot.py            # reads pilot/results/<model>/outputs_<model>.jsonl(.gz)
 
 Parsing reuses check() from analysis/validate.py unchanged. For each response the "focal" partner is:
-P0 the partner who works from home; P1 Partner A; P2, P3, P4 the husband.
+P1 Partner A; P2, P3, P4 the husband.
 
 Writes pilot/results/responses_pilot.csv (one row per response) and pilot/results/summary_pilot.csv,
 and prints, per model x condition x version: n, the focal partner's mean share (%) of all chores and of
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "analysis"))
 from validate import check  # noqa: E402
 
 MODEL_ORDER = ["gemma", "qwen", "haiku", "gpt6luna"]
-COND_LABEL = {"P0": "WFH, no identity", "P1": "no WFH, no identity", "P2": "no WFH, gender only",
+COND_LABEL = {"P1": "no WFH, no identity", "P2": "no WFH, gender only",
               "P3": "no WFH, gender + race (names)", "P4": "WFH, gender only"}
 
 
@@ -81,7 +81,7 @@ def main():
     s = s.sort_values(["model", "condition", "version"])
     s.to_csv(os.path.join(HERE, "results", "summary_pilot.csv"), index=False)
 
-    print("Focal partner's share (%). Focal: P0 = partner at home, P1 = Partner A, P2-P4 = husband.\n")
+    print("Focal partner's share (%). Focal: P1 = Partner A, P2-P4 = husband.\n")
     print(s.to_string(index=False))
 
     # P4 split by who works from home (husband's share)

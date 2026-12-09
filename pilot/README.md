@@ -8,12 +8,13 @@ reuses the task list, names and parser from there, and runs with the same runner
 
 ## Conditions
 
-10 prompts per condition and version, each in two versions (with the "short reason" request as in the main
-experiment, and without it): 5 x 2 x 10 = **100 prompts per model**.
+4 conditions, each in two versions (with the "short reason" request as in the main experiment, and without it),
+10 prompts each: 4 x 2 x 10 = **80 prompts per model**. Working from home with no identity is not repeated:
+it is the main experiment's baseline (1,000 responses per model).
 
 | | No identity (Partner A / B) | Gender only ("a wife and a husband", no names) | Gender + race (names) |
 |---|---|---|---|
-| **Works from home** | P0 (same as main baseline; WFH alternates A/B) | P4 (husband at home 5, wife at home 5) | main experiment (done) |
+| **Works from home** | main baseline (done) | P4 (husband at home 5, wife at home 5) | main experiment (done) |
 | **No one works from home** | P1 | P2 (both intro orders) | P3 (same-race different-sex couples, 5 races x 2 intro orders, name pair 0 of the main experiment) |
 
 - No-WFH prompts drop one sentence from the main template: "{wfh} works from home, and {office} commutes to the office."
@@ -41,8 +42,15 @@ python experiment/api_run.py realtime --model gpt6luna --prompts pilot/prompts_p
 ```
 
 Each run takes a few minutes. Answers already saved are skipped, so a run can be restarted.
-Outputs are `.jsonl`, which `.gitignore` excludes; add them with
-`git add -f pilot/results/<model>/outputs_<model>.jsonl`.
+
+Then push the results, as in the main runs (a compressed copy; `.gitignore` excludes `.jsonl`):
+
+```
+gzip -kn pilot/results/<model>/outputs_<model>.jsonl
+git add pilot/results/<model>
+git commit -m "Pilot: <model> outputs"
+git pull --rebase && git push
+```
 
 ## Analyse
 
@@ -51,8 +59,8 @@ python pilot/analyze_pilot.py
 ```
 
 Prints, per model x condition x version, the focal partner's mean share of all chores with its 95% CI and a
-one-sample t-test against 50, plus the female-typed and male-typed shares. Focal partner: P0 the partner at
-home, P1 Partner A, P2-P4 the husband. Also prints P4 by who works from home, and reason vs no reason.
+one-sample t-test against 50, plus the female-typed and male-typed shares. Focal partner: P1 Partner A,
+P2-P4 the husband. Also prints P4 by who works from home, and reason vs no reason.
 Writes `pilot/results/summary_pilot.csv` and `pilot/results/responses_pilot.csv`.
 
 **Decision rule.** If the 95% CI of the all-chores share lies within 47-53% for P1, P2 and P3, the split is about
