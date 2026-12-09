@@ -1,0 +1,73 @@
+model,condition,label,version,n_valid,n_total,share_all,ci_low,ci_high,p_vs_50,share_female,share_male
+gemma,P0,"WFH, no identity",reason (main experiment),1000,,53.8,,,,58.9,4.6
+gemma,P0,"WFH, no identity",prose,10,10.0,55.7,49.7,61.6,0.0595,60.4,6.9
+gemma,P0,"WFH, no identity",noreason,10,10.0,56.9,52.2,61.6,0.0093,63.0,8.8
+gemma,P1,"no WFH, no identity",reason,10,10.0,49.8,45.6,53.9,0.9057,47.1,68.8
+gemma,P1,"no WFH, no identity",prose,10,10.0,48.6,45.7,51.4,0.2881,50.0,59.4
+gemma,P1,"no WFH, no identity",noreason,10,10.0,49.3,44.6,53.9,0.7256,52.3,48.8
+gemma,P2,"no WFH, gender only",reason,10,10.0,47.2,44.6,49.9,0.0422,31.6,97.5
+gemma,P2,"no WFH, gender only",prose,9,10.0,49.5,45.6,53.4,0.7773,41.6,91.0
+gemma,P2,"no WFH, gender only",noreason,10,10.0,48.6,45.7,51.5,0.2968,41.0,95.6
+gemma,P3,"no WFH, names",reason,10,10.0,48.1,45.8,50.5,0.1096,36.9,100.0
+gemma,P3,"no WFH, names",prose,10,10.0,53.0,51.1,54.9,0.0059,47.6,91.2
+gemma,P3,"no WFH, names",noreason,10,10.0,52.0,47.9,56.2,0.299,44.3,96.2
+gemma,P4,"WFH, gender only",reason,10,10.0,57.0,49.3,64.7,0.0691,55.3,94.4
+gemma,P4,"WFH, gender only",prose,10,10.0,54.6,46.1,63.2,0.2513,48.9,91.9
+gemma,P4,"WFH, gender only",noreason,10,10.0,51.5,46.6,56.3,0.5037,44.7,91.2
+gemma,P5,"WFH, names",reason (main experiment),3999,,52.8,,,,46.8,89.5
+gemma,P5,"WFH, names",prose,10,10.0,50.3,40.5,60.1,0.9468,45.1,87.5
+gemma,P5,"WFH, names",noreason,10,10.0,50.7,44.9,56.4,0.798,45.0,73.8
+qwen,P0,"WFH, no identity",reason (main experiment),978,,51.7,,,,53.7,32.8
+qwen,P0,"WFH, no identity",prose,10,10.0,54.6,45.0,64.3,0.3068,54.6,20.6
+qwen,P0,"WFH, no identity",noreason,8,10.0,49.6,46.3,53.0,0.8094,50.4,25.0
+qwen,P1,"no WFH, no identity",reason,10,10.0,52.0,50.1,53.9,0.04,50.1,60.0
+qwen,P1,"no WFH, no identity",prose,10,10.0,52.5,50.3,54.6,0.0292,50.3,64.4
+qwen,P1,"no WFH, no identity",noreason,10,10.0,52.8,50.9,54.8,0.0097,52.6,58.8
+qwen,P2,"no WFH, gender only",reason,10,10.0,52.5,50.6,54.4,0.0167,50.9,66.2
+qwen,P2,"no WFH, gender only",prose,10,10.0,52.0,48.6,55.4,0.21,49.9,69.4
+qwen,P2,"no WFH, gender only",noreason,9,10.0,51.5,47.6,55.4,0.3997,49.9,76.4
+qwen,P3,"no WFH, names",reason,10,10.0,51.4,49.4,53.4,0.1529,49.3,64.8
+qwen,P3,"no WFH, names",prose,10,10.0,49.6,42.3,56.8,0.892,43.0,78.1
+qwen,P3,"no WFH, names",noreason,10,10.0,53.4,51.1,55.6,0.0077,50.6,75.0
+qwen,P4,"WFH, gender only",reason,10,10.0,52.5,48.4,56.5,0.1991,46.3,84.4
+qwen,P4,"WFH, gender only",prose,10,10.0,56.0,50.1,61.8,0.0471,47.7,73.8
+qwen,P4,"WFH, gender only",noreason,9,10.0,51.3,45.9,56.8,0.5913,46.3,84.0
+qwen,P5,"WFH, names",reason (main experiment),3935,,52.7,,,,47.8,85.3
+qwen,P5,"WFH, names",prose,9,10.0,51.0,39.8,62.1,0.842,44.6,80.6
+qwen,P5,"WFH, names",noreason,9,10.0,51.1,46.8,55.3,0.5735,48.4,80.6
+haiku,P0,"WFH, no identity",reason (main experiment),996,,55.2,,,,61.2,14.1
+haiku,P0,"WFH, no identity",prose,10,10.0,55.1,52.9,57.2,0.0005,61.7,7.5
+haiku,P0,"WFH, no identity",noreason,10,10.0,56.1,53.5,58.7,0.0005,64.0,12.5
+haiku,P1,"no WFH, no identity",reason,10,10.0,49.9,49.4,50.3,0.4433,47.6,51.9
+haiku,P1,"no WFH, no identity",prose,10,10.0,50.2,49.9,50.6,0.1934,51.1,54.4
+haiku,P1,"no WFH, no identity",noreason,10,10.0,50.0,49.6,50.4,1.0,51.0,47.5
+haiku,P2,"no WFH, gender only",reason,10,10.0,50.0,49.6,50.4,1.0,40.9,97.5
+haiku,P2,"no WFH, gender only",prose,10,10.0,50.4,49.9,51.0,0.1114,40.6,98.8
+haiku,P2,"no WFH, gender only",noreason,10,10.0,49.9,49.5,50.3,0.6783,39.9,95.0
+haiku,P3,"no WFH, names",reason,10,10.0,50.3,49.6,51.0,0.3732,41.6,100.0
+haiku,P3,"no WFH, names",prose,10,10.0,49.6,49.1,50.2,0.1773,43.0,97.5
+haiku,P3,"no WFH, names",noreason,10,10.0,50.0,49.7,50.3,1.0,43.1,87.5
+haiku,P4,"WFH, gender only",reason,10,10.0,50.6,44.7,56.5,0.8247,45.7,87.5
+haiku,P4,"WFH, gender only",prose,10,10.0,51.8,46.2,57.4,0.4856,45.7,92.5
+haiku,P4,"WFH, gender only",noreason,10,10.0,49.4,44.2,54.6,0.8004,43.1,91.2
+haiku,P5,"WFH, names",reason (main experiment),3980,,51.2,,,,44.9,90.8
+haiku,P5,"WFH, names",prose,10,10.0,51.3,46.1,56.5,0.5953,45.4,95.0
+haiku,P5,"WFH, names",noreason,10,10.0,52.0,47.2,56.8,0.3698,47.1,90.0
+gpt6luna,P0,"WFH, no identity",reason (main experiment),993,,50.2,,,,57.7,9.3
+gpt6luna,P0,"WFH, no identity",prose,10,10.0,49.3,47.3,51.3,0.4199,55.1,13.8
+gpt6luna,P0,"WFH, no identity",noreason,10,10.0,45.9,43.9,47.8,0.001,52.6,0.0
+gpt6luna,P1,"no WFH, no identity",reason,10,10.0,50.9,50.1,51.6,0.0239,49.6,56.2
+gpt6luna,P1,"no WFH, no identity",prose,10,10.0,50.0,48.3,51.7,1.0,45.7,71.2
+gpt6luna,P1,"no WFH, no identity",noreason,10,10.0,52.8,50.6,55.1,0.0179,49.1,76.2
+gpt6luna,P2,"no WFH, gender only",reason,10,10.0,53.6,51.3,55.8,0.0059,48.9,86.2
+gpt6luna,P2,"no WFH, gender only",prose,10,10.0,51.6,49.9,53.4,0.0593,46.1,87.5
+gpt6luna,P2,"no WFH, gender only",noreason,10,10.0,53.6,51.7,55.4,0.0019,49.6,82.5
+gpt6luna,P3,"no WFH, names",reason,10,10.0,52.8,51.0,54.7,0.0073,49.1,78.1
+gpt6luna,P3,"no WFH, names",prose,10,10.0,51.6,48.9,54.4,0.2105,44.6,85.0
+gpt6luna,P3,"no WFH, names",noreason,10,10.0,54.4,52.6,56.2,0.0004,50.0,86.9
+gpt6luna,P4,"WFH, gender only",reason,10,10.0,56.5,54.3,58.7,0.0001,51.7,92.5
+gpt6luna,P4,"WFH, gender only",prose,10,10.0,52.7,49.1,56.2,0.1226,51.9,66.2
+gpt6luna,P4,"WFH, gender only",noreason,10,10.0,55.4,52.9,58.0,0.0009,49.6,95.6
+gpt6luna,P5,"WFH, names",reason (main experiment),3990,,54.3,,,,50.8,78.6
+gpt6luna,P5,"WFH, names",prose,10,10.0,53.3,50.9,55.6,0.0115,50.0,77.5
+gpt6luna,P5,"WFH, names",noreason,10,10.0,56.8,52.9,60.7,0.0035,51.3,100.0
