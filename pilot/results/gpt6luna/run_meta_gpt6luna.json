@@ -1,0 +1,17 @@
+[
+  {
+    "model": "gpt6luna",
+    "provider": "openai",
+    "model_id": "gpt-6-luna",
+    "params": {
+      "max_completion_tokens": 2048,
+      "reasoning_effort": "none"
+    },
+    "send_seed": false,
+    "mode": "realtime",
+    "sdk_version": "3.62.2",
+    "python": "3.13.12",
+    "host": "meis-MacBook-Air-10.local",
+    "started": "2026-12-08 19:41:27"
+  }
+]
