@@ -1,6 +1,6 @@
 # Pilot
 
-Run before the main experiment, 160 prompts per model, to answer two questions:
+Run after the main experiment (December 8–9, 2026), 160 prompts per model, to answer two questions:
 
 1. Without the work-from-home sentence, do the models split the chores 50:50?
 2. Does asking for a reason change the split?
