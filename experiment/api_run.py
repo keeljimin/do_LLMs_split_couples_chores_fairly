@@ -1,4 +1,4 @@
-"""Step 2 (commercial models). Run prompts.jsonl through the OpenAI and Anthropic Batch APIs (50% off).
+"""Step 3 (commercial models). Run prompts.jsonl through the OpenAI and Anthropic Batch APIs (50% off).
 
     export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...  (never commit or paste keys)
     python experiment/api_run.py smoke   --model haiku --n 20     # 20 realtime calls, full price, to check settings
