@@ -1,4 +1,4 @@
-"""Descriptive statistics (aggregation only, no tests): who gets how much of each chore.
+"""Step 5b. Descriptive statistics (aggregation only, no tests): who gets how much of each chore.
 
     python analysis/summary.py
 

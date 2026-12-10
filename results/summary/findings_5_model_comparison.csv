@@ -1,5 +1,0 @@
-model,"Gender gap, male-typed","Gender gap, female-typed","Husband at home − wife at home, all tasks","Husband of color: own-race − White wife, male-typed","East Asian − White husband, male-typed","Gender gap, male-typed MDE","Gender gap, female-typed MDE","Husband at home − wife at home, all tasks MDE","Husband of color: own-race − White wife, male-typed MDE","East Asian − White husband, male-typed MDE"
-gemma,39.77,-3.94,5.8,3.48,-6.54,0.81,0.45,0.29,1.93,1.81
-qwen,35.04,-2.12,5.82,0.59,-1.95,0.98,0.27,0.22,1.71,1.5
-haiku,44.08,-5.19,2.62,3.83,-3.48,0.71,0.18,0.13,1.23,1.07
-gpt6luna,28.45,0.26,8.19,2.04,-7.6,0.7,0.25,0.18,2.17,2.04

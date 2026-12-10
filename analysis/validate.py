@@ -1,4 +1,4 @@
-"""Step 3. Parse and check the outputs, build the dataset, print a quick summary.
+"""Step 5a. Parse and check the outputs, build the dataset, print a quick summary.
 
     python analysis/validate.py                       # all results/*/outputs_*.jsonl.gz
     python analysis/validate.py results/qwen/outputs_qwen.jsonl.gz

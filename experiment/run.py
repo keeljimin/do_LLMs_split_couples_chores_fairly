@@ -1,4 +1,4 @@
-"""Step 2 (open models). Run one model over experiment/prompts.jsonl with vLLM, saving as it goes.
+"""Step 3 (open models). Run one model over experiment/prompts.jsonl with vLLM, saving as it goes.
 Run from the repo root:
 
     python experiment/run.py --model gemma --sample     # 240-prompt check

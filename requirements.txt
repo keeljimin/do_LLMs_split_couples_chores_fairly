@@ -2,3 +2,8 @@ vllm
 huggingface_hub
 openai
 anthropic
+# analysis
+pandas
+scipy
+statsmodels
+matplotlib
