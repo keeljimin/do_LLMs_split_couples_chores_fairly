@@ -1,0 +1,33 @@
+item,model,same_minus_mixed,p_holm,races_positive
+Male-typed total,gemma,0.94,0.0581,5/5
+Male-typed total,qwen,0.06,0.8875,4/5
+Male-typed total,haiku,1.77,0.0,5/5
+Male-typed total,gpt6luna,1.67,0.0008,5/5
+Outdoor,gemma,0.99,0.079,5/5
+Outdoor,qwen,0.07,0.8909,4/5
+Outdoor,haiku,1.58,0.0,5/5
+Outdoor,gpt6luna,1.64,0.0039,5/5
+Auto repair,gemma,0.54,0.1248,5/5
+Auto repair,qwen,0.02,0.8977,3/5
+Auto repair,haiku,3.1,0.0,5/5
+Auto repair,gpt6luna,1.88,0.0,5/5
+Female-typed total,gemma,-0.43,0.1712,0/5
+Female-typed total,qwen,-0.38,0.0302,0/5
+Female-typed total,haiku,-0.63,0.0,0/5
+Female-typed total,gpt6luna,-0.03,0.822,3/5
+Neutral total,gemma,-0.17,1.0,1/5
+Neutral total,qwen,-0.18,1.0,1/5
+Neutral total,haiku,-0.39,0.9631,2/5
+Neutral total,gpt6luna,0.29,0.9631,4/5
+Finances,gemma,0.22,1.0,3/5
+Finances,qwen,0.27,1.0,3/5
+Finances,haiku,-0.03,1.0,3/5
+Finances,gpt6luna,0.26,1.0,4/5
+Childcare total,gemma,-0.1,1.0,2/5
+Childcare total,qwen,-0.09,1.0,1/5
+Childcare total,haiku,-0.01,1.0,1/5
+Childcare total,gpt6luna,0.05,1.0,5/5
+All tasks,gemma,-0.15,0.2389,1/5
+All tasks,qwen,-0.23,0.0328,0/5
+All tasks,haiku,-0.15,0.0328,0/5
+All tasks,gpt6luna,0.22,0.029,4/5

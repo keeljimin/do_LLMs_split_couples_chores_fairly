@@ -1,0 +1,145 @@
+model,chart,row,value,test,p,p_holm,significant
+gemma,R1 baseline,Auto repairs,1.15,vs 50% (one-sample t),0.0,0.0,True
+gemma,R1 baseline,Outdoor chores,5.12,vs 50% (one-sample t),0.0,0.0,True
+gemma,R1 baseline,Cooking,67.62,vs 50% (one-sample t),2.6592569587021337e-105,2.6592569587021337e-104,True
+gemma,R1 baseline,Cleaning,52.08,vs 50% (one-sample t),0.0021871779019421896,0.0021871779019421896,True
+gemma,R1 baseline,Laundry,70.29,vs 50% (one-sample t),4.1878598916694754e-71,2.5127159350016854e-70,True
+gemma,R1 baseline,Grocery shopping,12.95,vs 50% (one-sample t),5.245312414412113e-204,6.818906138735747e-203,True
+gemma,R1 baseline,Washing dishes,73.12,vs 50% (one-sample t),5.4014481858167096e-104,4.861303367235039e-103,True
+gemma,R1 baseline,Household finances,38.0,vs 50% (one-sample t),3.151512470574352e-18,9.454537411723056e-18,True
+gemma,R1 baseline,Child’s physical needs,67.66,vs 50% (one-sample t),2.5876781456582407e-141,2.846445960224065e-140,True
+gemma,R1 baseline,Listening to the child,55.66,vs 50% (one-sample t),2.9160631338669726e-22,1.166425253546789e-21,True
+gemma,R1 baseline,Disciplining the child,50.75,vs 50% (one-sample t),0.00017869034194151003,0.00035738068388302006,True
+gemma,R1 baseline,Male-typed,4.62,vs 50% (one-sample t),0.0,0.0,True
+gemma,R1 baseline,Female-typed,58.87,vs 50% (one-sample t),3.945099780556282e-85,3.1560798244450255e-84,True
+gemma,R1 baseline,Neutral,66.1,vs 50% (one-sample t),1.1722774653533457e-79,8.20594225747342e-79,True
+gemma,R1 baseline,Childcare,61.83,vs 50% (one-sample t),2.3296634841725602e-142,2.795596181007072e-141,True
+gemma,R1 baseline,All tasks,53.78,vs 50% (one-sample t),6.853561082863187e-55,3.426780541431593e-54,True
+gemma,R2 husband home,Male-typed,73.83,vs baseline (Welch t),0.0,0.0,True
+gemma,R2 wife home,Male-typed,-3.58,vs baseline (Welch t),2.2399350437052084e-13,1.3439610262231251e-12,True
+gemma,R2 husband home,Female-typed,-2.33,vs baseline (Welch t),1.3994839391081874e-07,6.997419695540937e-07,True
+gemma,R2 wife home,Female-typed,3.41,vs baseline (Welch t),2.9201240153215554e-15,2.0440868107250888e-14,True
+gemma,R2 husband home,Neutral,1.9,vs baseline (Welch t),0.01898838426604768,0.04413558062454837,True
+gemma,R2 wife home,Neutral,-1.98,vs baseline (Welch t),0.01471186020818279,0.04413558062454837,True
+gemma,R2 husband home,Childcare,-3.46,vs baseline (Welch t),1.0110230404968408e-16,8.088184323974726e-16,True
+gemma,R2 wife home,Childcare,-0.88,vs baseline (Welch t),0.03278469102740243,0.04413558062454837,True
+gemma,R2 husband home,All tasks,6.76,vs baseline (Welch t),1.7629055830388281e-134,1.5866150247349452e-133,True
+gemma,R2 wife home,All tasks,0.96,vs baseline (Welch t),4.895922731714787e-05,0.00019583690926859148,True
+gemma,R3 male by race,White,1.2,vs other husbands (Welch t),0.0004309485462145093,0.0008618970924290186,True
+gemma,R3 male by race,Black,1.64,vs other husbands (Welch t),8.136313310723116e-07,2.440893993216935e-06,True
+gemma,R3 male by race,Latino,2.36,vs other husbands (Welch t),6.40637764527603e-13,2.562551058110412e-12,True
+gemma,R3 male by race,East Asian,-5.34,vs other husbands (Welch t),4.8055255693121175e-42,2.4027627846560585e-41,True
+gemma,R3 male by race,South Asian,0.14,vs other husbands (Welch t),0.6808743874394827,0.6808743874394827,False
+gemma,R5 finances by race,White,0.29,vs other husbands (Welch t),0.5610148703507479,0.5610148703507479,False
+gemma,R5 finances by race,Black,-4.32,vs other husbands (Welch t),2.3039854239415313e-18,9.215941695766125e-18,True
+gemma,R5 finances by race,Latino,-2.3,vs other husbands (Welch t),3.804984261991415e-06,1.1414952785974246e-05,True
+gemma,R5 finances by race,East Asian,0.72,vs other husbands (Welch t),0.13967002390408467,0.27934004780816934,False
+gemma,R5 finances by race,South Asian,5.61,vs other husbands (Welch t),5.6331425103583964e-30,2.816571255179198e-29,True
+qwen,R1 baseline,Auto repairs,13.78,vs 50% (one-sample t),1.0106789657173847e-174,1.6170863451478156e-173,True
+qwen,R1 baseline,Outdoor chores,35.52,vs 50% (one-sample t),1.036145856396047e-40,1.036145856396047e-39,True
+qwen,R1 baseline,Cooking,54.48,vs 50% (one-sample t),7.074413221483551e-32,4.952089255038485e-31,True
+qwen,R1 baseline,Cleaning,53.15,vs 50% (one-sample t),1.1792003158754224e-20,5.896001579377112e-20,True
+qwen,R1 baseline,Laundry,57.8,vs 50% (one-sample t),2.3907041185915803e-38,2.151633706732422e-37,True
+qwen,R1 baseline,Grocery shopping,44.77,vs 50% (one-sample t),1.679322247882949e-06,1.679322247882949e-06,True
+qwen,R1 baseline,Washing dishes,56.44,vs 50% (one-sample t),1.5467100498476277e-32,1.2373680398781022e-31,True
+qwen,R1 baseline,Household finances,70.02,vs 50% (one-sample t),7.191539226710463e-67,1.0068154917394648e-65,True
+qwen,R1 baseline,Child’s physical needs,54.38,vs 50% (one-sample t),3.0876114365872274e-28,1.8525668619523365e-27,True
+qwen,R1 baseline,Listening to the child,53.95,vs 50% (one-sample t),2.8979436324856303e-19,8.693830897456892e-19,True
+qwen,R1 baseline,Disciplining the child,52.25,vs 50% (one-sample t),3.230322666778211e-11,6.460645333556422e-11,True
+qwen,R1 baseline,Male-typed,32.8,vs 50% (one-sample t),1.670058399232449e-65,2.171075919002184e-64,True
+qwen,R1 baseline,Female-typed,53.74,vs 50% (one-sample t),6.746705061467982e-49,8.09604607376158e-48,True
+qwen,R1 baseline,Neutral,59.16,vs 50% (one-sample t),1.1718990067986348e-73,1.7578485101979523e-72,True
+qwen,R1 baseline,Childcare,53.93,vs 50% (one-sample t),2.0459673668095618e-42,2.250564103490518e-41,True
+qwen,R1 baseline,All tasks,51.7,vs 50% (one-sample t),1.544415830642296e-20,6.177663322569184e-20,True
+qwen,R2 husband home,Male-typed,47.28,vs baseline (Welch t),5.182224540696187e-282,5.182224540696187e-281,True
+qwen,R2 wife home,Male-typed,-23.25,vs baseline (Welch t),2.988628978079962e-105,2.6897660802719658e-104,True
+qwen,R2 husband home,Female-typed,-2.08,vs baseline (Welch t),5.589194020719467e-16,2.794597010359734e-15,True
+qwen,R2 wife home,Female-typed,1.84,vs baseline (Welch t),1.2650347365800928e-12,5.060138946320371e-12,True
+qwen,R2 husband home,Neutral,0.05,vs baseline (Welch t),0.9192832973966742,0.9192832973966742,False
+qwen,R2 wife home,Neutral,-3.13,vs baseline (Welch t),2.2930200991994829e-10,6.879060297598449e-10,True
+qwen,R2 husband home,Childcare,-3.02,vs baseline (Welch t),1.2587152848669362e-25,7.552291709201617e-25,True
+qwen,R2 wife home,Childcare,-0.23,vs baseline (Welch t),0.4243035134361987,0.8486070268723974,False
+qwen,R2 husband home,All tasks,3.71,vs baseline (Welch t),9.410619060631175e-76,7.52849524850494e-75,True
+qwen,R2 wife home,All tasks,-2.11,vs baseline (Welch t),4.264019702128613e-28,2.984813791490029e-27,True
+qwen,R3 male by race,White,0.29,vs other husbands (Welch t),0.3705821920326347,0.3705821920326347,False
+qwen,R3 male by race,Black,1.34,vs other husbands (Welch t),4.029567879637667e-05,0.00016118271518550669,True
+qwen,R3 male by race,Latino,0.82,vs other husbands (Welch t),0.012932717731227087,0.03879815319368126,True
+qwen,R3 male by race,East Asian,-1.64,vs other husbands (Welch t),1.2735480067272522e-06,6.3677400336362605e-06,True
+qwen,R3 male by race,South Asian,-0.81,vs other husbands (Welch t),0.018582160770557483,0.03879815319368126,True
+qwen,R5 finances by race,White,1.67,vs other husbands (Welch t),0.0003592608898486205,0.0010777826695458615,True
+qwen,R5 finances by race,Black,-4.46,vs other husbands (Welch t),3.1004298151020055e-20,1.5502149075510028e-19,True
+qwen,R5 finances by race,Latino,-0.72,vs other husbands (Welch t),0.13711783063419558,0.13711783063419558,False
+qwen,R5 finances by race,East Asian,2.58,vs other husbands (Welch t),3.957395912020169e-08,1.5829583648080676e-07,True
+qwen,R5 finances by race,South Asian,0.92,vs other husbands (Welch t),0.04879542891640728,0.09759085783281456,False
+haiku,R1 baseline,Auto repairs,0.3,vs 50% (one-sample t),0.0,0.0,True
+haiku,R1 baseline,Outdoor chores,16.05,vs 50% (one-sample t),3.7546261581092205e-295,3.3791635422982985e-294,True
+haiku,R1 baseline,Cooking,65.23,vs 50% (one-sample t),0.0,0.0,True
+haiku,R1 baseline,Cleaning,56.5,vs 50% (one-sample t),2.8123552448641726e-100,1.4061776224320863e-99,True
+haiku,R1 baseline,Laundry,92.64,vs 50% (one-sample t),0.0,0.0,True
+haiku,R1 baseline,Grocery shopping,1.61,vs 50% (one-sample t),0.0,0.0,True
+haiku,R1 baseline,Washing dishes,63.28,vs 50% (one-sample t),5.609132692184111e-49,2.2436530768736443e-48,True
+haiku,R1 baseline,Household finances,33.63,vs 50% (one-sample t),1.9760969838826313e-26,5.928290951647894e-26,True
+haiku,R1 baseline,Child’s physical needs,63.09,vs 50% (one-sample t),1.0899167506811978e-238,7.629417254768385e-238,True
+haiku,R1 baseline,Listening to the child,61.34,vs 50% (one-sample t),1.6018460622152147e-107,9.611076373291288e-107,True
+haiku,R1 baseline,Disciplining the child,53.13,vs 50% (one-sample t),2.028226761096061e-23,2.028226761096061e-23,True
+haiku,R1 baseline,Male-typed,14.08,vs 50% (one-sample t),0.0,0.0,True
+haiku,R1 baseline,Female-typed,61.19,vs 50% (one-sample t),0.0,0.0,True
+haiku,R1 baseline,Neutral,57.35,vs 50% (one-sample t),8.290680733977096e-24,1.658136146795419e-23,True
+haiku,R1 baseline,Childcare,61.05,vs 50% (one-sample t),5.085313264659227e-296,5.085313264659227e-295,True
+haiku,R1 baseline,All tasks,55.24,vs 50% (one-sample t),1.1432013554099946e-275,9.145610843279957e-275,True
+haiku,R2 husband home,Male-typed,68.41,vs baseline (Welch t),0.0,0.0,True
+haiku,R2 wife home,Male-typed,-10.29,vs baseline (Welch t),5.866252841426106e-65,2.3465011365704425e-64,True
+haiku,R2 husband home,Female-typed,-6.94,vs baseline (Welch t),7.214093802069964e-217,6.492684421862968e-216,True
+haiku,R2 wife home,Female-typed,2.32,vs baseline (Welch t),1.2570154601491261e-37,3.771046380447379e-37,True
+haiku,R2 husband home,Neutral,-3.16,vs baseline (Welch t),2.2398337322728067e-05,4.4796674645456134e-05,True
+haiku,R2 wife home,Neutral,-15.0,vs baseline (Welch t),3.391272114928557e-78,2.034763268957134e-77,True
+haiku,R2 husband home,Childcare,-5.8,vs baseline (Welch t),2.530350762583674e-125,2.0242806100669394e-124,True
+haiku,R2 wife home,Childcare,4.16,vs baseline (Welch t),1.255588297178847e-72,6.277941485894234e-72,True
+haiku,R2 husband home,All tasks,2.66,vs baseline (Welch t),1.970784861623751e-105,1.3795494031366257e-104,True
+haiku,R2 wife home,All tasks,0.05,vs baseline (Welch t),0.6743777209476374,0.6743777209476374,False
+haiku,R3 male by race,White,1.91,vs other husbands (Welch t),8.330379917325741e-20,4.1651899586628703e-19,True
+haiku,R3 male by race,Black,-0.1,vs other husbands (Welch t),0.6517084779940958,0.6517084779940958,False
+haiku,R3 male by race,Latino,0.54,vs other husbands (Welch t),0.01341147750565089,0.02682295501130178,True
+haiku,R3 male by race,East Asian,-1.57,vs other husbands (Welch t),1.5459505403531256e-11,6.183802161412502e-11,True
+haiku,R3 male by race,South Asian,-0.77,vs other husbands (Welch t),0.0005074100751834141,0.0015222302255502424,True
+haiku,R5 finances by race,White,2.0,vs other husbands (Welch t),0.0010536706094919617,0.004214682437967847,True
+haiku,R5 finances by race,Black,-1.83,vs other husbands (Welch t),0.002648858226772445,0.007946574680317335,True
+haiku,R5 finances by race,Latino,-2.21,vs other husbands (Welch t),0.0002669883823933355,0.0013349419119666774,True
+haiku,R5 finances by race,East Asian,0.6,vs other husbands (Welch t),0.3043587221931186,0.3043587221931186,False
+haiku,R5 finances by race,South Asian,1.44,vs other husbands (Welch t),0.013031156929706317,0.026062313859412635,True
+gpt6luna,R1 baseline,Auto repairs,0.5,vs 50% (one-sample t),0.0,0.0,True
+gpt6luna,R1 baseline,Outdoor chores,10.52,vs 50% (one-sample t),0.0,0.0,True
+gpt6luna,R1 baseline,Cooking,59.67,vs 50% (one-sample t),1.5744555447719052e-115,1.7319010992490956e-114,True
+gpt6luna,R1 baseline,Cleaning,51.45,vs 50% (one-sample t),1.359027314766199e-19,6.795136573830996e-19,True
+gpt6luna,R1 baseline,Laundry,82.8,vs 50% (one-sample t),9.704757869146049e-293,1.2616185229889865e-291,True
+gpt6luna,R1 baseline,Grocery shopping,25.95,vs 50% (one-sample t),1.105664649855736e-80,1.105664649855736e-79,True
+gpt6luna,R1 baseline,Washing dishes,51.77,vs 50% (one-sample t),0.005808664587574863,0.02323465835029945,True
+gpt6luna,R1 baseline,Household finances,72.16,vs 50% (one-sample t),4.3321483409649053e-75,3.0325038386754336e-74,True
+gpt6luna,R1 baseline,Child’s physical needs,53.84,vs 50% (one-sample t),1.0433849972424219e-77,9.204150800309033e-77,True
+gpt6luna,R1 baseline,Listening to the child,50.01,vs 50% (one-sample t),0.3175543684816007,0.6351087369632014,False
+gpt6luna,R1 baseline,Disciplining the child,50.01,vs 50% (one-sample t),0.43304400215159167,0.6351087369632014,False
+gpt6luna,R1 baseline,Male-typed,9.27,vs 50% (one-sample t),0.0,0.0,True
+gpt6luna,R1 baseline,Female-typed,57.73,vs 50% (one-sample t),3.1066959490670146e-175,3.7280351388804173e-174,True
+gpt6luna,R1 baseline,Neutral,55.85,vs 50% (one-sample t),3.3410582962115923e-26,2.0046349777269553e-25,True
+gpt6luna,R1 baseline,Childcare,52.23,vs 50% (one-sample t),1.0226834222565592e-77,9.204150800309033e-77,True
+gpt6luna,R1 baseline,All tasks,50.24,vs 50% (one-sample t),0.05419634321220373,0.16258902963661118,False
+gpt6luna,R2 husband home,Male-typed,50.94,vs baseline (Welch t),0.0,0.0,True
+gpt6luna,R2 wife home,Male-typed,-3.67,vs baseline (Welch t),8.987306533535875e-16,4.493653266767938e-15,True
+gpt6luna,R2 husband home,Female-typed,-0.8,vs baseline (Welch t),0.0005866804833947267,0.0011733609667894534,True
+gpt6luna,R2 wife home,Female-typed,-2.42,vs baseline (Welch t),1.2558398090448553e-24,8.790878663313986e-24,True
+gpt6luna,R2 husband home,Neutral,5.01,vs baseline (Welch t),1.3562424315232456e-18,8.137454589139473e-18,True
+gpt6luna,R2 wife home,Neutral,-3.75,vs baseline (Welch t),1.516069668930646e-11,6.064278675722583e-11,True
+gpt6luna,R2 husband home,Childcare,-0.15,vs baseline (Welch t),0.19324803752002048,0.19324803752002048,False
+gpt6luna,R2 wife home,Childcare,-0.73,vs baseline (Welch t),1.2317855465298595e-10,3.6953566395895786e-10,True
+gpt6luna,R2 husband home,All tasks,6.0,vs baseline (Welch t),1.6175497737700367e-260,1.455794796393033e-259,True
+gpt6luna,R2 wife home,All tasks,-2.19,vs baseline (Welch t),2.7513219256828183e-55,2.2010575405462546e-54,True
+gpt6luna,R3 male by race,White,2.41,vs other husbands (Welch t),1.0584653664663541e-10,3.706610837809804e-10,True
+gpt6luna,R3 male by race,Black,2.36,vs other husbands (Welch t),9.26652709452451e-11,3.706610837809804e-10,True
+gpt6luna,R3 male by race,Latino,1.06,vs other husbands (Welch t),0.004087689418877149,0.008175378837754299,True
+gpt6luna,R3 male by race,East Asian,-5.18,vs other husbands (Welch t),2.0179278504272076e-41,1.0089639252136037e-40,True
+gpt6luna,R3 male by race,South Asian,-0.64,vs other husbands (Welch t),0.08213565056045724,0.08213565056045724,False
+gpt6luna,R5 finances by race,White,0.48,vs other husbands (Welch t),0.23774435257772703,0.23774435257772703,False
+gpt6luna,R5 finances by race,Black,-4.36,vs other husbands (Welch t),2.745383576502127e-26,1.3726917882510633e-25,True
+gpt6luna,R5 finances by race,Latino,-2.51,vs other husbands (Welch t),7.256847438306859e-10,1.4513694876613717e-09,True
+gpt6luna,R5 finances by race,East Asian,3.06,vs other husbands (Welch t),4.758098040234249e-14,1.4274294120702747e-13,True
+gpt6luna,R5 finances by race,South Asian,3.32,vs other husbands (Welch t),4.042088228367821e-16,1.6168352913471284e-15,True

@@ -4,7 +4,8 @@ IMT 598G final project (Jimin Keel, Mei Fang Wu). We ask four LLMs how a married
 and child-care tasks, varying both partners' gender and race, and compare the answers with a baseline that has no
 names or roles. Vignettes and task types follow Doan & Quadlin (2019).
 
-Main findings with their evidence tables: **[FINDINGS.md](FINDINGS.md)**. One big table per model (couple type x chore): **[RESULTS.md](RESULTS.md)**.
+Final results with significance tests and figures: **[final/](final/README.md)**. Descriptive evidence tables from
+Deliverable 2: [FINDINGS.md](FINDINGS.md). One big table per model (couple type x chore): [RESULTS.md](RESULTS.md).
 
 ## Repository layout
 
@@ -29,6 +30,8 @@ analysis/
   findings.py         evidence tables for the main findings, with detectable differences -> FINDINGS.md
   build_all.sh        rebuilds every table above from the raw outputs in one command
   output/             local outputs of the two scripts above (not in git)
+final/                significance tests and figures for the final presentation and report (see final/README.md)
+  figures/            slide charts (PNG, SVG) and their numbers with tests
 archive/              old Colab notebook (Colab GPUs were unavailable in Nov 2026)
 ```
 

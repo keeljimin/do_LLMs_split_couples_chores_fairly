@@ -122,6 +122,12 @@ def main():
           " difference and the **MDE**: the smallest difference the current n can detect with 80% power at"
           " alpha = .05 (MDE = 2.80 x SE, responses treated as independent). A difference larger than its MDE is one"
           " the design is powered to detect; formal tests (Doan & Quadlin-style fractional logit) come later.", "",
+          "> **Status (December 2026).** These tables were written for Deliverable 2 and are descriptive."
+          " The final analysis, with significance tests, is in [final/](final/README.md)."
+          " Finding 3 did not hold up there: with Welch t-tests and Holm correction most own-race-wife vs White-wife"
+          " comparisons were not significant (see `final/verify_d2.csv`). The final result on race pairing is that"
+          " same-race couples get a slightly more traditional split in Claude Haiku 5.5 and GPT-6 Luna"
+          " (`final/same_race_couples.py`).", "",
           "Detailed tables by couple type: [RESULTS.md](RESULTS.md). Rebuild everything from the raw model outputs"
           " with `bash analysis/build_all.sh`.", ""]
 
@@ -211,7 +217,7 @@ def main():
     save("2_gender_gap_by_task", rec)
 
     # ---------------- Finding 3 (relational)
-    md += ["## 3. Relational race x gender: husbands of color get a less traditional split with a White wife (clearest in Haiku and Gemma)", "",
+    md += ["## 3. Relational race x gender: husbands of color get a less traditional split with a White wife (not robust: see the status note above)", "",
            "Husband's share (%) in husband-wife couples, both positions (at home / commuting) pooled. A more"
            " traditional split = higher on male-typed and lower on female-typed chores. Rows compare the same"
            " husbands with different wives.", ""]
