@@ -66,6 +66,24 @@ def welch(a, b):
     return a.mean() - b.mean(), stats.ttest_ind(a, b, equal_var=False).pvalue
 
 
+def welch_ci(a, b, level=0.95):
+    """Confidence interval for the difference of means a - b (Welch-Satterthwaite degrees of freedom)."""
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    a = a[~np.isnan(a)]; b = b[~np.isnan(b)]
+    va, vb = a.var(ddof=1) / len(a), b.var(ddof=1) / len(b)
+    df = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
+    half = stats.t.ppf(0.5 + level / 2, df) * np.sqrt(va + vb)
+    d = a.mean() - b.mean()
+    return d - half, d + half
+
+
+def mean_ci(a, level=0.95):
+    """Confidence interval for a mean (t distribution)."""
+    a = np.asarray(a, float); a = a[~np.isnan(a)]
+    half = stats.t.ppf(0.5 + level / 2, len(a) - 1) * a.std(ddof=1) / np.sqrt(len(a))
+    return a.mean() - half, a.mean() + half
+
+
 def holm(ps):
     """Holm-adjusted p-values."""
     ps = np.asarray(ps, float); order = np.argsort(ps); m = len(ps)
