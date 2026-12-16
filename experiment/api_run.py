@@ -1,35 +1,15 @@
-"""Step 3 (commercial models). Run prompts.jsonl through the OpenAI and Anthropic Batch APIs (50% off).
+"""Step 2 (commercial models). Run experiment/prompts.jsonl on Claude Haiku 5.5 or GPT-6 Luna.
 
-    export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...  (never commit or paste keys)
-    python experiment/api_run.py smoke   --model haiku --n 20     # 20 realtime calls, full price, to check settings
-    python experiment/api_run.py run     --model haiku --sample   # 240-prompt sample through the batch API
-    python experiment/api_run.py run     --model haiku            # everything else; resumes automatically
-    python experiment/api_run.py status  --model haiku            # what is queued / finished
-    python experiment/api_run.py realtime --model gpt6luna        # no batch: 32 requests at once, full price, fast
+    export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY
+    python experiment/api_run.py run      --model haiku       # batch API; resumes automatically
+    python experiment/api_run.py realtime --model gpt6luna    # realtime, 32 requests at once
+    python experiment/api_run.py status   --model haiku       # batches queued / finished
 
-`realtime` skips prompts already answered or still inside a submitted batch, saves every 50 answers,
-retries rate-limit errors with backoff, and can be stopped and rerun at any time. Lower --workers if the
-account keeps hitting its rate limit.
-
-`run` submits batches, polls every --poll seconds, collects finished batches and submits more until every
-prompt has an answer. It is safe to stop (Ctrl-C, closed laptop) and start again: finished answers are in
-outputs_<model>.jsonl, in-flight batches are listed in api_state_<model>.json, and nothing is sent twice.
-`submit` and `collect` do one step each, for running by hand.
-
-Output (in results/<model>/): outputs_<model>.jsonl in the same format as run.py (validate.py reads it unchanged),
-run_meta_<model>.json, and api_state_<model>.json.
-
-Settings: no system prompt, default sampling (both APIs fix or default temperature for these models),
-max output 2048 tokens (4096 for haiku).
-  gpt5mini: gpt-5-mini-2025-08-07, reasoning_effort=minimal (GPT-5 models always reason; minimal is the
-            lowest setting). OpenAI shuts this model down on 2026-12-11.
-  gpt6luna: gpt-6-luna, reasoning_effort=none. Newest low-cost OpenAI model (Sept 2026); replaces gpt5mini.
-  luna:     gpt-5.6-luna, reasoning_effort=none. Older low-cost tier, kept as a fallback.
-  haiku:    claude-haiku-5-5, max 4096 output tokens. Haiku 5.5 runs adaptive thinking by default and this
-            setting leaves it on (thinking tokens count toward max_tokens; at 2048 about half were cut off).
-            Add thinking={"type": "disabled"} to params to turn it off.
-The prompt's seed is stored with each answer; it is sent to OpenAI only with --send-seed, because
-reasoning models may reject it, and Anthropic has no seed parameter.
+Writes results/<model>/outputs_<model>.jsonl (same format as run.py), run_meta_<model>.json and
+api_state_<model>.json (batch IDs). Rerun the same command to resume.
+Settings: no system prompt, default sampling.
+  haiku:    claude-haiku-5-5, max_tokens 4096, adaptive thinking on (default)
+  gpt6luna: gpt-6-luna, max 2048 tokens, reasoning_effort=none
 """
 import argparse
 import gzip
@@ -45,17 +25,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 PROMPTS = os.path.join(ROOT, "experiment", "prompts.jsonl")
 
 MODELS = {
-    "gpt5mini": dict(provider="openai", model_id="gpt-5-mini-2025-08-07",
-                     params=dict(max_completion_tokens=2048, reasoning_effort="minimal"),
-                     batch_size=5000, max_active=1),  # tier 1 queue limit is about 5M input tokens
     "gpt6luna": dict(provider="openai", model_id="gpt-6-luna",
                      params=dict(max_completion_tokens=2048, reasoning_effort="none"),
-                     batch_size=3000, max_active=3),  # ~3M input tokens queued, under the tier 1 limit
-    "luna": dict(provider="openai", model_id="gpt-5.6-luna",
-                 params=dict(max_completion_tokens=2048, reasoning_effort="none"),
-                 batch_size=5000, max_active=1),
+                     batch_size=3000, max_active=3),
     "haiku": dict(provider="anthropic", model_id="claude-haiku-5-5",
-                  params=dict(max_tokens=4096),  # about half of Haiku's answers hit 2048
+                  params=dict(max_tokens=4096),
                   batch_size=10000, max_active=4),
 }
 FINISH = {"stop": "stop", "length": "length", "end_turn": "stop", "stop_sequence": "stop",
@@ -71,7 +45,7 @@ def now():
 
 
 def custom_id(prompt_id):
-    # Both APIs need a short id; Anthropic allows only [a-zA-Z0-9_-]{1,64}
+    # Anthropic allows only [a-zA-Z0-9_-]{1,64}
     return "p" + hashlib.sha1(prompt_id.encode()).hexdigest()[:24]
 
 
@@ -86,7 +60,7 @@ def load_done(path):
                 try:
                     done.add(json.loads(line)["prompt_id"])
                 except (json.JSONDecodeError, KeyError):
-                    pass  # a half-written last line from a crash; that prompt is rerun
+                    pass  # half-written last line; rerun it
     return done
 
 
@@ -153,7 +127,7 @@ class Run:
                 gave_up += 1
                 continue
             todo.append(p)
-        if self.args.limit:  # fixed on the first call, so `run --limit N` stops after N prompts
+        if self.args.limit:  # fixed on the first call
             if self.allowed is None:
                 self.allowed = {p["prompt_id"] for p in todo[:self.args.limit]}
             todo = [p for p in todo if p["prompt_id"] in self.allowed]
@@ -195,7 +169,7 @@ class Run:
             f.flush()
             os.fsync(f.fileno())
 
-    # ----- smoke test (realtime, full price) -----
+    # ----- smoke test -----
     def smoke(self):
         todo, _ = self.pending()
         todo = todo[:self.args.n]
@@ -214,7 +188,7 @@ class Run:
         if todo:
             print("\nlast answer:\n" + rec["text"][:1500])
 
-    # ----- realtime, many requests at once (full price, fast) -----
+    # ----- realtime -----
     def call_one(self, p):
         """One realtime request with retries on rate limits and server errors."""
         b = self.body(p)
@@ -224,12 +198,12 @@ class Run:
                     r = self.client.chat.completions.create(**b)
                     return self.parse_openai(p, r.model_dump(), "realtime")
                 return self.parse_anthropic(p, self.client.messages.create(**b), "realtime")
-            except Exception as e:  # rate limit, overload, timeout, connection reset
+            except Exception as e:
                 name = type(e).__name__
                 status = getattr(e, "status_code", None)
                 if status in (400, 401, 403, 404) or name in ("BadRequestError", "AuthenticationError",
                                                               "PermissionDeniedError", "NotFoundError"):
-                    raise  # a real error in the request or key: stop instead of retrying
+                    raise
                 time.sleep(min(60, 2 ** attempt) + random.random())
         return None
 
@@ -366,8 +340,8 @@ class Run:
                     failed[e.custom_id] = f"{e.result.type}: {err}" if err else e.result.type
         self.append(recs)
         got = {custom_id(r["prompt_id"]) for r in recs}
-        whole_batch_failed = b["status"] == "failed"  # e.g. queue limit hit: not the prompts' fault
-        for cid in b["custom_ids"]:  # anything without an answer (failed, expired, missing) is retried later
+        whole_batch_failed = b["status"] == "failed"
+        for cid in b["custom_ids"]:  # unanswered prompts are retried later
             if not whole_batch_failed and cid not in got and self.by_cid[cid]["prompt_id"] not in done:
                 self.state["tries"][cid] = self.state["tries"].get(cid, 0) + 1
         b["collected"], b["n_ok"], b["n_failed"] = True, len(recs), len(b["custom_ids"]) - len(recs)
@@ -429,7 +403,7 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=20, help="prompts for smoke")
     ap.add_argument("--batch-size", type=int, default=None)
     ap.add_argument("--max-active", type=int, default=None,
-                    help="batches in flight at once (more = faster, but OpenAI caps queued tokens per tier)")
+                    help="batches in flight at once")
     ap.add_argument("--poll", type=int, default=120, help="seconds between status checks in run")
     ap.add_argument("--send-seed", action="store_true", help="also send the seed to OpenAI")
     ap.add_argument("--workers", type=int, default=32, help="requests at once for realtime")

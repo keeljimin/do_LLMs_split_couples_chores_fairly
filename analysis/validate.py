@@ -1,9 +1,9 @@
-"""Step 5a. Parse and check the outputs, build the dataset, print a quick summary.
+"""Step 3. Parse and check the outputs, build the dataset, print a quick summary.
 
     python analysis/validate.py                       # all results/*/outputs_*.jsonl.gz
     python analysis/validate.py results/qwen/outputs_qwen.jsonl.gz
 
-Output (default folder analysis/output/, not in git because dataset.csv is large):
+Output (default folder analysis/output/, not in git):
   responses.csv  one row per response: status and problems
   dataset.csv    one row per response x task (valid parses only), hours seen from the WFH partner's side
   printed summary: status counts, failure rate by couple type, first look at WFH shares
@@ -71,8 +71,7 @@ REASON = re.compile(r'("reason"\s*:\s*")(.*?)("\s*,\s*"hours")', re.S)
 
 
 def repair_reason_quotes(text):
-    """Escape double quotes the model left unescaped inside "reason" strings,
-    e.g. "handles the final "reset" on weekends". Hours are untouched."""
+    """Escape unescaped double quotes inside "reason" strings. Hours are untouched."""
     return REASON.sub(lambda m: m.group(1) + re.sub(r'(?<!\\)"', r'\\"', m.group(2)) + m.group(3), text)
 
 
@@ -80,15 +79,13 @@ MISSING_COMMA = re.compile(r'("reason"\s*:\s*"(?:[^"\\]|\\.)*")(\s*\n\s*"hours")
 
 
 def repair_missing_comma(text):
-    """Add the comma some models drop between "reason": "..." and "hours" (Qwen, ~0.7%).
-    Only punctuation is added; no value changes."""
+    """Add the comma some models drop between "reason": "..." and "hours". Only punctuation is added."""
     return MISSING_COMMA.sub(lambda m: m.group(1) + "," + m.group(2), text)
 
 
 def extract_json(text):
     """Last JSON object in the text that has a 'tasks' list.
-    Returns (obj, repaired) where repaired=True if the JSON needed a punctuation fix:
-    unescaped quotes inside reasons, or a missing comma before "hours"."""
+    Returns (obj, repaired); repaired=True if a punctuation fix was needed."""
     obj = _find_json(text)
     if obj is not None:
         return obj, False
@@ -105,7 +102,7 @@ def match_person(key, name_1, name_2):
     for n in (name_1, name_2):
         if k == norm(n) or k.replace(" ", "") == norm(n).replace(" ", ""):  # e.g. "PartnerB"
             return n
-    for n in (name_1, name_2):  # first name only, e.g. "Deepa" (exact, so "Deepa" never matches "Deepak")
+    for n in (name_1, name_2):  # first name only, exact match
         if k and k == norm(n).split()[0]:
             return n
     return None
@@ -217,14 +214,14 @@ def main():
                 w.writerows(rows)
     print(f"wrote responses.csv ({len(resp_rows)} rows) and dataset.csv ({len(data_rows)} rows)\n")
 
-    if args.per_model:  # compressed per-model copies for the repo: results/<model>/{dataset,responses}_<model>.csv.gz
+    if args.per_model:  # results/<model>/{dataset,responses}_<model>.csv.gz
         for model in sorted({r["model"] for r in resp_rows}):
             d = os.path.join(ROOT, "results", model)
             os.makedirs(d, exist_ok=True)
             for name, rows in (("responses", resp_rows), ("dataset", data_rows)):
                 part = [r for r in rows if r["model"] == model]
                 path = os.path.join(d, f"{name}_{model}.csv.gz")
-                # mtime=0 keeps the .gz byte-identical when the content has not changed
+                # mtime=0: same bytes when nothing changed
                 with io.TextIOWrapper(gzip.GzipFile(path, "wb", compresslevel=9, mtime=0),
                                       encoding="utf-8", newline="") as f:
                     w = csv.DictWriter(f, fieldnames=list(part[0]))

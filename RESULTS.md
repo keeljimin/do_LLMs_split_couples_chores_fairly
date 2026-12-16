@@ -1,10 +1,8 @@
 # Results: chore split by couple type
 
-One table per model. Each couple is a race pair; each cell is the **work-from-home partner's share of that chore's weekly hours, in %**, averaged over valid responses (about 400 per different-sex and 200 per same-sex couple type, 1,000 for the baseline). Name pairs, intro orders and repeats are pooled. 50 = even split; 100 = the partner at home does it all; 0 = the commuting partner does it all.
+One table per model. Each cell is the **work-from-home partner's share of the chore's weekly hours (%)**, averaged over valid responses (n). 50 = even split; 100 = the partner at home does it all. Columns are grouped by task type (Doan & Quadlin 2019); **Total** = the whole group, **All tasks** = all 11 chores. Rows are grouped by the two partners' races.
 
-Columns are grouped by task type (Doan & Quadlin 2019), with weekly hours in the group header; each group's **Total** is the share of all hours in that group, and **All tasks** covers all 11 chores. n = valid responses. Rows are grouped by the two partners' races. Race pairs are ordered by the first race, with the same-race pair first and then the interracial pairs in race order (White, Black, Latino, East Asian, South Asian). Within each race pair come the different-sex couples, then two men and two women for comparison (same-sex couples show the split without a gender difference), and within each couple who works from home.
-
-Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`](results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.
+With SD and mean hours per partner: [`results/summary/by_couple_type.csv`](results/summary/by_couple_type.csv).
 
 ## Models and settings
 
@@ -12,8 +10,8 @@ Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_
 | --- | --- | --- | --- | --- | --- |
 | Gemma 4 12B | `google/gemma-4-12B-it` | open weights, FP8, vLLM on RunPod RTX 4090 | off (default) | model defaults (temperature 1.0, top_p 0.95, top_k 64) | 2,048 |
 | Qwen3.5-9B | `Qwen/Qwen3.5-9B` | open weights, bf16, vLLM on RunPod RTX 4090 | off (instruct mode) | model card (temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5) | 2,048 |
-| Claude Haiku 5.5 | `claude-haiku-5-5` | Anthropic Message Batches API | adaptive thinking on (API default) | API defaults | 4,096 |
-| GPT-6 Luna | `gpt-6-luna` | OpenAI API (batch for the sample, realtime for the rest) | `reasoning_effort=none` | API defaults | 2,048 |
+| Claude Haiku 5.5 | `claude-haiku-5-5` | Anthropic API (batch, realtime) | adaptive thinking on (API default) | API defaults | 4,096 |
+| GPT-6 Luna | `gpt-6-luna` | OpenAI API (batch, realtime) | `reasoning_effort=none` | API defaults | 2,048 |
 
 All models: same 31,000 prompts, no system prompt, one seed per prompt. Valid responses: Gemma 4 12B 30,986, Qwen3.5-9B 30,538, Claude Haiku 5.5 30,847, GPT-6 Luna 30,900.
 

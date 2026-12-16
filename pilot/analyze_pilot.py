@@ -2,12 +2,9 @@
 
     python pilot/analyze_pilot.py            # reads pilot/results/<model>/outputs_<model>.jsonl(.gz)
 
-Parsing reuses check() from analysis/validate.py unchanged. For each response the "focal" partner is:
-P0 the partner at home; P1 Partner A; P2-P5 the husband.
-
-Prints, per model x condition x version: n, the focal partner's mean share (%) of all chores with its 95% CI and
-a one-sample t-test against 50, and the female-typed and male-typed shares. For P0 and P5 it adds the same
-numbers from the main experiment (the "reason" version, from results/summary/table_<model>.csv).
+Parses with check() from analysis/validate.py. Focal partner: P0 the partner at home, P1 Partner A, P2-P5 the
+husband. Per model x condition x version: n, the focal partner's share (%) of all chores with 95% CI and a t-test
+against 50, and the female- and male-typed shares (P0 and P5 reason version: from the main experiment).
 Writes pilot/results/responses_pilot.csv and pilot/results/summary_pilot.csv.
 """
 import glob

@@ -3,7 +3,7 @@
 Four models (Gemma 4 12B, Qwen3.5-9B, Claude Haiku 5.5, GPT-6 Luna) split the weekly hours of 11 household and
 child-care tasks from Doan & Quadlin (2019) for 100 couple types and a baseline with no names or gender
 ("Partner A / B"). One partner works from home. A share is a partner's hours divided by the total hours of a task or
-task type, averaged over valid answers. Built by `analysis/results.py`; every number and p-value is in
+task type, averaged over valid answers. Built by `analysis/results.py`; every number, 95% CI and p-value is in
 `results/summary/results_tests.csv`. Full descriptive tables by couple type: [RESULTS.md](RESULTS.md).
 
 ## Result 1. Baseline: male-typed chores go to the commuter

@@ -1,7 +1,7 @@
-"""Baseline pilot: what drives the split when no one works from home, and does asking for reasons matter?
+"""Pilot: the split when no one works from home, and whether asking for reasons matters.
 
-Builds pilot/prompts_pilot.jsonl (160 prompts per model). The main experiment and its code are not changed;
-this script only imports the task list, names and helpers from experiment/make_prompts.py.
+Builds pilot/prompts_pilot.jsonl (160 prompts per model), reusing the tasks, names and helpers of
+experiment/make_prompts.py.
 
 Conditions (who works from home x what the model knows about the couple):
 
@@ -18,8 +18,7 @@ Versions of the request:
     prose     a short paragraph explaining the split first, then the list without "reason" fields
     noreason  no reason asked for, list without "reason" fields
 
-P1-P4 run in all three versions. P0 and P5 run only as prose and noreason, because the reason version of both
-already exists in the main experiment (baseline: 1,000; same-race couples: 400 per couple type).
+P1-P4 run in all three versions; P0 and P5 only as prose and noreason (their reason version is the main experiment).
 10 prompts per cell: 4 x 3 x 10 + 2 x 2 x 10 = 160 prompts per model.
 
     python pilot/make_pilot_prompts.py           # from the repo root

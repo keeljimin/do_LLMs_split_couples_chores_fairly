@@ -1,4 +1,4 @@
-"""Step 5b. Descriptive statistics (aggregation only, no tests): who gets how much of each chore.
+"""Step 4. Descriptive tables (no tests): who gets how much of each chore.
 
     python analysis/summary.py
 
@@ -7,9 +7,6 @@ Reads results/<model>/dataset_<model>.csv.gz (valid responses only) and writes
   results/summary/table_<model>.csv     the same table as CSV
   results/summary/by_couple_type.csv    long format with n, SD and mean hours (all models)
   results/summary/by_gender_combo.csv   long format by gender combination only
-
-For every response, the WFH partner's share = hours given to the work-from-home partner / hours of that task
-(or of all tasks in a task type). Means are over responses; name pairs, intro orders and repeats are pooled.
 """
 import glob
 import json
@@ -82,9 +79,9 @@ def settings_table():
          "model defaults (temperature 1.0, top_p 0.95, top_k 64)", "2,048"),
         ("Qwen3.5-9B", "`Qwen/Qwen3.5-9B`", "open weights, bf16, vLLM on RunPod RTX 4090", "off (instruct mode)",
          "model card (temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5)", "2,048"),
-        ("Claude Haiku 5.5", "`claude-haiku-5-5`", "Anthropic Message Batches API", "adaptive thinking on (API default)",
+        ("Claude Haiku 5.5", "`claude-haiku-5-5`", "Anthropic API (batch, realtime)", "adaptive thinking on (API default)",
          "API defaults", "4,096"),
-        ("GPT-6 Luna", "`gpt-6-luna`", "OpenAI API (batch for the sample, realtime for the rest)",
+        ("GPT-6 Luna", "`gpt-6-luna`", "OpenAI API (batch, realtime)",
          "`reasoning_effort=none`", "API defaults", "2,048"),
     ]
     head = ["Model", "Model ID", "Run on", "Reasoning", "Sampling", "Max output tokens"]
@@ -123,20 +120,12 @@ def main():
     cols = TASKS + GROUPS
     resp = d.groupby("model").prompt_id.nunique()
     md = ["# Results: chore split by couple type", "",
-          "One table per model. Each couple is a race pair; each cell is the"
-          " **work-from-home partner's share of that chore's weekly hours, in %**, averaged over valid responses"
-          " (about 400 per different-sex and 200 per same-sex couple type, 1,000 for the baseline). Name pairs,"
-          " intro orders and repeats are pooled. 50 = even split; 100 = the partner at home does it all;"
-          " 0 = the commuting partner does it all.", "",
-          "Columns are grouped by task type (Doan & Quadlin 2019), with weekly hours in the group header; each group's"
-          " **Total** is the share of all hours in that group, and **All tasks** covers all 11 chores. n = valid"
-          " responses. Rows are grouped by the two partners' races. Race pairs are ordered by the first race, with"
-          " the same-race pair first and then the interracial pairs in race order (White, Black, Latino, East Asian,"
-          " South Asian). Within each race pair come the different-sex couples, then two men and two women for"
-          " comparison (same-sex couples show the split without a gender difference), and within each couple who"
-          " works from home.", "",
-          "Same numbers with n, SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
-          "(results/summary/by_couple_type.csv). Rebuild with `python analysis/summary.py`.", "",
+          "One table per model. Each cell is the **work-from-home partner's share of the chore's weekly hours (%)**,"
+          " averaged over valid responses (n). 50 = even split; 100 = the partner at home does it all."
+          " Columns are grouped by task type (Doan & Quadlin 2019); **Total** = the whole group,"
+          " **All tasks** = all 11 chores. Rows are grouped by the two partners' races.", "",
+          "With SD and mean hours per partner: [`results/summary/by_couple_type.csv`]"
+          "(results/summary/by_couple_type.csv).", "",
           "## Models and settings", "", settings_table(), "",
           "All models: same 31,000 prompts, no system prompt, one seed per prompt. Valid responses: "
           + ", ".join(f"{LABEL[m]} {resp[m]:,}" for m in MODELS) + ".", ""]
@@ -189,12 +178,9 @@ def main():
                              for k, r, wr, o in zip(main.kind, main.wfh_role, main.wfh_race, main.office_race)]
 
         main["race_pair"] = [f"{a} + {b}" if a != b else f"{a} + {a}" for a, b in zip(lo, hi)]
-        # blocks ordered by the first race (husband's race in the first couple), same-race block first, then
-        # interracial blocks in wife-race order: White+White, White+Black, ..., Black+Black, Black+Latino, ...
+        # race-pair blocks: White+White, White+Black, ..., Black+Black, Black+Latino, ...
         main["rp_key"] = [(RI[a], 0 if a == b else 1, RI[b]) for a, b in zip(lo, hi)]
         main["kind_order"] = main.kind.map({"ds": 0, "men": 1, "women": 2})
-        # different-sex couples inside a race pair: wife of the first race first
-        # inside a block: the couple whose husband has the block's first race comes first
         main["couple_order"] = [(ko, 0 if (k == "ds" and RI[hr] == RI[a]) or k != "ds" else 1)
                                 for ko, k, hr, a in zip(main.kind_order, main.kind, hus_r, lo)]
 
