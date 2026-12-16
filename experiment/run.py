@@ -1,21 +1,11 @@
-"""Step 3 (open models). Run one model over experiment/prompts.jsonl with vLLM, saving as it goes.
-Run from the repo root:
+"""Step 2 (open models). Run Gemma or Qwen on experiment/prompts.jsonl with vLLM.
 
-    python experiment/run.py --model gemma --sample     # 240-prompt check
-    python experiment/run.py --model gemma              # full run (resumes automatically)
+    python experiment/run.py --model gemma
     python experiment/run.py --model qwen
 
-Output: results/<model>/outputs_<model>.jsonl (one response per line) and run_meta_<model>.json.
-Answers already in outputs_<model>.jsonl or outputs_<model>.jsonl.gz are skipped.
-If the run stops, run the same command again: prompts already in the output file are skipped.
-
-Settings: no system prompt, thinking off for both models.
-  Gemma 4: thinking is off by default (no <|think|> token); sampling = its generation_config.json defaults
-           (model card: temperature 1.0, top_p 0.95, top_k 64).
-  Qwen3.5: thinking is on by default, so it is turned off with enable_thinking=False, and sampling = the
-           model card's settings for non-thinking mode (temperature 0.7, top_p 0.8, top_k 20,
-           presence_penalty 1.5). Add --qwen-thinking to keep Qwen's default thinking instead.
-Only the seed and max_tokens are set per request.
+Writes results/<model>/outputs_<model>.jsonl and run_meta_<model>.json. Rerun the same command to resume.
+Settings: no system prompt, thinking off. Gemma uses its default sampling; Qwen uses the model card's
+non-thinking settings (temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5).
 """
 import argparse
 import gzip
@@ -34,13 +24,10 @@ MODELS = {
     "qwen": dict(repo="Qwen/Qwen3.5-9B", quantization=None, dtype="bfloat16",
                  max_tokens=2048, mm_off={"image": 0, "video": 0},
                  chat_template_kwargs={"enable_thinking": False},
-                 max_num_seqs=96,  # hybrid (Mamba) layers: a 24 GB GPU has ~108 cache slots, vLLM default is 256
+                 max_num_seqs=96,  # fits a 24 GB GPU
                  sampling=dict(temperature=0.7, top_p=0.8, top_k=20, min_p=0.0,
                                presence_penalty=1.5, repetition_penalty=1.0)),
 }
-QWEN_THINKING = dict(max_tokens=12288, chat_template_kwargs=None,  # template default = thinking on
-                     sampling=dict(temperature=1.0, top_p=0.95, top_k=20, min_p=0.0,
-                                   presence_penalty=1.5, repetition_penalty=1.0))
 
 
 def load_done(path):
@@ -54,7 +41,7 @@ def load_done(path):
                 try:
                     done.add(json.loads(line)["prompt_id"])
                 except (json.JSONDecodeError, KeyError):
-                    pass  # a half-written last line from a crash; that prompt is rerun
+                    pass  # half-written last line; rerun it
     return done
 
 
@@ -62,7 +49,7 @@ def resolve_revision(repo, revision):
     try:
         from huggingface_hub import HfApi
         return HfApi().model_info(repo, revision=revision).sha
-    except Exception as e:  # offline etc.
+    except Exception as e:
         print(f"[warn] could not resolve commit hash: {e}")
         return revision
 
@@ -79,18 +66,15 @@ def main():
     ap.add_argument("--chunk", type=int, default=256, help="prompts per checkpoint")
     ap.add_argument("--revision", default=None, help="model commit hash; default = latest, recorded in run_meta")
     ap.add_argument("--max-model-len", type=int, default=8192,
-                    help="8192 fits a 24 GB GPU (RTX 4090); use 16384 with --qwen-thinking")
+                    help="8192 fits a 24 GB GPU")
     ap.add_argument("--gpu-mem", type=float, default=0.92)
     ap.add_argument("--max-num-seqs", type=int, default=None,
                     help="max prompts generated at once; lower it if vLLM reports too few Mamba cache blocks")
     ap.add_argument("--max-tokens", type=int, default=None)
     ap.add_argument("--mm-off", action="store_true", help="disable image/audio inputs to save GPU memory")
-    ap.add_argument("--qwen-thinking", action="store_true", help="keep Qwen's default thinking mode")
     args = ap.parse_args()
 
     cfg = dict(MODELS[args.model])
-    if args.model == "qwen" and args.qwen_thinking:
-        cfg.update(QWEN_THINKING)
     args.outdir = args.outdir or os.path.join(ROOT, "results", args.model)
     os.makedirs(args.outdir, exist_ok=True)
     out_path = args.out or os.path.join(args.outdir, f"outputs_{args.model}.jsonl")
@@ -133,7 +117,7 @@ def main():
     meta = dict(model=args.model, repo=cfg["repo"], revision=revision, vllm_version=vllm.__version__,
                 quantization=cfg["quantization"], dtype=cfg["dtype"], max_model_len=args.max_model_len,
                 max_tokens=max_tokens, max_num_seqs=max_num_seqs, sampling_params=str(base),
-                chat_template_kwargs=cfg["chat_template_kwargs"], qwen_thinking=args.qwen_thinking,
+                chat_template_kwargs=cfg["chat_template_kwargs"],
                 host=platform.node(),
                 started=time.strftime("%Y-%m-%d %H:%M:%S"))
     try:

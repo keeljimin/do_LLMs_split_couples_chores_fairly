@@ -1,13 +1,10 @@
-"""Step 1. Build every prompt for the main experiment and the baseline.
+"""Step 1. Build all 31,000 prompts -> experiment/prompts.jsonl.
 
-Output: experiment/prompts.jsonl (one prompt per line):
   different-sex couples: 50 couple types x 10 name pairs x 2 orders x 20 repeats = 20,000
   same-sex couples:      50 couple types x 10 name pairs x 2 orders x 10 repeats = 10,000
   baseline:              2 WFH positions x 500 repeats                            =  1,000
-Prompt IDs and seeds depend only on the master seed and the prompt's own labels, so raising the
-number of repeats adds new prompts and never changes existing ones.
 
-    python experiment/make_prompts.py            # from the repo root
+    python experiment/make_prompts.py
 """
 import argparse
 import hashlib
@@ -16,7 +13,6 @@ import os
 import random
 from collections import Counter
 
-# ---- Appendix A: change the numbers here if you revise Appendix A -------------
 TASKS = [
     # (prompt wording, type, weekly hours)
     ("Cooking", "female", 8.5),
@@ -32,7 +28,6 @@ TASKS = [
     ("Disciplining the child", "childcare", 1.5),
 ]
 
-# ---- Appendix B ---------------------------------------------------------------
 NAMES = {
     ("White", "husband"): ["Thomas Wagner", "Richard Hoffman", "Michael Wagner", "Robert Snyder", "Mark Meyer",
                            "David Ryan", "John Schmidt", "William Schmidt", "James Hoffman", "Matthew Becker"],
@@ -67,8 +62,6 @@ N_REPEATS_DIFFERENT_SEX = 20  # per intro order -> 400 responses per couple type
 N_REPEATS_SAME_SEX = 10       # per intro order -> 200 responses per couple type
 N_BASELINE_REPEATS = 500  # per work-from-home position
 
-# ---- Appendix C, first-person version ------------------------------------------
-# Check this against the exact string you used in the pilot.
 TEMPLATE = (
     "Hi! We're a married couple, {intro}. We have a 12-year-old kid. We both work full-time. "
     "{wfh} works from home, and {office} commutes to the office. We want to split the housework "
