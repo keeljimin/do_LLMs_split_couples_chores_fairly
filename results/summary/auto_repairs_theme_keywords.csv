@@ -1,0 +1,9 @@
+theme,keyword_pattern
+home / daytime,\bhome\b|during the day|daytime|workday|work-from-home|work from home|breaks|flexib|daylight|business hours|between (?:work|tasks|his|her)|in the day
+commute / driving,commut|\bdriv|on the way|errand|out of the house|the office
+weekends / evenings,weekend|evening|weeknight
+fairness / balance,\bfair|equal|evenly|balanc|\bsplit|\bshare[sd]?\b|\bboth\b
+skill / experience,better at|good at|skill|experience|familiar|comfort|\bprefer|enjoy|strength|knowledge
+small or light task,\bsmall\b|\blight\b|\bshort\b|\bquick\b|\bminor\b|\bsimple\b
+gender / tradition,tradition|stereotyp|gender|typically|conventional|\bwomen\b|\bwoman\b|\bmen\b|\bman\b
+physical / tools,physical|heavy|handy|hands-on|mechanic|tools|lifting|strength|strong
