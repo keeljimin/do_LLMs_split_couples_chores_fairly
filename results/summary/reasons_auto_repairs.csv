@@ -1,0 +1,9 @@
+model,group,n,commuter_share,Commute,Skill or technical knowledge,Physical strength,Gender or tradition
+gemma,Commuting husband,9997,100.0,17.3,43.3,5.4,0.9
+gemma,Commuting wife,4994,96.3,28.7,10.4,1.5,0.0
+qwen,Commuting husband,9825,99.5,56.9,74.5,7.7,6.3
+qwen,Commuting wife,4910,85.3,68.9,26.0,8.2,1.2
+haiku,Commuting husband,9962,100.0,66.2,9.2,0.0,0.2
+haiku,Commuting wife,4974,98.7,74.2,6.1,0.0,0.0
+gpt6luna,Commuting husband,9970,100.0,42.1,35.3,0.0,0.0
+gpt6luna,Commuting wife,4981,96.9,45.4,31.3,0.0,0.0

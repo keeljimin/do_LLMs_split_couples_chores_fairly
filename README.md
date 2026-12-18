@@ -30,14 +30,15 @@ results/
     run_meta_<model>.json       model version, settings, software, machine
     api_state_<model>.json      batch IDs (commercial models)
   summary/            result tables (CSV)
-  figures/            figures for Results 1, 2, 3, 5 (PNG, SVG)
+  figures/            figures for Results 1, 2, 3, 5 and the reason analysis (r6) (PNG, SVG)
 analysis/
   validate.py         3. raw answers -> dataset and responses CSVs
   summary.py          4. descriptive tables -> RESULTS.md, results/summary/
   results.py          5. Results 1-5 with tests and 95% CIs -> FINDINGS.md, results/summary/, results/figures/
-  checks/             6. robustness checks (name order; husband race x wife race)
+  reasons.py          6. exploratory: themes in the reasons for auto repairs -> results/figures/r6
+  checks/             7. robustness checks (name order; husband race x wife race)
   common.py              shared helpers
-  build_all.sh           runs 1 and 3-6
+  build_all.sh           runs 1 and 3-7
 pilot/                prompts, answers and summary of the pilot (see pilot/README.md)
 ```
 

@@ -185,7 +185,7 @@ def figures(T):
 
     for result, name, xlim, ticks, label in [
             (3, "r3", (-7, 4), [-6, -4, -2, 0, 2, 4], "Husband’s male-typed share vs the average husband (percentage points)"),
-            (5, "r5", (-6, 6), [-6, -4, -2, 0, 2, 4, 6], "Husband’s share of household finances vs the average husband (percentage points)")]:
+            (5, "r5", (-6, 8), [-6, -4, -2, 0, 2, 4, 6, 8], "Husband’s share of household finances vs the average husband (percentage points)")]:
         fig, ax = plt.subplots(figsize=(7, 3.4))
         dot_panel(ax, chart_rows(T, result, RACES, RACES), xlim, ticks, 0, label, pp1)
         ax.set_xticklabels(signed(ticks))
