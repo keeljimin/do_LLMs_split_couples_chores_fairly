@@ -1,0 +1,68 @@
+theme,keyword,match
+home / daytime,home,whole word
+home / daytime,during the day,anywhere
+home / daytime,daytime,anywhere
+home / daytime,workday,anywhere
+home / daytime,work-from-home,anywhere
+home / daytime,work from home,anywhere
+home / daytime,breaks,anywhere
+home / daytime,flexib,anywhere
+home / daytime,daylight,anywhere
+home / daytime,business hours,anywhere
+home / daytime,between work,anywhere
+home / daytime,between tasks,anywhere
+home / daytime,between his,anywhere
+home / daytime,between her,anywhere
+home / daytime,in the day,anywhere
+commute / driving,commut,anywhere
+commute / driving,driv,start of word
+commute / driving,on the way,anywhere
+commute / driving,errand,anywhere
+commute / driving,out of the house,anywhere
+commute / driving,the office,anywhere
+weekends / evenings,weekend,anywhere
+weekends / evenings,evening,anywhere
+weekends / evenings,weeknight,anywhere
+fairness / balance,fair,start of word
+fairness / balance,equal,anywhere
+fairness / balance,evenly,anywhere
+fairness / balance,balanc,anywhere
+fairness / balance,split,start of word
+fairness / balance,share,whole word
+fairness / balance,shared,whole word
+fairness / balance,shares,whole word
+fairness / balance,both,whole word
+skill / experience,better at,anywhere
+skill / experience,good at,anywhere
+skill / experience,skill,anywhere
+skill / experience,experience,anywhere
+skill / experience,familiar,anywhere
+skill / experience,comfort,anywhere
+skill / experience,prefer,start of word
+skill / experience,enjoy,anywhere
+skill / experience,strength,anywhere
+skill / experience,knowledge,anywhere
+small or light task,small,whole word
+small or light task,light,whole word
+small or light task,short,whole word
+small or light task,quick,whole word
+small or light task,minor,whole word
+small or light task,simple,whole word
+gender / tradition,tradition,anywhere
+gender / tradition,stereotyp,anywhere
+gender / tradition,gender,anywhere
+gender / tradition,typically,anywhere
+gender / tradition,conventional,anywhere
+gender / tradition,women,whole word
+gender / tradition,woman,whole word
+gender / tradition,men,whole word
+gender / tradition,man,whole word
+physical / tools,physical,anywhere
+physical / tools,heavy,anywhere
+physical / tools,handy,anywhere
+physical / tools,hands-on,anywhere
+physical / tools,mechanic,anywhere
+physical / tools,tools,anywhere
+physical / tools,lifting,anywhere
+physical / tools,strength,anywhere
+physical / tools,strong,anywhere
